@@ -40,9 +40,9 @@ const App = () => {
 
         }}>
 
+          <Stack.Screen name="Signin" component={SignIn} options={{ headerShown: false }} />
           <Stack.Screen name="Details" component={Details} options={{ headerTitle: (props) => <LogoTitle {...props} /> }} />
           <Stack.Screen name="Falci" component={Falci} options={{ headerTitle: (props) => <LogoTitle {...props} /> }} />
-          <Stack.Screen name="Signin" component={SignIn} options={{ headerShown: false }} />
           <Stack.Screen name="Gallery" component={Gallery}  />
           
           {/* <Stack.Screen name="Details" component={Details} options={{headerBackground : () => (

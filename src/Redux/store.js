@@ -4,6 +4,7 @@ import imagesReducer from './imagesSlice';
 const store = configureStore({
   reducer: {
     images: imagesReducer,
+    //user : userReducer,
   },
 });
 

@@ -2,11 +2,13 @@ import React from "react";
 import { Image, ImageBackground, Pressable, SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import Button from "../../Components/Button";
 import Icon from "react-native-vector-icons/MaterialCommunityIcons"
+import { useNavigation } from "@react-navigation/native";
 
 
 
 const SignIn = () => {
 
+    const navigation = useNavigation()
 
     return (
         <ImageBackground source={require('../../Assets/falloverLogo3.jpeg')} style={styless.backgroundImage} >
@@ -19,7 +21,7 @@ const SignIn = () => {
             </View> */}
 
                 <View style={styless.btnStyle}>
-                    <TouchableOpacity style = {styless.tryCont}>
+                    <TouchableOpacity style = {styless.tryCont} onPress={()=> navigation.navigate('Details')}>
                         <View style ={styless.tryButtonCon}>
                             <Image source={require('../../Assets/googleIcon.png')} style={styless.tryImage} />
                             <Text style = {styless.tryTitle}>Sign in with Google </Text>

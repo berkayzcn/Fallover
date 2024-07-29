@@ -8,7 +8,7 @@ const Gallery = () => {
   return (
     <View style={styles.container}>
       {selectedImages.map((image, index) => (
-        image && <Image key={index} source={{ uri: image }} style={styles.image} />
+        image && <Image key={index} source={{ uri: image }} style={styles.image} />//image true yani varsa calisir
       ))}
     </View>
   );

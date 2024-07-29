@@ -73,17 +73,17 @@ const Details = ({navigation}) => {
                     <RelationShip />
                 </View>
 
-                <View style={styles.burclar}>
+                {/* <View style={styles.burclar}>
                     <Burclar />
-                </View>
+                </View> */}
 
                 <Input placeHolder={"Is"} placeholderTextColor={"rgba(255, 255, 255, 0.5)"} />
 
-                <Falcilar />
+                {/* <Falcilar /> */}
 
             </View>
 
-            <Button text={"Falcı Seç"} theme="third" />
+            {/* <Button text={"Falcı Seç"} theme="third" /> */}
             <Button text={"Falcı Seç"} theme="third" onPress={() => navigation.navigate('Gallery')}/>
 
         </View>
