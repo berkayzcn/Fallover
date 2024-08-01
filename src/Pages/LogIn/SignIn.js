@@ -3,12 +3,40 @@ import { Image, ImageBackground, Pressable, SafeAreaView, StyleSheet, Text, Touc
 import Button from "../../Components/Button";
 import Icon from "react-native-vector-icons/MaterialCommunityIcons"
 import { useNavigation } from "@react-navigation/native";
+import { GoogleSignin, statusCodes } from "@react-native-google-signin/google-signin";
+import auth from '@react-native-firebase/auth';
 
+//1041374468076-vf9bdqi8k4gs5oeol1ojm5i1p1pk2v46.apps.googleusercontent.com
 
+GoogleSignin.configure({
+    webClientId: '1041374468076-vf9bdqi8k4gs5oeol1ojm5i1p1pk2v46.apps.googleusercontent.com',
+});
 
 const SignIn = () => {
 
     const navigation = useNavigation()
+
+
+    async function onGoogleButtonPress() {
+        try{
+
+        
+        // Check if your device supports Google Play
+        await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+        // Get the users ID token
+        const { idToken, user } = await GoogleSignin.signIn();
+
+        console.log(user)
+        navigation.navigate("Details")
+        // Create a Google credential with the token
+        const googleCredential = auth.GoogleAuthProvider.credential(idToken);
+
+        // Sign-in the user with the credential
+        return auth().signInWithCredential(googleCredential);
+        }catch(error){
+            console.log(error)
+        }
+    }
 
     return (
         <ImageBackground source={require('../../Assets/falloverLogo3.jpeg')} style={styless.backgroundImage} >
@@ -21,17 +49,19 @@ const SignIn = () => {
             </View> */}
 
                 <View style={styless.btnStyle}>
-                    <TouchableOpacity style = {styless.tryCont} onPress={()=> navigation.navigate('Details')}>
-                        <View style ={styless.tryButtonCon}>
+                    {/* <TouchableOpacity style = {styless.tryCont} onPress={()=> navigation.navigate('Details')}> */}
+                    <TouchableOpacity style={styless.tryCont} onPress={onGoogleButtonPress}>
+                    {/* <TouchableOpacity style={styless.tryCont} onPress={()=> onGoogleButtonPress()}> */}
+                        <View style={styless.tryButtonCon}>
                             <Image source={require('../../Assets/googleIcon.png')} style={styless.tryImage} />
-                            <Text style = {styless.tryTitle}>Sign in with Google </Text>
+                            <Text style={styless.tryTitle}>Sign in with Google </Text>
                         </View>
                     </TouchableOpacity>
 
-                    <TouchableOpacity style = {styless.tryCont}>
-                        <View style ={styless.tryButtonCon}>
+                    <TouchableOpacity style={styless.tryCont}>
+                        <View style={styless.tryButtonCon}>
                             <Image source={require('../../Assets/appleIcon2.png')} style={styless.tryImage2} />
-                            <Text style = {styless.tryTitle}>Sign in with Google </Text>
+                            <Text style={styless.tryTitle}>Sign in with Google </Text>
                         </View>
                     </TouchableOpacity>
 
@@ -97,7 +127,7 @@ const styless = StyleSheet.create({
         height: 35
     },
 
-    tryCont : {
+    tryCont: {
         padding: 8,
         margin: 10,
         alignItems: 'center',
@@ -109,7 +139,7 @@ const styless = StyleSheet.create({
         borderWidth: 1,
     },
 
-    tryTitle : {
+    tryTitle: {
         marginLeft: 5,
         color: 'black',
         fontWeight: 'bold',

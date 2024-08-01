@@ -2,18 +2,22 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CLIENT_ID</key>
+	<string>1041374468076-h8m545sujpha88vu7usq1qd3m2c16dbm.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.1041374468076-h8m545sujpha88vu7usq1qd3m2c16dbm</string>
 	<key>API_KEY</key>
-	<string>AIzaSyDRdVG7NZpYpAkHNtsiqFc7ZiGyoXAkFIM</string>
+	<string>AIzaSyBp9bFmvDpGI9U7ukuluFRzD57rOWNPibw</string>
 	<key>GCM_SENDER_ID</key>
-	<string>867916642109</string>
+	<string>1041374468076</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>org.reactjs.native.example.Fallover9</string>
+	<string>org.reactjs.native.example.Fallover</string>
 	<key>PROJECT_ID</key>
-	<string>fallover-be9e4</string>
+	<string>fallover-aab50</string>
 	<key>STORAGE_BUCKET</key>
-	<string>fallover-be9e4.appspot.com</string>
+	<string>fallover-aab50.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -25,6 +29,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:867916642109:ios:cbebdf1d09b59e80a63754</string>
+	<string>1:1041374468076:ios:ad8a9a2d2d2d92b2b292c9</string>
 </dict>
 </plist>

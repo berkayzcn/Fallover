@@ -3,10 +3,10 @@
  */
 
 import {AppRegistry} from 'react-native';
-//import App from './App';
+import App from './App';
 
 //import App from './src/Reduxdeneme/App2';
-import App from './src/Pages/Falci';
+//import App from './src/Pages/Falci';
 //import App from './src/imageDenemeler';
 //import App from './src/imageDenem2';
 //import App from './src/imageDeneme3';
