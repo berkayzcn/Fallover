@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import { View, Text, Button, Platform, StyleSheet } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
-
+import Buton from './Button';
+import { useDispatch } from 'react-redux';
+import { setBirthDate } from '../reduxMix/SliceReducer' // Redux'dan action'ı import et
 
 const getZodiacSign = (date) => {
   const day = date.getDate();
@@ -25,19 +27,22 @@ const getZodiacSign = (date) => {
 const DatePickerExample = () => {
   const [date, setDate] = useState(new Date(2000, 0, 1));
   const [show, setShow] = useState(true);
-
   const [zodiacSign, setZodiacSign] = useState("");
 
+  const dispatch = useDispatch();
 
   const onChange = (event, selectedDate) => {
     const currentDate = selectedDate || date;
     setShow(Platform.OS === 'ios');
     setDate(currentDate);
 
-
     const sign = getZodiacSign(currentDate);
     setZodiacSign(sign);
+
+    // Redux state'ine tarihi kaydet
+    dispatch(setBirthDate(currentDate));
   };
+
 
   return (
 
@@ -46,27 +51,41 @@ const DatePickerExample = () => {
 
       <View style={styles.containerStyle}>
         {/* <Text>Doğum Tarihinizi Seçin:</Text> */}
-        <Button onPress={() => setShow(true)} title="Doğum Tarihi" color={"black"} />
-        {show && (
-          <DateTimePicker
-            testID="dateTimePicker"
-            value={date}
-            mode="date"
-            display="default"
-            onChange={onChange}
-            minimumDate={new Date(1900, 0, 1)}
-            maximumDate={new Date(2100, 11, 31)}
-            style={styles.date}
-          />
-        )}
+        <View style={{}}>
+          <Buton onPress={() => setShow(true)} text={"Doğum Tarihi"} theme='sixth' />
+
+        </View>
+
+        <View style={{ 
+          backgroundColor: '#b5b0ae60',
+           alignItems : 'center', 
+           justifyContent : 'center',
+            borderTopRightRadius : 7, 
+            borderBottomRightRadius : 7,
+            //padding : 4
+            }}>
+          {show && (
+            <DateTimePicker
+              testID="dateTimePicker"
+              value={date}
+              mode="date"
+              display="default"
+              onChange={onChange}
+              minimumDate={new Date(1900, 0, 1)}
+              maximumDate={new Date(2100, 11, 31)}
+              style={styles.date}
+            />
+          )}
+        </View>
+
         {/* <Text>Seçilen Tarih: {date.toDateString()}</Text> */}
 
 
       </View>
 
-      <View style = {styles.burcContainer} >
+      <View style={styles.burcContainer} >
         {/* {zodiacSign ? <Text>Burcunuz: {zodiacSign}</Text> : null} */}
-        {zodiacSign ? <Text style = {styles.burcText}>Burcunuz : {zodiacSign}</Text> : null}
+        {zodiacSign ? <Text style={styles.burcText}>Burcunuz : {zodiacSign}</Text> : null}
       </View>
 
     </View>
@@ -86,28 +105,38 @@ const styles = StyleSheet.create({
     // justifyContent: 'center', 
     // alignItems: 'center', 
     flexDirection: 'row',
-    borderRadius: 43,
-    borderWidth: 2,
-    //borderColor: 'white',
+    borderRadius: 8,
+    borderWidth: 1,
+    // borderColor: '#6856c2'
+    borderColor: 'white',
     //color : 'white',
-    backgroundColor: '#fcc203',
+    // backgroundColor: '#fcc203',
+    // backgroundColor: 'purple',
+    //backgroundColor: "#6856c2",
+
   },
 
-  burcContainer : {
+  burcContainer: {
     flexDirection: 'row',
-    borderRadius: 4,
-    borderWidth: 2,
+    borderRadius: 5,
+    borderWidth: 0,
     //borderColor: 'white',
-    borderRadius : 15,
-    marginTop : 10,
-    backgroundColor: '#fcc203',
+    borderRadius: 15,
+    marginTop: 10,
+    //backgroundColor: '#fcc203',
+    backgroundColor: '(rgba(240,225,255,255))',
+
+
     paddingLeft: 6,
   },
 
-  burcText : {
-    fontWeight : '440',
-    fontSize : 18,
-    padding : 7,
+  burcText: {
+    fontWeight: '200',
+    fontSize: 18,
+    fontFamily: 'MarkerFelt-Thin',
+    padding: 7,
+    color: '#6856c2'
+
   },
 
   buttonContiner: {
@@ -117,10 +146,25 @@ const styles = StyleSheet.create({
 
   date: {
     //color : 'white',
-    backgroundColor: 'white',
+   // backgroundColor: 'grey',
+    // backgroundColor: '#85817f10',
+    //backgroundColor: '#85817f10',
+    backgroundColor: '#b5b0ae10',
+    fontWeight : '100'
+    
+    // flex : 1,
+    
+    
+
+    // fontWeight : 'bold'
+
     //fontWeight : 'bold'
+
 
   }
 
 
 })
+
+
+

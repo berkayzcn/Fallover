@@ -1,7 +1,9 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 const imagesSlice = createSlice({
+
   name: 'images',
+  
   initialState: [null, null, null],
   reducers: {
     setImages: (state, action) => {

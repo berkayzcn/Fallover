@@ -1,9 +1,15 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, Modal, FlatList, StyleSheet } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
 
-const GenderSelection = () => {
+import {setRelationship} from './../reduxMix/SliceReducer'
+
+const RelationShipSelection = () => {
+
   const [modalVisible, setModalVisible] = useState(false);
-  const [selectedGender, setSelectedGender] = useState(null);
+  //const [selectedRelationship, setselectedRelationship] = useState(null);
+  const selectedRelationship = useSelector((state) => state.gender.relationship)
+  const dispatch = useDispatch();
 
   const genders = [
     { key: 'bekar', label: 'Muzmin Bekar' },
@@ -14,9 +20,9 @@ const GenderSelection = () => {
     { key: 'mucize', label: 'Mucize Bekliyor' },
   ];
 
-  const selectGender = (gender) => {
-    setSelectedGender(gender);
+  const selectRelationship = (gender) => {
     setModalVisible(false);
+    dispatch(setRelationship(gender));
   };
 
   return (
@@ -26,7 +32,7 @@ const GenderSelection = () => {
         onPress={() => setModalVisible(true)}
       >
         <Text style={styles.buttonText}>
-          {selectedGender ? genders.find(g => g.key === selectedGender).label : 'İlişki Durumu'}
+          {selectedRelationship ? genders.find(g => g.key === selectedRelationship).label : 'İlişki Durumu'}
         </Text>
       </TouchableOpacity>
 
@@ -44,7 +50,7 @@ const GenderSelection = () => {
               renderItem={({ item }) => (
                 <TouchableOpacity
                   style={styles.genderOption}
-                  onPress={() => selectGender(item.key)}
+                  onPress={() => selectRelationship(item.key)}
                 >
                   <Text style={styles.genderText}>{item.label}</Text>
                 </TouchableOpacity>
@@ -67,7 +73,7 @@ const GenderSelection = () => {
 const styles = StyleSheet.create({
   container: {
     
-    backgroundColor: '#fcc203',
+    //backgroundColor: '#fcc203',
     width : 375,
     borderRadius : 40,
     marginLeft : 10,
@@ -84,10 +90,13 @@ const styles = StyleSheet.create({
    
     borderRadius: 7,
     alignItems: 'center',
+    // borderColor: 'purple',
+    borderColor: '#6856c2',
+
   },
   buttonText: {
     fontSize: 15,
-    color : 'black',
+    color : '#6856c2',
     fontWeight : '500',
     
   },
@@ -95,7 +104,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: 'rgba(0, 0, 0, 0.5)', //secim ekrani acilinca arka plani seffaf yaparak acilan pencereyi daha belirgin yapar 
   },
   modalContent: {
     width: '80%',
@@ -107,6 +116,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 24,
     marginBottom: 20,
+    color : "#6856c2"
   },
   genderOption: {
     padding: 15,
@@ -119,7 +129,7 @@ const styles = StyleSheet.create({
   closeButton: {
     marginTop: 20,
     padding: 10,
-    backgroundColor: '#fcc203',
+    backgroundColor: '#6856c2',
     borderRadius: 5,
   },
   closeButtonText: {
@@ -128,4 +138,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default GenderSelection;
+export default RelationShipSelection;

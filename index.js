@@ -3,8 +3,14 @@
  */
 
 import {AppRegistry} from 'react-native';
-//import App from './App';
-import App from './src/appleButonDeneme';
+import App from './App';
+// import App from './src/Pages/PapatyaFali';
+//import App from './src/Components/Cards'
+//import App from './src/Denemeler/stepsBarDeneme';
+//import App from './src/falcarddeneme';
+//import App from './src/ekranbuton'
+//import App from './src/gallery';
+//import App from './src/appleButonDeneme';
 //import App from './src/Reduxdeneme/App2';
 //import App from './src/Pages/Falci';
 //import App from './src/imageDenemeler';

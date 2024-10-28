@@ -8,7 +8,8 @@ export default StyleSheet.create({
         //backgroundColor: 'rgba(255, 255, 0, 0.3)',
         //backgroundColor: 'rgba(128, 128, 128, 0.9)',
         //backgroundColor: '#fcc203',
-        backgroundColor: 'black',
+      //  backgroundColor: 'white',
+        backgroundColor: '#f0efeb',
         //backgroundColor: 'rgba(210, 205, 0, 0.5)',
         borderRadius: 5,
         flexDirection: 'row',
@@ -19,7 +20,7 @@ export default StyleSheet.create({
         
     input: {
         flex: 1,
-        color : 'white'
+        color : 'black'
     }
 
 

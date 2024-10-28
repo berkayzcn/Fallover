@@ -1,10 +1,17 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, Modal, FlatList, StyleSheet } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
+//import {selectGender} from './../reduxMix/acitons/genderActions'
+
+import { setGender } from '../reduxMix/SliceReducer';
 
 const GenderSelection = () => {
-  const [modalVisible, setModalVisible] = useState(false);
-  const [selectedGender, setSelectedGender] = useState(null);
 
+  const [modalVisible, setModalVisible] = useState(false);
+  const selectedGender = useSelector((state) => state.gender.selectedGender);
+  const dispatch = useDispatch();
+
+  
   const genders = [
     { key: 'male', label: 'Erkek' },
     { key: 'female', label: 'Kadın' },
@@ -12,8 +19,9 @@ const GenderSelection = () => {
   ];
 
   const selectGender = (gender) => {
-    setSelectedGender(gender);
+ 
     setModalVisible(false);
+    dispatch(setGender(gender));
   };
 
   return (
@@ -66,22 +74,27 @@ const styles = StyleSheet.create({
     //padding: 1,
     //backgroundColor: '#fff',
     //backgroundColor: 'black',
-    backgroundColor: '#fcc203',
-    borderRadius : 40,
+    //backgroundColor: '#fcc203',
+   // backgroundColor: 'rgba(137,84,241,255)',
+    //borderRadius : 20,
 
   },
   selectionButton: {
     padding: 10,
     borderWidth: 2,
     //borderColor: '#ccc',
-    //borderColor: 'white',
-    borderRadius: 4,
+    // borderColor: 'purple',
+    borderColor: '#6856c2',
+    borderRadius: 20,
     alignItems: 'center',
   },
   buttonText: {
     fontSize: 17,
     // color : 'white',
-    color : 'black',
+    // color : 'purple',
+    color : '#6856c2',
+    fontWeight : 'bold',
+    fontFamily : 'MarkerFelt-Thin'
   },
   modalContainer: {
     flex: 1,
@@ -112,11 +125,12 @@ const styles = StyleSheet.create({
     marginTop: 20,
     padding: 10,
     //backgroundColor: '#007BFF',
-    backgroundColor: '#fcc203',
+    backgroundColor: '#6856c2',
     borderRadius: 5,
   },
   closeButtonText: {
     color: 'white',
+    fontFamily : 'MarkerFelt-Thin',
     fontSize: 18,
   },
 });

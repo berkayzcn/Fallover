@@ -34,7 +34,7 @@
 		98E348072C1DA82A0007E128 /* SimpleLineIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 98E347F42C1DA82A0007E128 /* SimpleLineIcons.ttf */; };
 		98E348082C1DA82A0007E128 /* FontAwesome6_Brands.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 98E347F52C1DA82A0007E128 /* FontAwesome6_Brands.ttf */; };
 		98E348092C1DA82A0007E128 /* MaterialIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 98E347F62C1DA82A0007E128 /* MaterialIcons.ttf */; };
-		98F5E8972C5BC1F6008CD8CE /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 98F5E8962C5BC1F6008CD8CE /* GoogleService-Info.plist */; };
+		98F5E89C2C5BFC1E008CD8CE /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 98F5E89B2C5BFC1E008CD8CE /* GoogleService-Info.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -85,8 +85,8 @@
 		98E347F42C1DA82A0007E128 /* SimpleLineIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = SimpleLineIcons.ttf; sourceTree = "<group>"; };
 		98E347F52C1DA82A0007E128 /* FontAwesome6_Brands.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = FontAwesome6_Brands.ttf; sourceTree = "<group>"; };
 		98E347F62C1DA82A0007E128 /* MaterialIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = MaterialIcons.ttf; sourceTree = "<group>"; };
-		98F5E8962C5BC1F6008CD8CE /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		98F5E8982C5BF20E008CD8CE /* Fallover.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = Fallover.entitlements; path = Fallover/Fallover.entitlements; sourceTree = "<group>"; };
+		98F5E89B2C5BFC1E008CD8CE /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -130,8 +130,8 @@
 		13B07FAE1A68108700A75B9A /* Fallover */ = {
 			isa = PBXGroup;
 			children = (
+				98F5E89B2C5BFC1E008CD8CE /* GoogleService-Info.plist */,
 				98F5E8982C5BF20E008CD8CE /* Fallover.entitlements */,
-				98F5E8962C5BC1F6008CD8CE /* GoogleService-Info.plist */,
 				98E347E32C1DA82A0007E128 /* Fonts */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
@@ -337,7 +337,7 @@
 				98E347FF2C1DA82A0007E128 /* Foundation.ttf in Resources */,
 				98E348022C1DA82A0007E128 /* FontAwesome5_Regular.ttf in Resources */,
 				98E347FE2C1DA82A0007E128 /* AntDesign.ttf in Resources */,
-				98F5E8972C5BC1F6008CD8CE /* GoogleService-Info.plist in Resources */,
+				98F5E89C2C5BFC1E008CD8CE /* GoogleService-Info.plist in Resources */,
 				98E348072C1DA82A0007E128 /* SimpleLineIcons.ttf in Resources */,
 				98E348042C1DA82A0007E128 /* Zocial.ttf in Resources */,
 				55DAABE480306BF1E3743BDD /* PrivacyInfo.xcprivacy in Resources */,
@@ -578,6 +578,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Fallover/Fallover.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Fallover/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -590,7 +591,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = net.karpuzsoft.kahvefalcimelit;
 				PRODUCT_NAME = Fallover;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -606,6 +607,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Fallover/Fallover.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
 				INFOPLIST_FILE = Fallover/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -617,7 +619,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = net.karpuzsoft.kahvefalcimelit;
 				PRODUCT_NAME = Fallover;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
