@@ -27,6 +27,9 @@ import PapatyaFali from "./src/Pages/PapatyaFali";
 import { ScreenStackHeaderBackButtonImage } from "react-native-screens";
 import BurcYorumCard from "./src/Components/BurcYorumCard";
 import BurcApi from './src/Components/BurcraAPI'
+import { blue } from "react-native-reanimated/lib/typescript/Colors";
+import ChatScreen from "./src/Pages/ChatScreen";
+import UserStepsIndicator from "./src/Pages/UserStepsIndicator";
 
 
 function LogoTitle() {
@@ -93,22 +96,15 @@ const App = () => {
 
         screenOptions={({ route }) => ({
           tabBarStyle: {
-            // backgroundColor: "transparant", //backgroundu transparan yapar
-            //backgroundColor : 'blue', 
-            //borderWidth: 2,
-            // borderColor: '#6856c2',
+         
             borderColor: 'grey',
-            // borderTopColor: '#6856c2',
-            //borderTopColor: 'grey',
             borderTopWidth: 2,
-            // shadowOffset : 4,
             shadowOpacity: 27,
             shadowRadius: 7,
-            // shadowColor : "grey",
             shadowColor: "#ebedf0",
-            //display : 'none'
-            //borderTopRightRadius: 29,
-            //borderTopLeftRadius: 29,
+        
+            backgroundColor: "rgba(254,246,240,255)",
+
 
           },
 
@@ -163,13 +159,15 @@ const App = () => {
       >
 
         <Tab.Screen name="Fallar" component={FalList} options={{
-          headerTintColor: '#2d4cb3',
-
+          headerTintColor: 'white',
           headerStyle: {
-            backgroundColor: "#2d4cb3",
+            //backgroundColor: "#2d4cb3",
+            backgroundColor: "rgba(254,246,240,255)",
+
+
           },
 
-          headerShown: false, //bunu yaptigimizda yukardaki bar kayboluyor
+          // headerShown: false, //bunu yaptigimizda yukardaki bar kayboluyor
 
 
 
@@ -203,9 +201,14 @@ const App = () => {
 
         <Tab.Screen name="Details" component={Details} style={styles.headerStyle} options={(props) => ({
           title: 'Fal Kapat',
-          headerTintColor: '#6856c2',
-          headerStyle: { backgroundColor: 'white' }, //navigationbar kismi icin
-          headerStyle: { backgroundColor: 'white' }, //navigationbar kismi icin
+          headerTintColor: 'white',
+          headerStyle: {
+            backgroundColor: 'white',
+            backgroundColor: "rgba(254,246,240,255)",
+
+          }, //navigationbar kismi icin
+
+
 
           headerRight: () => (
             <View style={styles.tabright}>
@@ -226,13 +229,6 @@ const App = () => {
 
           )
 
-          // headerRight: () => (
-          //   // <Icon name="logout" size={30} color="white" onPress={() => auth().signOut()} />
-          //   <Icon2 name="notification" size={30} style={{paddingRight : 12}} color="#6856c2" onPress={() => auth().signOut()} />
-
-          //   //<Icon name="logout" size={30} color="#e0752d" onPress={() => navigation.openDrawer} />
-          // ),
-          // //Tab yapisi icinde zaten navigation var
 
         })} />
 
@@ -240,7 +236,9 @@ const App = () => {
         <Tab.Screen name="UserProfile" component={userProfile} options={(props) => ({
           title: 'Profil',
           headerTintColor: '#6856c2',
-          headerStyle: { backgroundColor: 'white' }, //navigationbar kismi icin
+          headerTintColor: 'white',
+          // headerStyle: { backgroundColor: 'white' }, //navigationbar kismi icin
+          headerStyle: { backgroundColor: "rgba(254,246,240,255)", }, //navigationbar kismi icin
 
           headerRight: () => (
             <View style={styles.tabright}>
@@ -256,11 +254,11 @@ const App = () => {
             </View>
           ),
 
-          headerLeft: () => (
-            // <Icon name="menu" size={30} color="#6856c2" style={{ paddingLeft: 13 }} onPress={() => auth().signOut()} />
-            <Icon name="menu" size={30} color="#grey" style={{ paddingLeft: 13 }} onPress={() => auth().signOut()} />
+          // headerLeft: () => (
+          //   // <Icon name="menu" size={30} color="#6856c2" style={{ paddingLeft: 13 }} onPress={() => auth().signOut()} />
+          //   <Icon name="menu" size={30} color="#grey" style={{ paddingLeft: 13 }} onPress={() => auth().signOut()} />
 
-          )
+          // )
 
           // headerRight: () => (
           //   // <Icon name="logout" size={30} color="white" onPress={() => auth().signOut()} />
@@ -302,10 +300,6 @@ const App = () => {
 
       <NavigationContainer >
         <Stack.Navigator screenOptions={{
-          //headerStyle: { backgroundColor: '#fcc203' },
-
-          // headerTitleStyle: { color: '#242222', },
-          // headerTitleStyle: { color: 'black', },
           headerShown: false
         }}>
 
@@ -317,12 +311,19 @@ const App = () => {
             name="Home"
             component={Home}
             options={{ headerShow: false }}
+            
           />
 
           <Stack.Screen
             name="FalDetails"
             component={FalDetails}
-            options={{ headerShown: false }}
+            options={{
+              headerShown: true,
+              headerTitleStyle: {
+                fontSize: 20,
+                color: 'white',
+              }
+            }}
 
 
           />
@@ -330,9 +331,9 @@ const App = () => {
           <Stack.Screen
             name="Falcilar"
             component={Falcilar}
-            //options={{ headerShown: false }}
+          //options={{ headerShown: false }}
 
-            options={{ headerShown: false }}
+          // options={{ headerShown: false }}
           // scoptions={
           //   {
           //     tabBarStyle: {
@@ -345,18 +346,46 @@ const App = () => {
           <Stack.Screen
             name="PapatyaFali"
             component={PapatyaFali}
-            options={{ headerShown: true }}
+            options={{
+              headerShown: true,
+              headerTransparent: true,
+              headerTitleStyle: {
+                fontSize: 20,
+                color: '#d2e8ff',
+
+                //fontFamily : 'MarkerFelt-Thin',
+
+              }
+
+
+              // headerTintColor : 'white',
+            }
+            }
           />
 
           <Stack.Screen
             name="BurcYorum"
             component={BurcYorumCard}
-            options={{ headerShown: true }}
+            options={{ headerShown: 'true' }}
           />
 
           <Stack.Screen
             name='BurcApi'
             component={BurcApi}
+          />
+
+          <Stack.Screen
+            name="ChatScreen"
+            component={ChatScreen}
+            options={{ headerShown: 'true' }}
+          />
+
+          <Stack.Screen
+            name="userIndicator"
+            component={UserStepsIndicator}
+       
+            //options={{ headerShown: 'false' }}
+
           />
 
 
