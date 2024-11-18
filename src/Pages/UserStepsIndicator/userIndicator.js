@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Modal from 'react-native-modal'
 import DatePicker from 'react-native-date-picker';
 import auth from '@react-native-firebase/auth';
+import database from '@react-native-firebase/database';
 
 
 
@@ -240,9 +241,9 @@ const StepThree = ({ onNext, onBack }) => {
                     fontSize: 21,
                     fontWeight: 'bold',
                     // top : 0
-                    marginTop : 20,
-                   
-                    textAlign : 'center'
+                    marginTop: 20,
+
+                    textAlign: 'center'
                 }}>
                 Doğum Tarihinizi Seçiniz
             </Text>
@@ -307,7 +308,7 @@ const StepThree = ({ onNext, onBack }) => {
                         İleri
                     </Text>
 
-                   
+
                 </TouchableOpacity>
             </View>
         </View>
@@ -337,13 +338,13 @@ const StepFour = ({ onNext }) => {
     return (
         <View style={styles.container}>
 
-<View style={{ alignItems: 'center' }}>
+            <View style={{ alignItems: 'center' }}>
                 <Text
                     style={{
                         fontSize: 21,
                         fontWeight: 'bold',
                     }}>
-                    Cinsiyetinizi Seçiniz
+                    Doğum Tarihini Seç
                 </Text>
 
                 <Text style={{
@@ -502,25 +503,18 @@ const MultiStepForm = () => {
         }
     };
 
-    // const handleNext = (data) => {
-    //     setFormData({ ...formData, ...data });
-    //     // if (currentStep < 2) {step eklediginde burdaki rakami da degistirmeliyiz
-    //     if (currentStep < 3) {
-    //         setCurrentStep(currentStep + 1);
-    //     } else {
-    //         console.log('Form Data:', formData);
-    //         // Formu tamamlama işlemini burada yapabilirsiniz.
-    //     }
-    // };
+
 
     const handleNext = (data) => {
         setFormData({ ...formData, ...data });
         if (currentStep < 3) {
             setCurrentStep(currentStep + 1);
         } else {
-            saveDataToFirebase(); // Tüm bilgiler toplanınca kaydet
+            // saveDataToFirebase(); // Tüm bilgiler toplanınca kaydet
+            saveUserData();
         }
     };
+
 
 
     // const handleBack = () => {
@@ -534,25 +528,33 @@ const MultiStepForm = () => {
     };
 
 
-    const saveDataToFirebase = async () => {
-        const user = auth().currentUser;
+
+    const saveUserData = () => {
+        const user = auth().currentUser; 
+    
         if (user) {
-            try {
-                // Kullanıcı bilgilerini Firebase Firestore'a kaydediyoruz
-                const uid = user.uid;
-                await firestore().collection('users').doc(uid).set({
-                    ...formData,
-                    email: user.email, // Kullanıcının e-posta adresi
-                    createdAt: firestore.FieldValue.serverTimestamp(), // Zaman damgası
-                });
-                console.log('Bilgiler Firebase\'e kaydedildi:', formData);
-            } catch (error) {
-                console.error('Firebase\'e veri kaydedilirken hata oluştu:', error);
-            }
+            database()
+                // .ref(`/users/${user.uid}`) // Kullanıcı UID'sini düğüm olarak kullanıyoruz
+                .ref(`/users/${user.uid}`) 
+                .set({
+                    userName: user.displayName,
+                    email: user.email,
+                    name : formData.name,
+                    relationshipStatus: formData.relationshipStatus, 
+                    birthdate: formData.date ? formData.date.toLocaleDateString() : '', 
+                    gender : formData.gender,
+
+
+                })
+                .then(() => console.log('Kullanıcı verisi kaydedildi!'))
+                .catch(error => console.error('Hata:', error));
         } else {
-            console.log('Kullanıcı oturumu açık değil.');
+            console.log('Kullanıcı oturum açmamış.');
         }
     };
+    
+
+
 
     return (
         <SafeAreaView style={{ flex: 1, backgroundColor: "rgba(254,246,240,255)" }}>
@@ -645,7 +647,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#DDDDDD',
         width: '100%',
         alignItems: 'center',
-        borderRadius : 15
+        borderRadius: 15
     },
 
 
@@ -653,9 +655,9 @@ const styles = StyleSheet.create({
 
     dateContainer: {
         flex: 1,
-       // justifyContent: 'center',
+        // justifyContent: 'center',
         padding: 20,
-       // alignItems: 'center',
+        // alignItems: 'center',
         //  backgroundColor : 'red',
         //paddingRight : 16
     },
@@ -664,13 +666,13 @@ const styles = StyleSheet.create({
         color: 'gray',
         textAlign: 'center',
         marginVertical: 10,
-        marginTop : 20
+        marginTop: 20
     },
     datePicker: {
         position: 'absolute',
         bottom: 0,
         flex: 1,
-       
+
         // paddingRight : 15,
         // marginRight : 14
         //backgroundColor : 'purple'
