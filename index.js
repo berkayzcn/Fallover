@@ -3,8 +3,9 @@
  */
 
 import {AppRegistry} from 'react-native';
-import App from './App';
+//import App from './App';
 // import App from './src/Pages/PapatyaFali';
+ import App from './src/Pages/UserStepsIndicator';
 //import App from './src/Components/Cards'
 //import App from './src/Denemeler/stepsBarDeneme';
 //import App from './src/falcarddeneme';

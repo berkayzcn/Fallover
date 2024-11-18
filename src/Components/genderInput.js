@@ -81,18 +81,29 @@ const styles = StyleSheet.create({
   },
   selectionButton: {
     padding: 10,
-    borderWidth: 2,
-    //borderColor: '#ccc',
-    // borderColor: 'purple',
-    borderColor: '#6856c2',
-    borderRadius: 20,
+    borderRadius: 15,
+    borderTopWidth: 1,
+    borderLeftWidth: 1,
+    borderBottomWidth: 4, // alt kenar daha kalın
+    borderRightWidth: 4,
     alignItems: 'center',
+   // backgroundColor: '#d2e8ff',
+    backgroundColor: 'rgba(210, 232, 255, 0.5)',
+    backgroundColor: 'rgba(243,151,26,255)',
+    backgroundColor: 'rgba(243,159,26,255)',
+    width : 330,
+  
+
+
+
+
+    
   },
   buttonText: {
     fontSize: 17,
     // color : 'white',
     // color : 'purple',
-    color : '#6856c2',
+    // color : '#6856c2',
     fontWeight : 'bold',
     fontFamily : 'MarkerFelt-Thin'
   },

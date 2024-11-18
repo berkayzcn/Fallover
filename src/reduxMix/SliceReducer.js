@@ -14,6 +14,12 @@ const initialState = {
   email : null,
 
   falci : null,
+
+
+  name: '',
+  birthdate: null,
+  gender: '',
+  relationshipStatus: '',
 };
 
 const genderSlice = createSlice({

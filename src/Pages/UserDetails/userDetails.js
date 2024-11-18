@@ -15,8 +15,8 @@ import Falcilar from "../../Components/FalciSecme/FalcilarCard";
 const Details = ({ navigation }) => {
     const [selectedSegment, setSelectedSegment] = useState(0); // Seçilen segmenti tutan state
     const [selectedImages, setSelectedImages] = useState({
-        segment1: [null, null, null, null],
-        segment2: [null, null, null, null],
+        segment1: [null, null, null],
+        segment2: [null, null, null],
     });
     const dispatch = useDispatch();
 
@@ -34,7 +34,7 @@ const Details = ({ navigation }) => {
     const selectImages = () => {
         ImagePicker.openPicker({
             multiple: true,
-            maxFiles: 4,
+            maxFiles: 3,
             mediaType: 'photo',
         }).then(images => {
             const imagePaths = images.map(image => image.path);
@@ -61,7 +61,7 @@ const Details = ({ navigation }) => {
             />
 
             <View style={styles.ImagesContainer}>
-                {selectedSegment === 0 ? 
+                {selectedSegment === 0 ?
                     selectedImages.segment1.map((image, index) => (
                         <TouchableOpacity key={index} onPress={selectImages}>
                             <Image
@@ -70,7 +70,7 @@ const Details = ({ navigation }) => {
                             />
                         </TouchableOpacity>
                     ))
-                : 
+                    :
                     selectedImages.segment2.map((image, index) => (
                         <TouchableOpacity key={index} onPress={selectImages}>
                             <Image
@@ -85,7 +85,7 @@ const Details = ({ navigation }) => {
             {/* Bu metin sadece Segment 1 seçili olduğunda gösterilecek */}
             {selectedSegment === 0 && (
                 <View style={styles.textContainer}>
-                    <Text>En iyi sonuç için 3 adet fincanın içini farklı açılardan </Text>
+                    <Text>En iyi sonuç için 2 adet fincanın içini farklı açılardan </Text>
                     <Text>ve 1 adet tabağın fotoğrafını ekle </Text>
                 </View>
             )}
@@ -94,9 +94,9 @@ const Details = ({ navigation }) => {
                 <View style={styles.textContainer}>
                     <Text>Senin yerine kahve iciyorum,</Text>
                     <Text>Guven bana !</Text>
-                    
+
                 </View>
-            ) }
+            )}
 
             <View style={styles.denemeContainer}>
                 <Input placeHolder={"İsim"} value={name} girilenDeger={handleNameChange} placeholderTextColor={"grey"} />
@@ -114,7 +114,7 @@ const Details = ({ navigation }) => {
 
             {/* <Button text={"Falcı Seç"} theme="third" onPress={() => navigation.navigate('Falcilar')} /> */}
             <Button text={"Falcı Seç"} theme="third" onPress={() => navigation.navigate('Falcilar')} />
-                {/* <Falcilar/> */}
+            {/* <Falcilar/> */}
         </View>
     );
 };
@@ -123,41 +123,64 @@ export default Details;
 
 const styles = StyleSheet.create({
     container: {
-        backgroundColor: "white",
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
+        //margin
+       // marginHorizontal : 22,
+        backgroundColor: "white",
+        backgroundColor: "#fef6eb",
+        backgroundColor: "rgba(254,246,240,255)",
+        
     },
     segmentedControl: {
         margin: 10,
+       // paddingHorizontal : 50,
         width: '80%',
     },
     ImagesContainer: {
+        // backgroundColor: 'rgba(240,225,255,255)',
+        // backgroundColor: "#6856c280",
+       
         flexDirection: 'row',
-        padding: 5,
-        backgroundColor: 'rgba(240,225,255,255)',
-    backgroundColor: "#6856c280",
-        
+        paddingVertical: 5,
+        paddingHorizontal : 39,
+        backgroundColor: '#d2e8ff',
+        backgroundColor: '#d2e8ff',
+        backgroundColor: '#ffefd4',
+        borderTopLeftRadius : 19, 
+        borderTopRightRadius : 19, 
+
+
     },
     image: {
         width: 80,
         height: 80,
         margin: 5,
         borderWidth: 3,
-        borderColor: 'purple',
+        borderColor: 'grey',
     },
     textContainer: {
+        //marginTop: 10, // Görüntülerin hemen altında olması için biraz boşluk bırakıyor
+        // backgroundColor : 
         justifyContent: 'center',
         alignItems: 'center',
         padding: 7,
-        //marginTop: 10, // Görüntülerin hemen altında olması için biraz boşluk bırakıyor
         backgroundColor: 'rgba(240,225,255,255)',
-        // backgroundColor : 
-        width : 370
+        backgroundColor: 'rgba(200,232,255,255)',
+        backgroundColor: 'rgba(210, 232, 255, 0.5)',
+        backgroundColor: '#fff7df',
+        backgroundColor: 'rgba(255, 247, 223, 0.9)',
+        backgroundColor: 'rgba(255, 239, 212, 0.4)',
+        borderBottomLeftRadius : 19, 
+        borderBottomRightRadius : 19, 
+        //width: 370,
     },
     denemeContainer: {
         alignItems: 'flex-start',
         justifyContent: 'center',
+        marginHorizontal : 13,
+        
     },
     genderContainer: {
         marginLeft: 11,
@@ -172,6 +195,7 @@ const styles = StyleSheet.create({
     RelationShip: {
         paddingTop: 8,
         borderRadius: 5,
+        //marginRight : 4
     },
 
     // textBackground : {

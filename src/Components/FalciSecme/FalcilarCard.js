@@ -101,6 +101,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor : '#fef6eb'
   },
   card: {
     width: CARD_WIDTH,

@@ -22,25 +22,6 @@ const SignIn = () => {
     const dispatch = useDispatch();
 
 
-    // useEffect(() => {
-        
-    //     const checkLoginStatus = async () => {
-    //         try {
-    //             const isLoggedIn = await AsyncStorage.getItem('isLoggedIn');
-    //             const userEmail = await AsyncStorage.getItem('userEmail');
-    //             console.log('isLoggedIn', isLoggedIn, userEmail)
-    //             if (isLoggedIn === 'true' && userEmail) {
-                   
-    //                 dispatch(setEmail(userEmail));
-    //                 navigation.navigate('Details');
-    //             }
-    //         } catch (e) {
-    //             console.log('LoginHata.', e);
-    //         }
-    //     };
-
-    //     checkLoginStatus();
-    // }, []);
 
     useEffect(() => {
         // Giriş yapılıp yapılmadığını kontrol et.
@@ -113,7 +94,8 @@ const SignIn = () => {
             dispatch(setEmail(user.email));
             AsyncStorage.setItem('isLoggedIn', 'true')
             AsyncStorage.setItem('userEmail', user.email)
-            navigation.navigate("Details")
+            // navigation.navigate("Home")
+            navigation.navigate("userIndicator")
 
 
         } catch (error) {

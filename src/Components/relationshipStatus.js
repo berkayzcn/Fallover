@@ -72,14 +72,14 @@ const RelationShipSelection = () => {
 
 const styles = StyleSheet.create({
   container: {
-    
-    //backgroundColor: '#fcc203',
-    width : 375,
+  
+    width : 330,
     borderRadius : 40,
-    marginLeft : 10,
-    
+    marginLeft : 12,
+
     //paddingTop : 6 //padding icten verir margin distan verir
-    marginTop : 6
+    marginTop : 6,
+
   },
 
   selectionButton: {
@@ -91,13 +91,23 @@ const styles = StyleSheet.create({
     borderRadius: 7,
     alignItems: 'center',
     // borderColor: 'purple',
-    borderColor: '#6856c2',
+   // borderColor: '#6856c2',
+
+    borderRadius: 15,
+    borderTopWidth: 1,
+    borderLeftWidth: 1,
+    borderBottomWidth: 4, // alt kenar daha kalın
+    borderRightWidth: 4,
+    backgroundColor: 'rgba(243,159,26,255)',
+    
+
+
 
   },
   buttonText: {
-    fontSize: 15,
-    color : '#6856c2',
-    fontWeight : '500',
+    fontSize: 17,
+    fontWeight : 'bold',
+    fontFamily : 'MarkerFelt-Thin'
     
   },
   modalContainer: {
@@ -116,7 +126,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 24,
     marginBottom: 20,
-    color : "#6856c2"
+   // color : "#6856c2"
   },
   genderOption: {
     padding: 15,
@@ -130,10 +140,16 @@ const styles = StyleSheet.create({
     marginTop: 20,
     padding: 10,
     backgroundColor: '#6856c2',
+    backgroundColor: '#d2e8ff',
+    borderTopWidth: 1,
+    borderLeftWidth: 1,
+    borderBottomWidth: 4, // alt kenar daha kalın
+    borderRightWidth: 4,
+
     borderRadius: 5,
   },
   closeButtonText: {
-    color: 'white',
+    //color: 'white',
     fontSize: 18,
   },
 });

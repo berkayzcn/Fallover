@@ -163,18 +163,18 @@ import React, { useState } from 'react';
 import { View, Text, FlatList, TouchableOpacity, Image, StyleSheet, Dimensions } from 'react-native';
 
 const horoscopes = [
-  { id: '1', name: 'Koç', image: require('../../Assets/horoscope.png') },
-  { id: '2', name: 'Boğa', image: require('../../Assets/horoscope.png') },
-  { id: '3', name: 'İkizler', image: require('../../Assets/horoscope.png') },
-  { id: '4', name: 'Yengeç', image: require('../../Assets/horoscope.png') },
-  { id: '5', name: 'Aslan', image: require('../../Assets/horoscope.png') },
-  { id: '6', name: 'Başak', image: require('../../Assets/horoscope.png') },
-  { id: '7', name: 'Terazi', image: require('../../Assets/horoscope.png') },
-  { id: '8', name: 'Akrep', image: require('../../Assets/horoscope.png') },
-  { id: '9', name: 'Yay', image: require('../../Assets/horoscope.png') },
-  { id: '10', name: 'Oğlak', image: require('../../Assets/horoscope.png') },
-  { id: '11', name: 'Kova', image: require('../../Assets/horoscope.png') },
-  { id: '12', name: 'Balık', image: require('../../Assets/horoscope.png') },
+  { id: '1', name: 'Koç', image: require('../../Assets/koc.png') },
+  { id: '2', name: 'Boğa', image: require('../../Assets/boga.png') },
+  { id: '3', name: 'İkizler', image: require('../../Assets/ikizler.png') },
+  { id: '4', name: 'Yengeç', image: require('../../Assets/yengec.png') },
+  { id: '5', name: 'Aslan', image: require('../../Assets/aslan.png') },
+  { id: '6', name: 'Başak', image: require('../../Assets/basak.png') },
+  { id: '7', name: 'Terazi', image: require('../../Assets/terazi.png') },
+  { id: '8', name: 'Akrep', image: require('../../Assets/akrep.png') },
+  { id: '9', name: 'Yay', image: require('../../Assets/yay.png') },
+  { id: '10', name: 'Oğlak', image: require('../../Assets/oglak.png') },
+  { id: '11', name: 'Kova', image: require('../../Assets/kova.png') },
+  { id: '12', name: 'Balık', image: require('../../Assets/balik.png') },
   // Diğer burçları buraya ekleyebilirsin
 ];
 
@@ -229,6 +229,9 @@ const styles = StyleSheet.create({
     // height: 120, // Kartın yüksekliği
     height: 167, // Kartın yüksekliği
     backgroundColor: '#f9f9f9',
+    //backgroundColor: '#fde4dd',
+   // backgroundColor: '#cce4eb',
+   // backgroundColor: ' rgb(9,63,121, 64)',
     alignItems: 'center',
     justifyContent: 'center',
     padding: 12,
@@ -237,11 +240,26 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     marginBottom: 16, // Kartlar arasında dikey boşluk
      shadowOpacity : 1,
-     shadowColor : 'grey'
+     shadowColor : 'grey',
+
+
+      borderTopWidth: 1,
+        borderLeftWidth: 1,
+        borderBottomWidth: 4, // alt kenar daha kalın
+        borderRightWidth: 4,
+
+        //golge ile kalin kenar
+        shadowOpacity: 1,
+        shadowOffset: 1,
+        shadowOffset: {
+            width: 3, // sağa doğru
+            height: 3,  //aşağı doğru
+        },
+        shadowOpacity: 0.6
   },
   image: {
-    width: 50,
-    height: 50,
+    width: 70,
+    height: 74,
     marginBottom: 8,
   },
   name: {

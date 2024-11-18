@@ -4,14 +4,17 @@ import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 const Boxes = ({image, text}) => {
     return(
+        
         <View style={styles.container}>  
             <TouchableOpacity>
                 <View>
                     {/* <Image style={styles.image} source={image}/> */}
                     <Image style={styles.image} source={image}/>
-                    <Text style={styles.text}>{text}</Text>
+
+                 
                 </View>
             </TouchableOpacity>
+            <Text style={styles.text}>{text}</Text>
         </View>
     )
 }
@@ -23,10 +26,9 @@ const styles = StyleSheet.create({
         // width : 40,
         // height : 40
         flex : 1,
-        borderWidth : 3,
+       // marginHorizontal : 15,
+       
         borderRadius : 14,
-        borderColor : 'purple',
-        borderColor : 'grey',
         margin : 4,
         alignItems : 'center',
         width : 50,
@@ -35,11 +37,20 @@ const styles = StyleSheet.create({
         shadowOpacity : 1,
         shadowOffset : 1,
         justifyContent : 'center',
+        
+        
+        borderColor : 'black',
+        borderTopWidth: 1,
+        borderLeftWidth: 1,
+        borderBottomWidth: 4, // alt kenar daha kalın
+        borderRightWidth: 4,
+       
+
 
         //shadowRadius : 2,
     },
     image : {
-        width : 60,
+        width : 62,
         height : 60,
        // margin : 3,
        marginLeft : 13,
@@ -51,8 +62,16 @@ const styles = StyleSheet.create({
 
     text : {
         //margin : 2,
+        color : 'black',
         marginBottom : 4,
-        fontFamily: 'MarkerFelt-Thin',
-        fontWeight : '100'
+        //fontFamily: 'MarkerFelt-Thin',
+        
+        //fontFamily: 'Hoefler Text',
+        //fontFamily: 'Menlo-Bold',
+        //fontFamily: 'Gilsans',
+        fontWeight : 'bold',
+        fontSize : 13,
+   
+        //fontWeight : '100'
     }
 })

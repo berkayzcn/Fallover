@@ -4,8 +4,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Button from "../Button";
 import { useNavigation } from "@react-navigation/native";
 import LinearGradient from "react-native-linear-gradient";
-import Icon3 from 'react-native-vector-icons/FontAwesome5'
-
 
 
 const WelcomeCard = ({ usernName }) => {
@@ -14,58 +12,48 @@ const WelcomeCard = ({ usernName }) => {
 
     return (
 
-        //Safearea yi temizleyince uyguladigimiz view da kaldiramadigimiz o bosluklar gitti
-        // <SafeAreaView styl={styles.safeArea}> 
-        // <TouchableOpacity onPress={() => navigation.navigate("FalDetails")}>
+        <View style={{ marginTop: 17 }}>
 
-        //  <LinearGradient colors={['#00bf8f', '#001550']} style = {{ borderBottomLeftRadius : 32, borderBottomRightRadius : 32}} >
-        //  <LinearGradient colors={['#da4453', '#89216b']} style = {{ borderBottomLeftRadius : 32, borderBottomRightRadius : 32}} >
-        //  <LinearGradient colors={['#4b6cb7', '#182848']} style = {{ borderBottomLeftRadius : 32, borderBottomRightRadius : 32}} >
-        //<LinearGradient colors={['#00bf8f', '#373b44']} style = {{ borderBottomLeftRadius : 32, borderBottomRightRadius : 32}} >
-        <LinearGradient colors={['#134e5e', '#71b280']} style={{ borderBottomLeftRadius: 32, borderBottomRightRadius: 32 }} >
+            <View style={{ marginHorizontal: 19, marginBottom: 15 }}>
+                <Text style={styles.welcomeText}>
+                    Hoșgeldin,
+                </Text>
+            </View>
+
             <View style={styles.container}>
-
-                <View style={styles.tabright}>
-                    <View style={styles.tabTextContainer}>
-                        <Text style={{ color: 'black' }}>255</Text>
-                        <Icon3 name="coins" size={17} style={{ paddingLeft: 3 }} color="gold" />
-                    </View>
-
-                </View>
                 <View style={styles.falciContainer}>
 
-                    <View style={{ flexDirection: 'column', }}>
+                    <View style={{ flexDirection: 'column', justifyContent: 'center', alignItems: 'center', paddingLeft: 8, paddingTop: 5 }}>
 
+                        <Text style={styles.textStyle}>Ne sevdigin belli, ne sevmedigin </Text>
+                        <Text style={styles.textStyle}>papatya fali gibi</Text>
 
-
-                        <Text style={styles.userName}>Hoş geldin {usernName}</Text>
-                        <Text style={styles.welcomeText}>Ne sevdigin belli, ne sevmedigin </Text>
-                        <Text style={styles.welcomeText}>papatya fali gibi</Text>
-                        {/* <View style={{width :120, height : 30, backgroundColor : 'white', alignContent : 'center', alignItems : 'center', flex : 1}}>
-
-                    </View> */}
-                        <Button text={'Papatya Falıma Bak'} theme="fourth" onPress={() => navigation.navigate("PapatyaFali")} />
+                        <View style={styles.butoncontainer}>
+                            <Button text={'Papatya Falıma Bak'} theme="fourth" onPress={() => navigation.navigate("PapatyaFali")} />
+                        </View>
 
                     </View>
 
                     <View style={{
                         //alignContent: 'center', 
-                        //alignItems:'center', 
-                        justifyContent: 'center',
-                        marginLeft: 15,
-                        
+                        alignItems: 'flex-end',
+                        justifyContent: 'flex-end',
+                        //marginLeft: 3
+                        paddingLeft: 4,
+                        marginLeft: 21,
+                        //backgroundColor : 'blue'
                     }}>
                         {/* <Image source={require('../../Assets/falciDilek.jpeg')} style={styles.image} /> */}
                         <Image source={require('../../Assets/womanCat.png')} style={styles.image} />
                     </View>
+
+
                 </View>
 
 
             </View >
-        </LinearGradient>
+        </View>
 
-        // </TouchableOpacity>
-        // </SafeAreaView>
     )
 }
 
@@ -75,38 +63,45 @@ const styles = StyleSheet.create({
 
 
     container: {
-        //borderRadius: 15,
-        borderBottomRightRadius: 32,
-        borderBottomLeftRadius: 32,
-        // borderColor: '#2d4cb3',
-        //borderWidth: 1,
-        //marginLeft: 6,
-        //marginRight: 6,
-        padding: 13,
+        borderRadius: 15,
+        marginHorizontal: 20,
 
-        paddingTop: 70,
+        //kenarlik ile kalin kenar
+        borderTopWidth: 1,
+        borderLeftWidth: 1,
+        borderBottomWidth: 4, // alt kenar daha kalın
+        borderRightWidth: 4,
+
+        //golge ile kalin kenar
+        shadowOpacity: 1,
+        shadowOffset: 1,
+        shadowOffset: {
+            width: 3, // sağa doğru
+            height: 3,  //aşağı doğru
+        },
+        shadowOpacity: 0.6, // gölgenin opaklığı
+
 
         // backgroundColor: "#6856c2",
         // backgroundColor: "blue",
         // backgroundColor: "#5232a8", //guzel
         // backgroundColor: "#2d4cb3",
-        // position : 'absolute',
-        // top : 0
-        //flex : 1
+        backgroundColor: '#d2e8ff',
 
 
-        //alignContent : 'flex-end',
     },
 
     falciContainer: {
         flexDirection: 'row',
-        marginTop : 15
     },
 
     image: {
-        width: 175,
-        height: 195,
-        borderRadius: 45,
+        width: 95,
+        height: 135,
+
+
+        // backgroundColor : 'grey'
+        //borderRadius: 45,
         // alignSelf: 'flex-end',
         //flexDirection: 'row'
         // alignContent : 'center',
@@ -128,48 +123,68 @@ const styles = StyleSheet.create({
     },
 
 
+    textStyle: {
+
+        color: 'black',
+        fontSize: 17,
+        fontWeight: '400',
+        marginBottom: 3,
+        fontFamily: 'GillSans',
+        //fontFamily: 'Iowan Old Style',
+        //fontFamily: 'HoeflerText-Black',
+        //fontFamily: 'Menlo-Bold',
+        //fontFamily: 'Hoefler Text',
+        // fontFamily: 'PHOSPHATE',
+        //fontFamily: 'HoeflerText-Black',
+        //fontFamily: 'Bradley Hand', //G
+        //fontFamily: 'Menlo-Bold',
+        //fontFamily: 'Iowan Old Style',
+        //fontFamily: 'AmericanTypewriter-CondensedLight',
+        //fontFamily: 'Hoefler Text',        
+        //      fontFamily: 'American Typewriter',
+        //fontFamily: 'Marker Felt', //G
+        //fontWeight : '500',
+        //fontFamily: 'AcademyEngravedLetPlain',
+        //fontFamily: 'Noteworthy', //G
+        //fontFamily: 'Copperplate', //G
+        paddingLeft: 4
+
+    },
+
     welcomeText: {
-        color: 'white',
-        fontSize: 16,
-        marginBottom: 3
+        fontSize: 27,
+        marginBottom: 3,   
+        //fontFamily: 'HoeflerText-Black',
+        //fontFamily: 'Bodoni 72 Smallcaps',
+        fontFamily: 'Chalkduster',
+
+        paddingLeft: 4,
+        //fontFamily: 'Bradley Hand', //G
+        //fontFamily: 'Menlo-Bold',
+        //fontFamily: 'Iowan Old Style',
+        //fontFamily: 'AmericanTypewriter-CondensedLight',
+        //fontFamily: 'Hoefler Text',        
+        //      fontFamily: 'American Typewriter',
+        //fontFamily: 'Marker Felt', //G
+        //fontWeight : '500',
+        //fontFamily: 'AcademyEngravedLetPlain',
+        //fontFamily: 'Noteworthy', //G
+        //fontFamily: 'Copperplate', //G
     },
 
 
     butoncontainer: {
-        width: 58,
-        height: 34,
-        backgroundColor: 'purple'
+        width: 208,
+        height: 47,
+        // backgroundColor: 'purple',
+        // justifyContent : 'flex-end',
+        alignItems: 'center'
     },
 
 
     butonText: {
         color: 'white'
-    },
-
-    tabTextContainer: {
-        justifyContent: 'center',
-        marginRight: 14,
-        flexDirection: 'row',
-        //borderWidth : 1,
-        //borderColor : 'gold',
-        backgroundColor: '#f0efeb',
-        borderRadius: 7,
-        padding: 7,
-        alignItems: 'flex-end',
-        justifyContent: 'flex-end'
-
-
-    },
-
-    tabright: {
-        flexDirection: 'row',
-        // alignItems : 'flex-end',
-        justifyContent: 'flex-end',
-        //backgroundColor : 'blue',
-        // marginTop : 50,
-        //marginBottom : 64
-    },
-
+    }
 
 
 

@@ -1,5 +1,3 @@
-
-
 import React from "react";
 import { StyleSheet, Text, View, TouchableOpacity, Image, ScrollView } from "react-native";
 import FalCard from "../../Components/FalListCard/falListCard";
@@ -19,9 +17,9 @@ const FalList = () => {
         navigation.navigate('Details');
     };
 
-     const burcNav = () => {
+    const burcNav = () => {
         navigation.navigate("BurcYorum")
-     }
+    }
 
     // const presButton = (navigation) => {
     //     navigation.navigate({navigation})
@@ -37,57 +35,40 @@ const FalList = () => {
     const cardImage3 = require('./../../Assets/removeAdd.png');
 
     return (
+
         <View style={styles.container}>
             {/* <View style={{ marginTop: 9, marginBottom: 5, marginHorizontal: 4 }}> */}
-            <View style={{ marginBottom: 5, }}>
+
+            <View style={{ marginBottom: 5, marginTop: 14 }}>
                 <WelcomeCard />
             </View>
 
+
+
+            <View style={{ marginHorizontal: 15, marginTop: 23 }}>
+                <Text style={styles.cardText}>Fal ve Daha fazlası</Text>
+            </View>
+
+            <View style={{ marginBottom: 15 }}>
+                {/* Yatay kaydırılabilir kartlar */}
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.scrollContainer}>
+                    {/* Burç Yorum Kartı */}
+                    <Cards image={cardImage} text1={"Kahve"} text2={"Falı"} onPress={handleButtonPress} backgroundColor={'#fde4dd'} />
+                    {/* <Cards image={card2Image2} text1={"Günlük Burç"} text2={"Yorumun"} onPress={burcNav} backgroundColor={'#d2e8ff'} /> */}
+                    <Cards image={card2Image2} text1={"Günlük Burç"} text2={"Yorumun"} onPress={burcNav} backgroundColor={'#cce4eb'} />
+                    <Cards image={cardImage} text1={"Fallarımı"} text2={"Göster"} />
+
+                </ScrollView>
+            </View>
+
+            <View style={{ marginHorizontal: 15, marginTop: 23, marginBottom: 7 }}>
+                <Text style={styles.cardText2}>Altın Al & Kazan</Text>
+            </View>
             <View style={styles.boxesContainer}>
-                <Boxes text={"Altın Satın Al"} image={localImage} />
+                <Boxes text={"Altın Al"} image={localImage} />
                 <Boxes text={'Altın Kazan!'} image={localImage2} />
                 <Boxes text={"Reklam Kaldır"} image={removeAdd} />
             </View>
-
-            {/* Yatay kaydırılabilir kartlar */}
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.scrollContainer}>
-                {/* Burç Yorum Kartı */}
-        
-                    <Cards image={cardImage} text1={"Kahve"} text2={"Falı"} onPress={handleButtonPress}/>
-                    <Cards image={card2Image2} text1={"Günlük Burç"} text2={"Yorumun"} onPress={burcNav}/>
-                    <Cards image={cardImage} text1={"Fallarımı"} text2={"Göster"} />
-                    <Cards image={cardImage} text1={"Günlük Burç"} text2={"Yorumun"} />
-        
-
-                {/* <View style={styles.card}>
-                    <Cards image={cardImage} text1={"Kahve"} text2={"Falı"} />
-                </View> */}
-
-                
-
-                {/* <View style={styles.card}>
-                    <BurcYorumCard />
-                </View> */}
-
-
-                {/* Fallarım Kartı */}
-                {/* <LinearGradient colors={['#667db6', '#0082c8']} style={styles.card}>
-                    <View style={styles.fallCardContent}>
-                        <Text style={styles.fallText}>Fallarım</Text>
-                        <FalCard falciName={"anonim"} falText={"Asdfasdf"} />
-                        <Button text={"Bütün Fallarımı Göster"} theme="fiveth" />
-                    </View>
-                </LinearGradient> */}
-
-                {/* Fal Kapat Kartı */}
-                {/* <LinearGradient colors={['#C33764', '#1D2671']} style={styles.card}>
-                    <TouchableOpacity style={styles.fixedButton} onPress={handleButtonPress}>
-                        <Image source={require('./../../Assets/coffeeCup.png')} style={styles.buttonImage} />
-                    </TouchableOpacity>
-                    <Text style={styles.belowText}>Fal Kapat</Text>
-                </LinearGradient> */}
-
-            </ScrollView>
 
 
 
@@ -101,14 +82,17 @@ export default FalList;
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor : 'white',
+        backgroundColor: 'white',
+        backgroundColor: "rgba(254,246,240,255)",
+
 
     },
     boxesContainer: {
         flexDirection: 'row',
-        margin: 5,
-        marginTop : 12,
-        marginBottom : 12
+        //margin: 5,
+        //marginTop: 12,
+        //marginBottom: 12,
+        marginHorizontal: 15
     },
     scrollContainer: {
         marginTop: 10,
@@ -116,9 +100,10 @@ const styles = StyleSheet.create({
         //shadowRadius : 82,
         // shadowOpacity : 1,
         // shadowColor : 'grey',
-        paddingTop : 6,
-        
-        
+        paddingTop: 3,
+        marginHorizontal: 12,
+
+
     },
     card: {
         width: 250, // Sabit genişlik
@@ -159,6 +144,37 @@ const styles = StyleSheet.create({
         fontFamily: 'Party LET',
         fontWeight: 'bold',
         marginTop: 10,
+    },
+
+    cardText: {
+        fontSize: 21,
+        fontWeight: '400',
+        marginBottom: 4,
+        marginTop : 4,
+        fontFamily: 'GillSans',
+        //fontFamily: 'HoeflerText-Black',
+        paddingLeft: 4,
+        fontWeight: 'bold',
+        //fontFamily: 'Menlo-Bold',
+        // fontFamily: 'Chalkduster',
+        //fontFamily: 'Copperplate', //G
+    },
+
+
+    cardText2: {
+        fontSize: 20,
+        fontWeight: '400',
+        marginBottom: 3,
+        fontFamily: 'GillSans',
+        fontFamily: 'Iowan Old Style',
+        fontFamily: 'HoeflerText-Black',
+        fontFamily: 'Menlo-Bold',
+        fontFamily: 'Hoefler Text',
+        fontFamily: 'GillSans',
+
+        paddingLeft: 4,
+        fontWeight: 'bold',
+        color: 'grey'
     },
 });
 

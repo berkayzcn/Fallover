@@ -98,7 +98,8 @@ export default DatePickerExample;
 
 const styles = StyleSheet.create({
   bigContainer: {
-    flexDirection: 'column'
+    flexDirection: 'column',
+   
   },
   containerStyle: {
     // flex: 1, 
@@ -119,23 +120,33 @@ const styles = StyleSheet.create({
   burcContainer: {
     flexDirection: 'row',
     borderRadius: 5,
-    borderWidth: 0,
-    //borderColor: 'white',
-    borderRadius: 15,
+    // borderWidth: 0,
+    // borderRadius: 15,
+    // borderTopWidth: 1,
+    // borderLeftWidth: 1,
+    //  borderBottomWidth: 4, // alt kenar daha kalın
+    //  borderRightWidth: 4,
     marginTop: 10,
     //backgroundColor: '#fcc203',
     backgroundColor: '(rgba(240,225,255,255))',
+    backgroundColor: 'rgba(210, 232, 255, 0.5)',
+    backgroundColor: '(rgba(243,179,26,255))',
+
+  
+    
+
+
 
 
     paddingLeft: 6,
   },
 
   burcText: {
-    fontWeight: '200',
+    // fontWeight: '100',
     fontSize: 18,
     fontFamily: 'MarkerFelt-Thin',
     padding: 7,
-    color: '#6856c2'
+    //color: '#6856c2'
 
   },
 

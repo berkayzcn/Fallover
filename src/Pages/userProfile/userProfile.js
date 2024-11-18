@@ -15,7 +15,7 @@ const WelcomeCard = ({ usernName }) => {
         // <SafeAreaView styl={styles.safeArea}> 
         // <TouchableOpacity onPress={() => navigation.navigate("FalDetails")}>
 
-        <View>
+        <View style={{backgroundColor: "rgba(254,246,240,255)", flex : 1}}>
 
             <View style={styles.container}>
 
@@ -40,7 +40,7 @@ const WelcomeCard = ({ usernName }) => {
 
             
 
-            <View style={{ marginLeft: 13, marginTop : 5, backgroundColor : 'white', width : 370, height : 350 }}>
+            <View style={{ marginHorizontal : 22, height : 350, paddingTop : 15, }}>
                 <Text style={{ fontWeight: '450', fontSize: 25 }}>
                     Fallarım
                 </Text>
@@ -74,11 +74,14 @@ const styles = StyleSheet.create({
 
 
     container: {
+
         borderRadius: 15,
-        borderColor: 'blue',
-        borderWidth: 2,
-        marginLeft: 6,
-        marginRight: 6,
+        borderTopWidth: 1,
+        borderLeftWidth: 1,
+        borderBottomWidth: 4, // alt kenar daha kalın
+        borderRightWidth: 4,
+        marginHorizontal: 20,
+
         padding: 13,
         justifyContent: 'center',
         alignItems: 'center',
@@ -86,6 +89,9 @@ const styles = StyleSheet.create({
         // backgroundColor: "blue",
         backgroundColor: "#5232a8", //guzel
         backgroundColor: "#2d4cb3",
+        backgroundColor: '#d2e8ff',
+
+
         // backgroundColor: "white",
         // position : 'absolute',
         // top : 0
