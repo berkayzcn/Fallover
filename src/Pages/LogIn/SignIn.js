@@ -11,6 +11,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { setEmail } from "../../reduxMix/SliceReducer";
 import { useDispatch } from "react-redux";
 
+import database from '@react-native-firebase/database';
+
 GoogleSignin.configure({
     
     webClientId: '939734907540-iq8o1kvquoiaqrt6endkfo183q5senlm.apps.googleusercontent.com',
@@ -44,7 +46,22 @@ const SignIn = () => {
         checkLoginStatus();
     }, []);
 
+//sonkod
+const checkUserInDatabase = async (email) => {
+    try {
+        const snapshot = await database()
+            .ref('/users') // Kullanıcıların tutulduğu düğüm
+            .orderByChild('email') // Eposta ile sıralama yapıyoruz
+            .equalTo(email) // Giriş yapan kullanıcının e-posta adresini karşılaştır
+            .once('value');
 
+        return snapshot.exists(); // Eğer kullanıcı varsa true döner
+        console.log('Kullanici bulundu')
+    } catch (error) {
+        console.error('Firebase sorgusu sırasında bir hata oluştu:', error);
+        return false;
+    }
+};
 
     async function onAppleButtonPress() {
         // Start the sign-in request
@@ -69,39 +86,42 @@ const SignIn = () => {
 
 
 
-    async function onGoogleButtonPress() {
-        try {
+    
+const onGoogleButtonPress = async () => {
+    try {
+        // Google ile giriş işlemleri
+        await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+        const { idToken, user } = await GoogleSignin.signIn();
+        const googleCredential = auth.GoogleAuthProvider.credential(idToken);
 
+        // Firebase kimlik doğrulama
+        await auth().signInWithCredential(googleCredential);
 
-            // Check if your device supports Google Play
-            await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
-            // Get the users ID token
-            const { idToken, user } = await GoogleSignin.signIn();
+        const userEmail = user.email; // Kullanıcının e-postası
+        dispatch(setEmail(userEmail));
 
-            console.log(user)
-            // navigation.navigate("Details")
-            // Create a Google credential with the token
-            const googleCredential = auth.GoogleAuthProvider.credential(idToken);
+        // Firebase'de e-posta kontrolü
+        const isUserInDatabase = await checkUserInDatabase(userEmail);
 
-            //for get email to redux
-            //const userCredential = await auth().signInWithCredential(googleCredential),
-            
-            // Sign-in the user with the credential
-            // console.log(googleCredential)
-            
-            //return auth().signInWithCredential(googleCredential);
-            await auth().signInWithCredential(googleCredential);
-            dispatch(setEmail(user.email));
-            AsyncStorage.setItem('isLoggedIn', 'true')
-            AsyncStorage.setItem('userEmail', user.email)
-            // navigation.navigate("Home")
-            navigation.navigate("userIndicator")
-
-
-        } catch (error) {
-            console.log(error)
+        if (isUserInDatabase) {
+            // Eğer kullanıcı veritabanında varsa
+            AsyncStorage.setItem('isLoggedIn', 'true');
+            AsyncStorage.setItem('userEmail', userEmail);
+            navigation.navigate("Home");
+            console.log('Kullanıcı bulundu.');
+        } else {
+            // Eğer kullanıcı veritabanında yoksa
+            console.log('Kullanıcı bulunamadı.');
+            // İsterseniz kullanıcıyı ekleyebilir veya bir mesaj gösterebilirsiniz
+            navigation.navigate('userIndicator'); // Örn: Kayıt sayfasına yönlendirme
         }
+    } catch (error) {
+        console.error('Google ile giriş hatası:', error);
     }
+};
+
+
+
 
     return (
         <ImageBackground source={require('../../Assets/falloverLogo12.jpeg')} style={styless.backgroundImage} >

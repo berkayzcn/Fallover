@@ -2470,6 +2470,11 @@
   resolved "https://registry.yarnpkg.com/@react-native-firebase/database/-/database-21.5.0.tgz#ae3c1ebbb539af2a4b7a6dd92ebcc35b04a71582"
   integrity sha512-pZo1mo9O8IgIxk6n0z+sLFerpx2i690aVkW0XCYjzDqZVzGE9lWScDcgRoU/TXwbh7IpvJc9MwXHzgA3RDZO6A==
 
+"@react-native-firebase/firestore@^21.5.0":
+  version "21.5.0"
+  resolved "https://registry.yarnpkg.com/@react-native-firebase/firestore/-/firestore-21.5.0.tgz#f3b3064476163e6cb7c804d8dd6024d0bc619564"
+  integrity sha512-DEey/lLqwHOcbbby8ljV4hgScj2RM6MqxxDAA78jLsD86NZ8VxMxIN+YAug8ayc9akUt1FdJ+FgIbkW1qgJ+KQ==
+
 "@react-native-google-signin/google-signin@^12.2.1":
   version "12.2.1"
   resolved "https://registry.yarnpkg.com/@react-native-google-signin/google-signin/-/google-signin-12.2.1.tgz#242247ab18ea7bb3a1dcabb50df7ad236f104294"
