@@ -12,6 +12,8 @@ import ImagePicker from 'react-native-image-crop-picker';
 import { useDispatch, useSelector } from "react-redux";
 import { setName, setProfession, setImages } from "../../reduxMix/SliceReducer";
 import Falcilar from "../../Components/FalciSecme/FalcilarCard";
+
+
 const Details = ({ navigation }) => {
     const [selectedSegment, setSelectedSegment] = useState(0); // Seçilen segmenti tutan state
     const [selectedImages, setSelectedImages] = useState({
@@ -21,6 +23,7 @@ const Details = ({ navigation }) => {
     const dispatch = useDispatch();
 
     const name = useSelector((state) => state.gender.username);
+    console.log('namenamename2', name)
     const profession = useSelector((state) => state.gender.profession);
 
     const handleNameChange = (text) => {
@@ -113,7 +116,8 @@ const Details = ({ navigation }) => {
             </View>
 
             {/* <Button text={"Falcı Seç"} theme="third" onPress={() => navigation.navigate('Falcilar')} /> */}
-            <Button text={"Falcı Seç"} theme="third" onPress={() => navigation.navigate('Falcilar')} />
+            {/* <Button text={"Falcı Seç"} theme="third" onPress={() => navigation.navigate('Falcilar')} /> */}
+            <Button text={"Falcı Seç"} theme="third" onPress={() => navigation.navigate('Secilen')} />
             {/* <Falcilar/> */}
         </View>
     );

@@ -5,7 +5,8 @@ import Modal from 'react-native-modal'
 import DatePicker from 'react-native-date-picker';
 import auth from '@react-native-firebase/auth';
 import database from '@react-native-firebase/database';
-
+import { useDispatch } from 'react-redux';
+import { setName1, setBirthDate1, setRelationship1, setGender1 } from '../../reduxMix/SliceReducer';
 
 
 const StepOne = ({ onNext }) => {
@@ -81,16 +82,6 @@ const StepOne = ({ onNext }) => {
                 </TouchableOpacity>
             </View>
 
-
-
-
-            {/* <Button
-                title="İleri"
-                onPress={() => onNext({ name })}
-                disabled={!name.trim()} //Name bosken buton devre disi 
-
-            //trim() fonksiyonu, name değerinde yalnızca boşluk girildiğinde de butonu devre dışı bırakmak için kullanılır.
-            /> */}
         </KeyboardAvoidingView>
     );
 };
@@ -277,6 +268,7 @@ const StepThree = ({ onNext, onBack }) => {
             <View style={{ marginTop: 11 }}>
 
                 <TouchableOpacity
+
                     onPress={() => onNext({ date })}
                     disabled={!isDateSelected}
 
@@ -490,14 +482,18 @@ const MultiStepForm = () => {
     const [currentStep, setCurrentStep] = useState(0);
     const [formData, setFormData] = useState({});
 
+    const dispatch = useDispatch();
+
     const getCurrentUser = () => {
         const user = auth().currentUser;
 
         if (user) {
+
             console.log('Email:', user.email);
             console.log('UID:', user.uid); // Kullanıcı kimlik bilgisi
             console.log('Display Name:', user.displayName); // Ad-Soyad
             console.log('Photo URL:', user.photoURL); // Kullanıcının fotoğrafı
+
         } else {
             console.log('Kullanıcı giriş yapmamış.');
         }
@@ -530,24 +526,33 @@ const MultiStepForm = () => {
 
 
     const saveUserData = () => {
-        const user = auth().currentUser; 
+        const user = auth().currentUser;
     
         if (user) {
+            const userData = {
+                userName: user.displayName,
+                email: user.email,
+                name: formData.name,
+                relationshipStatus: formData.relationshipStatus,
+                birthdate: formData.date ? formData.date.toLocaleDateString() : '',
+                gender: formData.gender,
+            };
+    
             database()
-                // .ref(`/users/${user.uid}`) // Kullanıcı UID'sini düğüm olarak kullanıyoruz
-                .ref(`/users/${user.uid}`) 
-                .set({
-                    userName: user.displayName,
-                    email: user.email,
-                    name : formData.name,
-                    relationshipStatus: formData.relationshipStatus, 
-                    birthdate: formData.date ? formData.date.toLocaleDateString() : '', 
-                    gender : formData.gender,
+                .ref(`/users/${user.uid}`)
+                .set(userData)
+                .then(() => {
 
-
+                    console.log('Kullanıcı verisi Firebase\'e kaydedildi!');
+                    
+                    dispatch(setName1(userData.name));
+                    dispatch(setBirthDate1(userData.birthdate));
+                    dispatch(setGender1(userData.gender));
+                    dispatch(setRelationship1(userData.relationshipStatus));
                 })
-                .then(() => console.log('Kullanıcı verisi kaydedildi!'))
-                .catch(error => console.error('Hata:', error));
+                .catch((error) => {
+                    console.error('Hata:', error);
+                });
         } else {
             console.log('Kullanıcı oturum açmamış.');
         }
@@ -555,16 +560,11 @@ const MultiStepForm = () => {
     
 
 
-
     return (
         <SafeAreaView style={{ flex: 1, backgroundColor: "rgba(254,246,240,255)" }}>
 
             <View style={styles.container}>
                 <ProgressBar currentStep={currentStep} onBack={handleBack} />
-                {/* {currentStep === 0 && <StepOne onNext={handleNext} onBack={handleBack} />}
-                {currentStep === 1 && <StepTwo onNext={handleNext} onBack={handleBack} />}
-                {currentStep === 2 && <StepThree onNext={handleNext} onBack={handleBack} />}
-                {currentStep === 3 && <StepFour onNext={handleNext} onBack={handleBack} />} */}
                 {currentStep === 0 && <StepOne onNext={handleNext} />}
                 {currentStep === 1 && <StepTwo onNext={handleNext} />}
                 {currentStep === 2 && <StepThree onNext={handleNext} />}

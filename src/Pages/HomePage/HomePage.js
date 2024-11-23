@@ -8,8 +8,13 @@ import Boxes from "../../Components/Boxes";
 import LinearGradient from "react-native-linear-gradient";
 import Button from "../../Components/Button";
 import Cards from "../../Components/Cards";
+import { useSelector } from "react-redux";
 
 const FalList = () => {
+
+    const name = useSelector(state => state.gender.name1);
+
+    console.log('namename',name);
 
     const navigation = useNavigation();
 
@@ -41,6 +46,7 @@ const FalList = () => {
 
             <View style={{ marginBottom: 5, marginTop: 14 }}>
                 <WelcomeCard />
+                <Text style = {{marginTop : 9, fontSize : 20}}>isim : {name}</Text>
             </View>
 
 

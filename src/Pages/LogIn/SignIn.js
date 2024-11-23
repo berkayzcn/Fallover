@@ -56,6 +56,7 @@ const checkUserInDatabase = async (email) => {
             .once('value');
 
         return snapshot.exists(); // Eğer kullanıcı varsa true döner
+        //snapshot.exists() metodu, Firebase'den alınan verinin var olup olmadığını kontrol eder.
         console.log('Kullanici bulundu')
     } catch (error) {
         console.error('Firebase sorgusu sırasında bir hata oluştu:', error);
@@ -92,10 +93,12 @@ const onGoogleButtonPress = async () => {
         // Google ile giriş işlemleri
         await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
         const { idToken, user } = await GoogleSignin.signIn();
+       
         const googleCredential = auth.GoogleAuthProvider.credential(idToken);
+        //Google kimlik bilgilerini Firebase'e uygun bir forma dönüştürür.
 
         // Firebase kimlik doğrulama
-        await auth().signInWithCredential(googleCredential);
+        await auth().signInWithCredential(googleCredential);//Firebase üzerinde oturum açmayı sağlar.
 
         const userEmail = user.email; // Kullanıcının e-postası
         dispatch(setEmail(userEmail));

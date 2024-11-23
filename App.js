@@ -388,6 +388,11 @@ const App = () => {
 
           />
 
+          <Stack.Screen
+          name="Secilen"
+          component={Secilen}
+          />
+
 
         </Stack.Navigator>
 

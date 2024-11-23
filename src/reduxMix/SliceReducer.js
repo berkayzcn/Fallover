@@ -3,23 +3,25 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
   selectedGender: null,
-  birthDate : null,
-  relationship : null,
+  birthDate: null,
+  relationship: null,
 
-  username : null,
-  profession : null,
+  username: null,
+  profession: null,
 
-  images : [null, null, null],
+  images: [null, null, null],
 
-  email : null,
+  email: null,
 
-  falci : null,
+  falci: null,
 
 
-  name: '',
-  birthdate: null,
-  gender: '',
-  relationshipStatus: '',
+  // name1: null,
+  // name1: null,
+  // birthDate1: null,
+  // gender1: null,
+  // relationshipStatus1: null,
+  
 };
 
 const genderSlice = createSlice({
@@ -27,15 +29,39 @@ const genderSlice = createSlice({
 
   initialState,
 
-  
-  reducers: {
 
-    setGender: (state, action) => {
-      state.selectedGender = action.payload;
-    },
+  reducers: {
+    
+  //   setUserData: (state, action) => {
+  //     state.name1 = action.payload.name;
+  //     state.relationshipStatus1 = action.payload.relationshipStatus;
+  //     state.birthDate1 = action.payload.birthdate;
+  //     state.gender1 = action.payload.gender;
+  // },
+
+
+    // setName1: (state, action) => {
+    //   state.name1 = action.payload;
+    // },
+
+    // setBirthDate1: (state, action) => {
+    //   state.birthDate1 = action.payload;
+    // },
+
+    // setGender1: (state, action) => {
+    //   state.gender1 = action.payload;
+    // },
+
+    // setRelationship1: (state, action) => {
+    //   state.relationshipStatus1 = action.payload;
+    // },
+
+
+
+
 
     setBirthDate: (state, action) => {
-        state.birthDate = action.payload
+      state.birthDate = action.payload
     },
 
     setRelationship: (state, action) => {
@@ -46,7 +72,7 @@ const genderSlice = createSlice({
       state.username = action.payload
     },
 
-    setProfession : (state, action) => {
+    setProfession: (state, action) => {
       state.profession = action.payload
     },
 
@@ -54,18 +80,36 @@ const genderSlice = createSlice({
       state.images = action.payload;
     },
 
-    setEmail : (state, action) => {
+    setEmail: (state, action) => {
       state.email = action.payload;
     },
 
-    setFalci : (state, action) => {
+    setFalci: (state, action) => {
       state.falci = action.payload;
     },
+
+    setGender: (state, action) => {
+      state.selectedGender = action.payload;
+    },
+    
     
   },
 
 });
 
-export const { setGender, setBirthDate, setRelationship, setName, setProfession, setImages, setEmail, setFalci } = genderSlice.actions;
+export const {
+  setBirthDate,
+  setGender,
+  setRelationship,
+  setName,
+  setProfession,
+  setImages,
+  setEmail,
+  setFalci,
+  // setName1,
+  // setGender1,
+  // setBirthDate1,
+  // setRelationship1
+} = genderSlice.actions;
 
 export default genderSlice.reducer;
