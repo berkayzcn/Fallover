@@ -6,8 +6,10 @@ import DatePicker from 'react-native-date-picker';
 import auth from '@react-native-firebase/auth';
 import database from '@react-native-firebase/database';
 import { useDispatch } from 'react-redux';
-import { setName1, setBirthDate1, setRelationship1, setGender1 } from '../../reduxMix/SliceReducer';
+//import { setName1, setBirthDate1, setRelationship1, setGender1 } from '../../reduxMix/SliceReducer';
 
+import { SetName, SetBirthDate, SetRelationship, SetGender } from '../../Redux/action';
+import { useNavigation } from '@react-navigation/native';
 
 const StepOne = ({ onNext }) => {
     const [name, setName] = useState('');
@@ -336,7 +338,7 @@ const StepFour = ({ onNext }) => {
                         fontSize: 21,
                         fontWeight: 'bold',
                     }}>
-                    Doğum Tarihini Seç
+                    İliski Durumunuzu Seciniz
                 </Text>
 
                 <Text style={{
@@ -347,14 +349,7 @@ const StepFour = ({ onNext }) => {
                     Aşk ve İş Hayatına ışık tutabilmem için öğrenmem gerekiyor
                 </Text>
             </View>
-            {/* <Text>İlişki Durumunuzu Seçiniz:</Text> */}
-
-            {/* Seçilen ilişki durumunu göster */}
-            {/* <Text style={styles.selectedStatus}>
-          {relationshipStatus ? `Seçilen: ${relationshipStatus}` : 'Henüz seçilmedi'}
-        </Text> */}
-
-            {/* İlişki durumu seçme butonu */}
+     
             <Button
                 title={relationshipStatus ? `${relationshipStatus}` : "İlişki Durumu Seç"}
                 onPress={handleOpenModal}
@@ -386,7 +381,8 @@ const StepFour = ({ onNext }) => {
             <View style={{ marginTop: 11 }}>
 
                 <TouchableOpacity
-                    onPress={() => onNext({ relationshipStatus })}
+                    onPress={() => onNext({ relationShip: relationshipStatus })}
+                    
                     disabled={!relationshipStatus.trim()}
 
                     style={[
@@ -425,10 +421,6 @@ const StepFour = ({ onNext }) => {
                     </Text> */}
                 </TouchableOpacity>
             </View>
-
-            {/* "İleri" butonu sadece ilişki durumu seçildiğinde aktif olur */}
-            {/* <Button title="İleri" onPress={() => onNext({ relationshipStatus })} disabled={!relationshipStatus} /> */}
-            {/* <Button title="İleri" onPress={() => onNext({ gender })} disabled={!gender} /> */}
 
         </View>
     );
@@ -484,6 +476,8 @@ const MultiStepForm = () => {
 
     const dispatch = useDispatch();
 
+    const navigation = useNavigation();
+
     const getCurrentUser = () => {
         const user = auth().currentUser;
 
@@ -502,14 +496,23 @@ const MultiStepForm = () => {
 
 
     const handleNext = (data) => {
+        console.log('data', data)
         setFormData({ ...formData, ...data });
         if (currentStep < 3) {
             setCurrentStep(currentStep + 1);
         } else {
-            // saveDataToFirebase(); // Tüm bilgiler toplanınca kaydet
-            saveUserData();
+            setTimeout(() => {
+                
+                // saveDataToFirebase(); // Tüm bilgiler toplanınca kaydet
+                console.log('formData',formData)
+                saveUserData();
+                navigation.navigate("Home")
+            }, 2000);
+            
         }
     };
+
+    
 
 
 
@@ -532,10 +535,12 @@ const MultiStepForm = () => {
             const userData = {
                 userName: user.displayName,
                 email: user.email,
+
                 name: formData.name,
-                relationshipStatus: formData.relationshipStatus,
                 birthdate: formData.date ? formData.date.toLocaleDateString() : '',
                 gender: formData.gender,
+
+                relationShip: formData.relationShip ? formData.relationShip : "Veri yok",
             };
     
             database()
@@ -544,11 +549,12 @@ const MultiStepForm = () => {
                 .then(() => {
 
                     console.log('Kullanıcı verisi Firebase\'e kaydedildi!');
-                    
-                    dispatch(setName1(userData.name));
-                    dispatch(setBirthDate1(userData.birthdate));
-                    dispatch(setGender1(userData.gender));
-                    dispatch(setRelationship1(userData.relationshipStatus));
+                    console.log(userData)
+    
+                     dispatch(SetName(userData.name));
+                     dispatch(SetBirthDate(userData.birthdate));
+                     dispatch(SetGender(userData.gender));
+                     dispatch(SetRelationship(userData.relationShip));
                 })
                 .catch((error) => {
                     console.error('Hata:', error);

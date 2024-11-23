@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, Text, View, TouchableOpacity, Image, ScrollView } from "react-native";
+import { StyleSheet, Text, View, TouchableOpacity, Image, ScrollView, TextInput } from "react-native";
 import FalCard from "../../Components/FalListCard/falListCard";
 import { useNavigation } from "@react-navigation/native";
 import WelcomeCard from "../../Components/WelcomeCard";
@@ -8,13 +8,17 @@ import Boxes from "../../Components/Boxes";
 import LinearGradient from "react-native-linear-gradient";
 import Button from "../../Components/Button";
 import Cards from "../../Components/Cards";
-import { useSelector } from "react-redux";
+
+//reduxyeni
+import { useSelector, useDispatch } from "react-redux";
+ import { SetName } from "../../Redux/action";
 
 const FalList = () => {
 
-    const name = useSelector(state => state.gender.name1);
+    //redux
+    const dispatch = useDispatch();
+    const { GeneralResponse } = useSelector(state => state);
 
-    console.log('namename',name);
 
     const navigation = useNavigation();
 
@@ -25,10 +29,6 @@ const FalList = () => {
     const burcNav = () => {
         navigation.navigate("BurcYorum")
     }
-
-    // const presButton = (navigation) => {
-    //     navigation.navigate({navigation})
-    // }
 
     const localImage = require('./../../Assets/SatinAl.png');
     const localImage2 = require('./../../Assets/altinKazan.png');
@@ -46,9 +46,14 @@ const FalList = () => {
 
             <View style={{ marginBottom: 5, marginTop: 14 }}>
                 <WelcomeCard />
-                <Text style = {{marginTop : 9, fontSize : 20}}>isim : {name}</Text>
+
+                <Text style={{ marginTop: 9, fontSize: 20 }}>isim : {GeneralResponse.name}</Text>
+                 <Text style={{ marginTop: 9, fontSize: 20 }}>Dtarigi : {GeneralResponse.birthDate}</Text>
+                 <Text style={{ marginTop: 9, fontSize: 20 }}>Cinsiyet : {GeneralResponse.gender}</Text>
+                <Text style={{ marginTop: 9, fontSize: 20 }}>relationShip : {GeneralResponse.relationShip}</Text> 
             </View>
 
+   
 
 
             <View style={{ marginHorizontal: 15, marginTop: 23 }}>
@@ -156,7 +161,7 @@ const styles = StyleSheet.create({
         fontSize: 21,
         fontWeight: '400',
         marginBottom: 4,
-        marginTop : 4,
+        marginTop: 4,
         fontFamily: 'GillSans',
         //fontFamily: 'HoeflerText-Black',
         paddingLeft: 4,

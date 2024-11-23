@@ -6,8 +6,8 @@ import Details from "./src/Pages/UserDetails/userDetails";
 //import Falci from "./src/Pages/Falci";
 import FalList from "./src/Pages/HomePage";
 import { Image, ImageBackground, StyleSheet, View } from "react-native";
-import Provider from "./src/reduxMix/provider/provider"
-import store from "./src/Redux/store";
+//import Provider from "./src/reduxMix/provider/provider"
+//import store from "./src/Redux/store";
 import Gallery from "./src/gallery";
 import Secilen from './src/selectedDetails'
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -32,6 +32,11 @@ import ChatScreen from "./src/Pages/ChatScreen";
 import UserStepsIndicator from "./src/Pages/UserStepsIndicator";
 
 
+//Yeni Redux yapisi
+import { Provider } from "react-redux";
+import { createStore } from "redux";
+import reducers from "./src/Redux";
+
 function LogoTitle() {
   return (
     <View style={styles.imageContainer}>
@@ -47,6 +52,12 @@ function LogoTitle() {
 }
 
 const App = () => {
+
+  //yeniRedux
+  const store = createStore(reducers)
+
+
+
 
   const Tab = createBottomTabNavigator();
 
@@ -96,13 +107,13 @@ const App = () => {
 
         screenOptions={({ route }) => ({
           tabBarStyle: {
-         
+
             borderColor: 'grey',
             borderTopWidth: 2,
             shadowOpacity: 27,
             shadowRadius: 7,
             shadowColor: "#ebedf0",
-        
+
             backgroundColor: "rgba(254,246,240,255)",
 
 
@@ -120,12 +131,7 @@ const App = () => {
               iconSource = require('./src/Assets/fincan3.png');
               return <Image source={iconSource} style={{ width: iconSize, height: iconSize }} />;
             }
-            // else if (route.name === 'Falci') {
-            //   iconSource = focused
-            //   return <Icon name="account" color={iconColor} size={30} />;
-            // } else if (route.name === 'Fallar') {
-            //   return <Icon name="home" color={iconColor} size={30} />;
-            // }
+
             else if (route.name === 'Fallar') {
               // Başka bir sayfa için
               iconName = focused ? 'home' : 'home-outline';
@@ -144,11 +150,8 @@ const App = () => {
             // return <Image source={iconSource} style={{ width: iconSize, height: iconSize }} />;
           },
 
-          // tabBarActiveTintColor: 'white',    // Aktif sekme rengi
-          // tabBarActiveTintColor: '#6856c2',  // Aktif olan sekme rengi
-          // tabBarActiveTintColor: '#6856c2',  // Aktif olan sekme rengi
+
           tabBarActiveTintColor: "#2f2851",  // Aktif olan sekme rengi
-          //tabBarInactiveTintColor: '#6856c2',   // Pasif olan sekme rengi
           tabBarInactiveTintColor: 'grey',   // Pasif olan sekme rengi
 
 
@@ -167,17 +170,7 @@ const App = () => {
 
           },
 
-          // headerShown: false, //bunu yaptigimizda yukardaki bar kayboluyor
 
-
-
-          //headerTitleAllowFontScaling : true,
-          // headerTransparent : true, arkaplan transpran olur yani viewla ayni rengi alir
-
-          // tabBarIcon: ({ color, size }) => (
-          //   // <Icon name="home" color={"#6856c2"} size={30} />
-          //   <Icon name="home" color={"#6856c2"} size={30} />
-          // ),
 
           headerRight: () => (
             <View style={styles.tabright}>
@@ -186,17 +179,12 @@ const App = () => {
                   <Text style={{ color: 'black' }}>255</Text>
                   <Icon3 name="coins" size={17} style={{ paddingLeft: 3 }} color="gold" />
                 </View>
-                {/* <Icon2 name="notification" size={30} style={{ paddingRight: 13 }} color="#6856c2" onPress={() => auth().signOut()} /> */}
-                {/* <Icon2 name="notification" size={30} style={{ paddingRight: 13 }} color="grey" onPress={() => auth().signOut()} /> */}
+
               </>
             </View>
           ),
 
-          // headerLeft: () => (
-          //   // <Icon name="menu" size={30} color="#6856c2" style={{ paddingLeft: 13 }} onPress={() => auth().signOut()} />
-          //   // <Icon name="logout" size={30} color="grey" style={{ paddingLeft: 13 }} onPress={() => auth().signOut()} />
-          //   <Icon name="logout" size={30} color="grey" style={{ paddingLeft: 13 }} onPress={() => auth().signOut()} />
-          // )
+
         }} />
 
         <Tab.Screen name="Details" component={Details} style={styles.headerStyle} options={(props) => ({
@@ -217,14 +205,11 @@ const App = () => {
                   <Text style={{ color: 'black' }}>255</Text>
                   <Icon3 name="coins" size={17} style={{ paddingLeft: 3 }} color="gold" />
                 </View>
-                {/* <Icon2 name="notification" size={30} style={{ paddingRight: 13 }} color="#6856c2" onPress={() => auth().signOut()} /> */}
-                {/* <Icon2 name="notification" size={30} style={{ paddingRight: 13 }} color="grey" onPress={() => auth().signOut()} /> */}
               </>
             </View>
           ),
 
           headerLeft: () => (
-            // <Icon name="menu" size={30} color="#6856c2" style={{ paddingLeft: 13 }} onPress={() => auth().signOut()} />
             <Icon name="menu" size={30} color="#grey" style={{ paddingLeft: 13 }} onPress={() => auth().signOut()} />
 
           )
@@ -248,43 +233,14 @@ const App = () => {
                   <Icon3 name="coins" size={17} style={{ paddingLeft: 3 }} color="gold" />
 
                 </View>
-                {/* <Icon2 name="notification" size={30} style={{ paddingRight: 13 }} color="#6856c2" onPress={() => auth().signOut()} /> */}
-                {/* <Icon2 name="notification" size={30} style={{ paddingRight: 13 }} color="grey" onPress={() => auth().signOut()} /> */}
               </>
             </View>
           ),
-
-          // headerLeft: () => (
-          //   // <Icon name="menu" size={30} color="#6856c2" style={{ paddingLeft: 13 }} onPress={() => auth().signOut()} />
-          //   <Icon name="menu" size={30} color="#grey" style={{ paddingLeft: 13 }} onPress={() => auth().signOut()} />
-
-          // )
-
-          // headerRight: () => (
-          //   // <Icon name="logout" size={30} color="white" onPress={() => auth().signOut()} />
-          //   <Icon2 name="notification" size={30} style={{paddingRight : 12}} color="#6856c2" onPress={() => auth().signOut()} />
-
-          //   //<Icon name="logout" size={30} color="#e0752d" onPress={() => navigation.openDrawer} />
-          // ),
-          // //Tab yapisi icinde zaten navigation var
 
         })} />
 
 
 
-        {/* <Tab.Screen name="Falci" component={Falci} options={{
-          tabBarIcon: ({ color, size }) => (
-            <Icon name="account" color={'#6856c2'} size={30} />
-          ),
-        }}
-        /> */}
-
-
-        {/* <Tab.Screen name="Secilen" component={Secilen} options={{
-          // tabBarIcon: ({ color, size }) => (
-          //   <Icon2 name="setting" color={color} size={30} />
-          // ),
-        }} />  */}
 
 
       </Tab.Navigator>
@@ -311,7 +267,7 @@ const App = () => {
             name="Home"
             component={Home}
             options={{ headerShow: false }}
-            
+
           />
 
           <Stack.Screen
@@ -383,14 +339,14 @@ const App = () => {
           <Stack.Screen
             name="userIndicator"
             component={UserStepsIndicator}
-       
-            //options={{ headerShown: 'false' }}
+
+          //options={{ headerShown: 'false' }}
 
           />
 
           <Stack.Screen
-          name="Secilen"
-          component={Secilen}
+            name="Secilen"
+            component={Secilen}
           />
 
 
