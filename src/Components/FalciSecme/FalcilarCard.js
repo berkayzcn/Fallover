@@ -23,7 +23,7 @@ const Falcilar = () => {
   ];
 
   const dispatch = useDispatch();  // Redux dispatch fonksiyonunu alıyoruz
-  const selectedFalci = useSelector(state => state.gender.falci);  // Redux'tan seçilen falcıyı alıyoruz
+  //const selectedFalci = useSelector(state => state.gender.falci);  // Redux'tan seçilen falcıyı alıyoruz
   const scrollX = useRef(new Animated.Value(0)).current;
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -41,7 +41,7 @@ const Falcilar = () => {
     });
 
     // Eğer falcı seçildiyse ve o falcı seçili olan kartsa, vurgulama stilini ekleyelim
-    const isSelected = item.name === selectedFalci;
+  //  const isSelected = item.name === selectedFalci;
 
     return (
       <TouchableOpacity onPress={() => {
@@ -51,7 +51,7 @@ const Falcilar = () => {
         <Animated.View style={[
           styles.card,
           { transform: [{ scale }] },
-          isSelected && styles.selectedCard  // Eğer kart seçiliyse farklı stil uygula
+         // isSelected && styles.selectedCard  // Eğer kart seçiliyse farklı stil uygula
         ]}>
           <Image source={item.image} style={styles.image} />
           <Text style={styles.name}>{item.name}</Text>
@@ -90,7 +90,8 @@ const Falcilar = () => {
       </View>
 
       <View style={{ bottom: 125 }}>
-        <Button text={"DEVAM ET"} theme='third' loading={!selectedFalci} disabledTheme='disabledTheme' onPress={() => navigation.navigate("FalDetails")} />
+        {/* <Button text={"DEVAM ET"} theme='third' loading={!selectedFalci} disabledTheme='disabledTheme' onPress={() => navigation.navigate("FalDetails")} /> */}
+        <Button text={"DEVAM ET"} theme='third'  disabledTheme='disabledTheme' onPress={() => navigation.navigate("FalDetails")} />
       </View>
     </View>
   );

@@ -13,27 +13,17 @@ import database from "@react-native-firebase/database"
 
 //reduxyeni
 import { useSelector, useDispatch } from "react-redux";
-import { SetName } from "../../Redux/action";
+import { SetName, SetGender, SetBirthDate, SetRelationship } from "../../Redux/action";
 
 const FalList = () => {
 
-
-    // const getCurrentUser = () => {
-    //     const user = auth().currentUser;
-
-    //     if (user) {
-    //         console.log('Kullanıcı Email:', user.email);
-    //         console.log('Kullanıcı UID:', user.uid);
-    //         return user;
-    //     } else {
-    //         console.log('Kullanıcı giriş yapmamış.');
-    //         return null;
-    //     }
-    // };
+    const dispatch = useDispatch();
 
     const fetchCurrentUserDataFromDatabase = async () => {
 
-
+       // const dispatch = useDispatch(); 
+        //dispatch i bir hook icinde tanilama.burada oldugu gibi.disinda tanimlayip oyle kullan
+        
         try {
           const user = auth().currentUser;
       
@@ -51,12 +41,16 @@ const FalList = () => {
           }
       
           const data = userSnapshot.val();
-          console.log(data.email);
-          console.log(data.gender);
-          return data
-          //console.log('Kullanıcı Verisi:', userSnapshot.val());
-          //return userSnapshot.val();
-          //console.log("Sadece kullanicinin ismi :", userSnapshot.val())
+          //console.log(data.email);
+         // dispatch(SetName(data.email))
+         dispatch(SetName(data.name));
+         dispatch(SetBirthDate(data.birthdate));
+         dispatch(SetGender(data.gender));
+         dispatch(SetRelationship(data.relationShip));
+          
+
+          //return data
+     
         } catch (error) {
           console.error('Hata oluştu:', error);
           throw error;
@@ -67,11 +61,9 @@ const FalList = () => {
     
         // getCurrentUser();
         fetchCurrentUserDataFromDatabase();
-    })
+    }, []) // Boş bir bağımlılık dizisi kullanarak sadece bileşenin ilk renderında çalışmasını sağlıyoruz
 
 
-    //redux
-    const dispatch = useDispatch();
     const { GeneralResponse } = useSelector(state => state);
 
 
@@ -94,9 +86,6 @@ const FalList = () => {
     const card2Image2 = require('./../../Assets/horoscope12.png');
     const cardImage3 = require('./../../Assets/removeAdd.png');
 
-    useEffect(() => {
-
-    })
 
     return (
 
@@ -107,9 +96,10 @@ const FalList = () => {
                 <WelcomeCard />
 
                 {/* <Text style={{ marginTop: 9, fontSize: 20 }}>isim : {GeneralResponse.name}</Text>
+                 
                  <Text style={{ marginTop: 9, fontSize: 20 }}>Dtarigi : {GeneralResponse.birthDate}</Text>
                  <Text style={{ marginTop: 9, fontSize: 20 }}>Cinsiyet : {GeneralResponse.gender}</Text>
-                <Text style={{ marginTop: 9, fontSize: 20 }}>relationShip : {GeneralResponse.relationShip}</Text>  */}
+                <Text style={{ marginTop: 9, fontSize: 20 }}>relationShip : {GeneralResponse.relationShip}</Text>   */}
             </View>
 
 

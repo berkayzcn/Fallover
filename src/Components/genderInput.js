@@ -8,7 +8,7 @@ import { setGender } from '../reduxMix/SliceReducer';
 const GenderSelection = () => {
 
   const [modalVisible, setModalVisible] = useState(false);
-  const selectedGender = useSelector((state) => state.gender.selectedGender);
+  //const selectedGender = useSelector((state) => state.gender.selectedGender);
   const dispatch = useDispatch();
 
   
@@ -18,11 +18,11 @@ const GenderSelection = () => {
     { key: 'other', label: 'Diğer' }
   ];
 
-  const selectGender = (gender) => {
+  // const selectGender = (gender) => {
  
-    setModalVisible(false);
-    dispatch(setGender(gender));
-  };
+  //   setModalVisible(false);
+  //   dispatch(setGender(gender));
+  // };
 
   return (
     <View style={styles.container}>
@@ -31,7 +31,7 @@ const GenderSelection = () => {
         onPress={() => setModalVisible(true)}
       >
         <Text style={styles.buttonText}>
-          {selectedGender ? genders.find(g => g.key === selectedGender).label : 'Cinsiyet Seçimi'}
+          {/* {selectedGender ? genders.find(g => g.key === selectedGender).label : 'Cinsiyet Seçimi'} */}
         </Text>
       </TouchableOpacity>
 
@@ -49,7 +49,7 @@ const GenderSelection = () => {
               renderItem={({ item }) => (
                 <TouchableOpacity
                   style={styles.genderOption}
-                  onPress={() => selectGender(item.key)}
+                  //onPress={() => selectGender(item.key)}
                 >
                   <Text style={styles.genderText}>{item.label}</Text>
                 </TouchableOpacity>

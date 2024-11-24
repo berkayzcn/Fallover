@@ -7,8 +7,7 @@ import {setRelationship} from './../reduxMix/SliceReducer'
 const RelationShipSelection = () => {
 
   const [modalVisible, setModalVisible] = useState(false);
-  //const [selectedRelationship, setselectedRelationship] = useState(null);
-  const selectedRelationship = useSelector((state) => state.gender.relationship)
+  //const selectedRelationship = useSelector((state) => state.gender.relationship)
   const dispatch = useDispatch();
 
   const genders = [
@@ -22,7 +21,7 @@ const RelationShipSelection = () => {
 
   const selectRelationship = (gender) => {
     setModalVisible(false);
-    dispatch(setRelationship(gender));
+   // dispatch(setRelationship(gender));
   };
 
   return (
@@ -32,7 +31,7 @@ const RelationShipSelection = () => {
         onPress={() => setModalVisible(true)}
       >
         <Text style={styles.buttonText}>
-          {selectedRelationship ? genders.find(g => g.key === selectedRelationship).label : 'İlişki Durumu'}
+          {/* {selectedRelationship ? genders.find(g => g.key === selectedRelationship).label : 'İlişki Durumu'} */}
         </Text>
       </TouchableOpacity>
 

@@ -10,8 +10,10 @@ import RelationShip from '../../Components/relationshipStatus';
 import SegmentedControl from '@react-native-segmented-control/segmented-control';
 import ImagePicker from 'react-native-image-crop-picker';
 import { useDispatch, useSelector } from "react-redux";
-import { setName, setProfession, setImages } from "../../reduxMix/SliceReducer";
+//import { setName, setProfession, setImages } from "../../reduxMix/SliceReducer";
+
 import Falcilar from "../../Components/FalciSecme/FalcilarCard";
+import { SetName, SetGender, SetRelationship, SetBirthDate } from "../../Redux/action";
 
 
 const Details = ({ navigation }) => {
@@ -21,17 +23,19 @@ const Details = ({ navigation }) => {
         segment2: [null, null, null],
     });
     const dispatch = useDispatch();
+    const { GeneralResponse } = useSelector(state => state);
+    
 
-    const name = useSelector((state) => state.gender.username);
-    console.log('namenamename2', name)
-    const profession = useSelector((state) => state.gender.profession);
+    //const name = useSelector((state) => state.gender.username);
+    //console.log('namenamename2', name)
+    //const profession = useSelector((state) => state.gender.profession);
 
     const handleNameChange = (text) => {
-        dispatch(setName(text));
+       // dispatch(setName(text));
     };
 
     const handleProfessionChange = (text) => {
-        dispatch(setProfession(text));
+       // dispatch(setProfession(text));
     };
 
     const selectImages = () => {
@@ -48,7 +52,7 @@ const Details = ({ navigation }) => {
                 updatedImages.segment2 = imagePaths; // Segment 2 için seçilen görüntüler
             }
             setSelectedImages(updatedImages);
-            dispatch(setImages(imagePaths));
+            //dispatch(setImages(imagePaths));
         }).catch(error => {
             console.log('Görsel seçme hatası:', error);
         });
@@ -102,7 +106,8 @@ const Details = ({ navigation }) => {
             )}
 
             <View style={styles.denemeContainer}>
-                <Input placeHolder={"İsim"} value={name} girilenDeger={handleNameChange} placeholderTextColor={"grey"} />
+                {/* <Input placeHolder={"İsim"} value={name} girilenDeger={handleNameChange} placeholderTextColor={"grey"} /> */}
+                <Input placeHolder={"İsim"} placeholderTextColor={"grey"} />
                 <View style={styles.datestyle}>
                     <BirthDate />
                 </View>
@@ -112,12 +117,13 @@ const Details = ({ navigation }) => {
                 <View style={styles.RelationShip}>
                     <RelationShip />
                 </View>
-                <Input placeHolder={"İş"} value={profession} girilenDeger={handleProfessionChange} placeholderTextColor={"grey"} />
+                {/* <Input placeHolder={"İş"} value={profession} girilenDeger={handleProfessionChange} placeholderTextColor={"grey"} /> */}
+                <Input placeHolder={"İş"}  placeholderTextColor={"grey"} />
             </View>
 
             {/* <Button text={"Falcı Seç"} theme="third" onPress={() => navigation.navigate('Falcilar')} /> */}
             {/* <Button text={"Falcı Seç"} theme="third" onPress={() => navigation.navigate('Falcilar')} /> */}
-            <Button text={"Falcı Seç"} theme="third" onPress={() => navigation.navigate('Secilen')} />
+            <Button text={"Falcı Seç"} theme="third" onPress={() => navigation.navigate('Falcilar')} />
             {/* <Falcilar/> */}
         </View>
     );

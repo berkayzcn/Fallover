@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity, Modal, FlatList, StyleSheet } from 'react
 
 const GenderSelection = () => {
   const [modalVisible, setModalVisible] = useState(false);
-  const [selectedGender, setSelectedGender] = useState(null);
+  //const [selectedGender, setSelectedGender] = useState(null);
 
   const genders = [
     { key: 'ask', label: 'Aşk' },
@@ -12,7 +12,7 @@ const GenderSelection = () => {
   ];
 
   const selectGender = (gender) => {
-    setSelectedGender(gender);
+  //  setSelectedGender(gender);
     setModalVisible(false);
   };
 
@@ -23,7 +23,7 @@ const GenderSelection = () => {
         onPress={() => setModalVisible(true)}
       >
         <Text style={styles.buttonText}>
-          {selectedGender ? genders.find(g => g.key === selectedGender).label : 'Falcı Seç'}
+          {/* {selectedGender ? genders.find(g => g.key === selectedGender).label : 'Falcı Seç'} */}
         </Text>
       </TouchableOpacity>
 
@@ -41,7 +41,7 @@ const GenderSelection = () => {
               renderItem={({ item }) => (
                 <TouchableOpacity
                   style={styles.genderOption}
-                  onPress={() => selectGender(item.key)}
+                 // onPress={() => selectGender(item.key)}
                 >
                   <Text style={styles.genderText}>{item.label}</Text>
                 </TouchableOpacity>

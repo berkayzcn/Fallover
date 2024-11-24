@@ -257,9 +257,7 @@ const App = () => {
           headerShown: false
         }}>
 
-          {/* <Stack.Screen name="EkranButon" component={EkranButton}/> */}
           <Stack.Screen name="AuthStack" component={AuthStack} options={{ headerShown: false }} />
-          {/* <Stack.Screen name="Details" component={Details} options={{ headerTitle: (props) => <LogoTitle {...props} /> }} /> */}
 
           <Stack.Screen
             name="Home"

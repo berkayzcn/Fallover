@@ -4,11 +4,14 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Button from "../Button";
 import { useNavigation } from "@react-navigation/native";
 import LinearGradient from "react-native-linear-gradient";
+import { useSelector } from "react-redux";
 
 
 const WelcomeCard = ({ usernName }) => {
 
     const navigation = useNavigation();
+
+    const { GeneralResponse } = useSelector(state => state);
 
     return (
 
@@ -16,7 +19,7 @@ const WelcomeCard = ({ usernName }) => {
 
             <View style={{ marginHorizontal: 19, marginBottom: 15 }}>
                 <Text style={styles.welcomeText}>
-                    Hoșgeldin,
+                    Hoșgeldin, {GeneralResponse.name}
                 </Text>
             </View>
 

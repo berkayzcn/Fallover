@@ -3,11 +3,14 @@ import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Button from "../../Components/Button";
 import { useNavigation } from "@react-navigation/native";
+import { useSelector } from "react-redux";
 
 
 const WelcomeCard = ({ usernName }) => {
 
     const navigation = useNavigation();
+
+    const { GeneralResponse } = useSelector(state => state);
 
     return (
 
@@ -32,6 +35,7 @@ const WelcomeCard = ({ usernName }) => {
                             <Image source={require('../../Assets/falciDilek.jpeg')} style={styles.image} />
                         </TouchableOpacity>
                         <Text style={styles.userName}>userName</Text>
+                        <Text style={styles.userName}>{GeneralResponse.name}</Text>
                         <Text style={{ color: 'white' }}>27 Yasinda </Text>
                         <Text style={{ color: 'white' }} >Evli</Text>
                     </View>
