@@ -43,8 +43,6 @@ function LogoTitle() {
       <Image
         style={styles.headerBackground}
         source={require('./src/Assets/purpleBackground.jpg')}
-      // source={require('./src/Assets/falloverBarlogo5.jpeg')}
-
       />
     </View>
 

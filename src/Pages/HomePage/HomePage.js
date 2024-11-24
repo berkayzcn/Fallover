@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { StyleSheet, Text, View, TouchableOpacity, Image, ScrollView, TextInput } from "react-native";
 import FalCard from "../../Components/FalListCard/falListCard";
 import { useNavigation } from "@react-navigation/native";
@@ -8,12 +8,67 @@ import Boxes from "../../Components/Boxes";
 import LinearGradient from "react-native-linear-gradient";
 import Button from "../../Components/Button";
 import Cards from "../../Components/Cards";
+import auth from "@react-native-firebase/auth"
+import database from "@react-native-firebase/database"
 
 //reduxyeni
 import { useSelector, useDispatch } from "react-redux";
- import { SetName } from "../../Redux/action";
+import { SetName } from "../../Redux/action";
 
 const FalList = () => {
+
+
+    // const getCurrentUser = () => {
+    //     const user = auth().currentUser;
+
+    //     if (user) {
+    //         console.log('Kullanıcı Email:', user.email);
+    //         console.log('Kullanıcı UID:', user.uid);
+    //         return user;
+    //     } else {
+    //         console.log('Kullanıcı giriş yapmamış.');
+    //         return null;
+    //     }
+    // };
+
+    const fetchCurrentUserDataFromDatabase = async () => {
+
+
+        try {
+          const user = auth().currentUser;
+      
+          if (!user) {
+            throw new Error('Kullanıcı giriş yapmamış.');
+          }
+      
+          // Realtime Database'den veriyi al
+          const userSnapshot = await database()
+            .ref(`/users/${user.uid}`)
+            .once('value');
+      
+          if (!userSnapshot.exists()) {
+            throw new Error('Kullanıcı verisi bulunamadı.');
+          }
+      
+          const data = userSnapshot.val();
+          console.log(data.email);
+          console.log(data.gender);
+          return data
+          //console.log('Kullanıcı Verisi:', userSnapshot.val());
+          //return userSnapshot.val();
+          //console.log("Sadece kullanicinin ismi :", userSnapshot.val())
+        } catch (error) {
+          console.error('Hata oluştu:', error);
+          throw error;
+        }
+      };
+
+    useEffect(() => {
+    
+        // getCurrentUser();
+        fetchCurrentUserDataFromDatabase();
+    })
+
 
     //redux
     const dispatch = useDispatch();
@@ -39,6 +94,10 @@ const FalList = () => {
     const card2Image2 = require('./../../Assets/horoscope12.png');
     const cardImage3 = require('./../../Assets/removeAdd.png');
 
+    useEffect(() => {
+
+    })
+
     return (
 
         <View style={styles.container}>
@@ -47,13 +106,13 @@ const FalList = () => {
             <View style={{ marginBottom: 5, marginTop: 14 }}>
                 <WelcomeCard />
 
-                <Text style={{ marginTop: 9, fontSize: 20 }}>isim : {GeneralResponse.name}</Text>
+                {/* <Text style={{ marginTop: 9, fontSize: 20 }}>isim : {GeneralResponse.name}</Text>
                  <Text style={{ marginTop: 9, fontSize: 20 }}>Dtarigi : {GeneralResponse.birthDate}</Text>
                  <Text style={{ marginTop: 9, fontSize: 20 }}>Cinsiyet : {GeneralResponse.gender}</Text>
-                <Text style={{ marginTop: 9, fontSize: 20 }}>relationShip : {GeneralResponse.relationShip}</Text> 
+                <Text style={{ marginTop: 9, fontSize: 20 }}>relationShip : {GeneralResponse.relationShip}</Text>  */}
             </View>
 
-   
+
 
 
             <View style={{ marginHorizontal: 15, marginTop: 23 }}>

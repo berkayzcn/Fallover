@@ -349,7 +349,7 @@ const StepFour = ({ onNext }) => {
                     Aşk ve İş Hayatına ışık tutabilmem için öğrenmem gerekiyor
                 </Text>
             </View>
-     
+
             <Button
                 title={relationshipStatus ? `${relationshipStatus}` : "İlişki Durumu Seç"}
                 onPress={handleOpenModal}
@@ -382,7 +382,7 @@ const StepFour = ({ onNext }) => {
 
                 <TouchableOpacity
                     onPress={() => onNext({ relationShip: relationshipStatus })}
-                    
+
                     disabled={!relationshipStatus.trim()}
 
                     style={[
@@ -501,18 +501,15 @@ const MultiStepForm = () => {
         if (currentStep < 3) {
             setCurrentStep(currentStep + 1);
         } else {
-            setTimeout(() => {
-                
-                // saveDataToFirebase(); // Tüm bilgiler toplanınca kaydet
-                console.log('formData',formData)
-                saveUserData();
-                navigation.navigate("Home")
-            }, 2000);
-            
+            // saveDataToFirebase(); // Tüm bilgiler toplanınca kaydet
+            console.log('formData', formData)
+            saveUserData({ ...formData, ...data });
+            navigation.navigate("Home")
+
         }
     };
 
-    
+
 
 
 
@@ -528,21 +525,20 @@ const MultiStepForm = () => {
 
 
 
-    const saveUserData = () => {
+    const saveUserData = (data) => {
         const user = auth().currentUser;
-    
         if (user) {
             const userData = {
                 userName: user.displayName,
                 email: user.email,
 
-                name: formData.name,
-                birthdate: formData.date ? formData.date.toLocaleDateString() : '',
-                gender: formData.gender,
+                name: data.name,
+                birthdate: data.date ? data.date.toLocaleDateString() : '',
+                gender: data.gender,
 
-                relationShip: formData.relationShip ? formData.relationShip : "Veri yok",
+                relationShip: data.relationShip ? data.relationShip : "Veri yok",
             };
-    
+
             database()
                 .ref(`/users/${user.uid}`)
                 .set(userData)
@@ -550,11 +546,11 @@ const MultiStepForm = () => {
 
                     console.log('Kullanıcı verisi Firebase\'e kaydedildi!');
                     console.log(userData)
-    
-                     dispatch(SetName(userData.name));
-                     dispatch(SetBirthDate(userData.birthdate));
-                     dispatch(SetGender(userData.gender));
-                     dispatch(SetRelationship(userData.relationShip));
+
+                    dispatch(SetName(userData.name));
+                    dispatch(SetBirthDate(userData.birthdate));
+                    dispatch(SetGender(userData.gender));
+                    dispatch(SetRelationship(userData.relationShip));
                 })
                 .catch((error) => {
                     console.error('Hata:', error);
@@ -563,7 +559,7 @@ const MultiStepForm = () => {
             console.log('Kullanıcı oturum açmamış.');
         }
     };
-    
+
 
 
     return (
