@@ -132,7 +132,6 @@ const FalList = () => {
 
 
 
-
         </View>
     );
 }
@@ -237,5 +236,3 @@ const styles = StyleSheet.create({
         color: 'grey'
     },
 });
-
-

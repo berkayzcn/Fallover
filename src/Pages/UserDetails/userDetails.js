@@ -1,7 +1,7 @@
 
 
-import React, { useState } from "react";
-import { View, Text, StyleSheet, Image, TouchableOpacity } from "react-native";
+import React, { useEffect, useState } from "react";
+import { View, Text, StyleSheet, Image, TouchableOpacity, TextInput, Animated } from "react-native";
 import Input from "../../Components/Input";
 import Button from "../../Components/Button";
 import GenderSelection from "../../Components/genderInput";
@@ -10,6 +10,10 @@ import RelationShip from '../../Components/relationshipStatus';
 import SegmentedControl from '@react-native-segmented-control/segmented-control';
 import ImagePicker from 'react-native-image-crop-picker';
 import { useDispatch, useSelector } from "react-redux";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { SetSelectedGender, SetSelectedName, setsele } from "../../Redux/action";
+
+
 //import { setName, setProfession, setImages } from "../../reduxMix/SliceReducer";
 
 import Falcilar from "../../Components/FalciSecme/FalcilarCard";
@@ -22,20 +26,79 @@ const Details = ({ navigation }) => {
         segment1: [null, null, null],
         segment2: [null, null, null],
     });
+
     const dispatch = useDispatch();
     const { GeneralResponse } = useSelector(state => state);
-    
+    const [isFormVisible, setIsFormVisible] = useState(false); // Formun görünürlüğünü kontrol eden state
+    const [selectedUser, setSelectedUser] = useState(null); // Seçilen kullanıcı bilgisi
+    const [formData, setFormData] = useState({
+        name: '',
+        gender: '',
+        relationShip: '',
+    });
 
-    //const name = useSelector((state) => state.gender.username);
-    //console.log('namenamename2', name)
-    //const profession = useSelector((state) => state.gender.profession);
+    //asynstorage kismi
+    //kullanici bilgielrini asyn e kaydeden fonksiyon
+    const storeUserInfo = async (user) => {
+        try {
+            //key: 'selectedUser' → Bu, saklamak istediğimiz veriye ulaşmak için kullanacağımız anahtardır.
+            //value: JSON.stringify(user) → user nesnesini JSON formatına çevirir. Çünkü AsyncStorage sadece string tipindeki verileri saklayabilir.
+            // await: Bu ifade, AsyncStorage işlemini tamamlamasını bekler. İşlem tamamlanmadan bir sonraki satıra geçmez.
+            await AsyncStorage.setItem('selectedUser', JSON.stringify(user))
+        }catch(error) {
+            console.log("Kullanici bilgileri kaydedilemedi", (error))
+        }
+    }
+
+    const userRedux = () => {
+
+    }
+
+        // Mevcut kullanıcı seçildiğinde çağrılan fonksiyon
+        const handleSelectExistingUser = () => {
+           // setSelectedUser(GeneralResponse); bu kod u kullandigimda mevcut kullanicinin bilgilerini ekle ye aktariyor
+            setIsFormVisible(false);
+            storeUserInfo(GeneralResponse); // Mevcut kullanıcı bilgilerini kaydet
+        };
+
+            // Form gönderildiğinde çağrılan fonksiyon
+    const handleFormSubmit = () => {
+        setSelectedUser(formData);
+        setIsFormVisible(false);
+        storeUserInfo(formData); // Yeni eklenen kullanıcı bilgilerini kaydet
+    };
+
+
+    const toggleForm = () => {
+        setIsFormVisible(!isFormVisible);
+        setSelectedUser(null); // Mevcut kullanıcı seçimlerini sıfırla
+
+    };
+
+    const handleInputChange = (field, value) => {
+        setFormData({ ...formData, [field]: value });
+    };
+
+    const isFormValid = () => { //Bu fonksiyon, formun geçerli olup olmadığını kontrol edip, true veya false döndürecek.
+        return formData.name.trim() !== '' && formData.relationShip.trim() !== '' && formData.gender.trim() !== '';
+    };
+
+    // const handleFormSubmit = () => {
+    //     setSelectedUser(formData); // Kullanıcıdan gelen bilgileri seç
+    //     setIsFormVisible(false); // Formu kapat
+    // };
+    const handleNavigation = () => {
+        const userInfo = selectedUser || GeneralResponse; // ikincicisi sadece birincini false olma durumunda devreye girer.
+        navigation.navigate('Falcilar', { userInfo }); // Seçilen kullanıcının bilgilerini gönder
+    };
+
 
     const handleNameChange = (text) => {
-       // dispatch(setName(text));
+        // dispatch(setName(text));
     };
 
     const handleProfessionChange = (text) => {
-       // dispatch(setProfession(text));
+        // dispatch(setProfession(text));
     };
 
     const selectImages = () => {
@@ -57,6 +120,10 @@ const Details = ({ navigation }) => {
             console.log('Görsel seçme hatası:', error);
         });
     };
+
+    // useEffect(() => {
+    //     fetchCurrentUser
+    // })
 
     return (
         <View style={styles.container}>
@@ -105,25 +172,97 @@ const Details = ({ navigation }) => {
                 </View>
             )}
 
-            <View style={styles.denemeContainer}>
-                {/* <Input placeHolder={"İsim"} value={name} girilenDeger={handleNameChange} placeholderTextColor={"grey"} /> */}
-                <Input placeHolder={"İsim"} placeholderTextColor={"grey"} />
-                <View style={styles.datestyle}>
-                    <BirthDate />
+
+            <View style={{ paddingRight: 165, marginTop: 10 }}>
+
+                <Text style={{
+                    fontSize: 17,
+                    marginVertical: 10
+                }}>
+                    Kimin Icin Bakiyoruz
+                </Text>
+
+                <View style={{ flexDirection: 'row' }}>
+
+                    {/* <TouchableOpacity style={{alignItems:'center'}}> */}
+                    <TouchableOpacity style={{ alignItems: 'center' }} onPress={() => {
+                        setSelectedUser(null); // Mevcut kullanıcıyı seçerken formdaki bilgiyi temizle
+                        setIsFormVisible(false); // Formu kapat
+                        handleSelectExistingUser();
+                    }}>
+                        <Image
+                            source={require('../../Assets/profile2.jpg')}
+                            style={[
+                                styles.userImage,
+                                selectedUser === null && !isFormVisible ? styles.selectedStyle : null
+                            ]}
+                        />
+                        <Text style={{ fontSize: 15 }}>{GeneralResponse.name}</Text>
+                        <View
+                            style={{ flexDirection: 'row' }}>
+                            <Text style={{ fontSize: 10 }}>{GeneralResponse.gender}, </Text>
+                            <Text style={{ fontSize: 10 }}>{GeneralResponse.relationShip}</Text>
+                        </View>
+                    </TouchableOpacity>
+
+
+                    <TouchableOpacity
+                        style={{ marginLeft: 5, alignItems: 'center' }}
+                        onPress={toggleForm}
+                    >
+                        <Image
+                            source={require('./../../Assets/imageIcon2.jpg')}
+                            style={[
+                                styles.userImage,
+                                selectedUser && !isFormVisible ? styles.selectedStyle : null
+                            ]}
+                        />
+                        <Text style={{ fontSize: 15 }}>
+                            {selectedUser && !isFormVisible ? selectedUser.name : 'Ekle'}
+                        </Text>
+                    </TouchableOpacity>
                 </View>
-                <View style={styles.genderContainer}>
-                    <GenderSelection />
-                </View>
-                <View style={styles.RelationShip}>
-                    <RelationShip />
-                </View>
-                {/* <Input placeHolder={"İş"} value={profession} girilenDeger={handleProfessionChange} placeholderTextColor={"grey"} /> */}
-                <Input placeHolder={"İş"}  placeholderTextColor={"grey"} />
             </View>
 
-            {/* <Button text={"Falcı Seç"} theme="third" onPress={() => navigation.navigate('Falcilar')} /> */}
-            {/* <Button text={"Falcı Seç"} theme="third" onPress={() => navigation.navigate('Falcilar')} /> */}
-            <Button text={"Falcı Seç"} theme="third" onPress={() => navigation.navigate('Falcilar')} />
+            {isFormVisible && (
+                <View style={styles.formContainer}>
+                    <TextInput
+                        style={styles.input}
+                        placeholder="Adınız"
+                        value={formData.name}
+                        onChangeText={(text) => handleInputChange('name', text)}
+                    />
+                    <TextInput
+                        style={styles.input}
+                        placeholder="Cinsiyet"
+                        value={formData.gender}
+                        onChangeText={(text) => handleInputChange('gender', text)}
+                        keyboardType="numeric"
+                    />
+                    <TextInput
+                        style={styles.input}
+                        placeholder="Iliski Durumu"
+                        value={formData.relationShip}
+                        onChangeText={(text) => handleInputChange('relationShip', text)}
+                    // keyboardType="email-address"
+                    />
+
+                    <TouchableOpacity
+                        style={[
+                            styles.submitButton,
+                            { backgroundColor: isFormValid() ? '#4caf50' : '#ccc' }
+                        ]}
+                        onPress={handleFormSubmit}
+                        disabled={!isFormValid()}
+                    >
+                        <Text style={styles.submitButtonText}>Kaydet</Text>
+                    </TouchableOpacity>
+                </View>
+            )}
+
+
+            <Button text={"Devam"} theme="third" onPress={handleNavigation} />
+
             {/* <Falcilar/> */}
         </View>
     );
@@ -134,32 +273,35 @@ export default Details;
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        justifyContent: 'center',
+        //justifyContent: 'center',
         alignItems: 'center',
         //margin
-       // marginHorizontal : 22,
+        // marginHorizontal : 22,
         backgroundColor: "white",
         backgroundColor: "#fef6eb",
         backgroundColor: "rgba(254,246,240,255)",
-        
+
+
     },
     segmentedControl: {
         margin: 10,
-       // paddingHorizontal : 50,
+        marginTop: 20,
+        // paddingHorizontal : 50,
         width: '80%',
     },
     ImagesContainer: {
         // backgroundColor: 'rgba(240,225,255,255)',
         // backgroundColor: "#6856c280",
-       
+
         flexDirection: 'row',
         paddingVertical: 5,
-        paddingHorizontal : 39,
+        paddingHorizontal: 39,
         backgroundColor: '#d2e8ff',
         backgroundColor: '#d2e8ff',
         backgroundColor: '#ffefd4',
-        borderTopLeftRadius : 19, 
-        borderTopRightRadius : 19, 
+        borderTopLeftRadius: 19,
+        borderTopRightRadius: 19,
+
 
 
     },
@@ -169,7 +311,18 @@ const styles = StyleSheet.create({
         margin: 5,
         borderWidth: 3,
         borderColor: 'grey',
+        marginHorizontal: 8,
+        marginVertical: 16
     },
+
+    userImage: {
+        width: 70,
+        height: 70,
+        borderRadius: 45,
+        borderWidth: 3,
+        borderColor: 'grey'
+    },
+
     textContainer: {
         //marginTop: 10, // Görüntülerin hemen altında olması için biraz boşluk bırakıyor
         // backgroundColor : 
@@ -182,15 +335,17 @@ const styles = StyleSheet.create({
         backgroundColor: '#fff7df',
         backgroundColor: 'rgba(255, 247, 223, 0.9)',
         backgroundColor: 'rgba(255, 239, 212, 0.4)',
-        borderBottomLeftRadius : 19, 
-        borderBottomRightRadius : 19, 
-        //width: 370,
+        borderBottomLeftRadius: 19,
+        borderBottomRightRadius: 19,
+        //marginVertical : 13,
+        paddingVertical: 23,
+        width: 368,
     },
     denemeContainer: {
         alignItems: 'flex-start',
         justifyContent: 'center',
-        marginHorizontal : 13,
-        
+        marginHorizontal: 13,
+
     },
     genderContainer: {
         marginLeft: 11,
@@ -208,409 +363,54 @@ const styles = StyleSheet.create({
         //marginRight : 4
     },
 
-    // textBackground : {
-    //     backgroundColor: 'rgba(240,225,255,255)',
+    formContainer: {
+        marginTop: 20,
+        backgroundColor: '#f0f0f0',
+        padding: 15,
+        borderRadius: 10,
+    },
+    input: {
+        borderWidth: 1,
+        borderColor: '#ccc',
+        borderRadius: 5,
+        padding: 10,
+        marginBottom: 10,
+    },
+    submitButton: {
+        backgroundColor: '#4caf50',
+        padding: 10,
+        borderRadius: 5,
+        alignItems: 'center',
+    },
+    submitButtonText: {
+        color: '#fff',
+        fontWeight: 'bold',
+    },
 
-    // }
+
+
+    // selectedStyle: {
+    //     borderColor: 'orange',
+    //     borderWidth: 3,
+    //     borderRadius: 10,
+    //     shadowColor: 'orange',
+    //     shadowOffset: { width: 0, height: 2 },
+    //     shadowOpacity: 0.8,
+    //     shadowRadius: 4,
+    //     elevation: 5, // Android için gölge efekti
+    // },
+    selectedStyle: {
+        borderWidth : 4,
+        borderColor: 'orange',
+        shadowColor: 'orange',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.8,
+        shadowRadius: 4,
+        // elevation: 5, // Android gölgesi
+    }
+
 });
 
 
 
 
-// import React, { useState } from "react";
-// import { View, Text, StyleSheet, Image, FlatList, TouchableOpacity, TextInput } from "react-native";
-// import Input from "../../Components/Input";
-// import Icon from "react-native-vector-icons/MaterialCommunityIcons"
-// import Button from "../../Components/Button";
-// import GenderSelection from "../../Components/genderInput";
-// import BirthDate from '../../Components/Date'
-// import RelationShip from '../../Components/relationshipStatus'
-// import SectionDeneme from '../../Denemeler/sectiondeneme'
-// import Falcilar from '../../Components/FalcilarDenemesi'
-// import ImagePicker from 'react-native-image-crop-picker'
-
-
-
-// import { useDispatch, useSelector } from "react-redux";
-// //import { setImages } from "../../Redux/imagesSlice";
-// import { setName, setProfession, setImages } from "../../reduxMix/SliceReducer";
-// import { createEntityAdapter } from "@reduxjs/toolkit";
-
-// const Details = ({ navigation }) => {
-
-
-//     // const [selectedImage, setSelectedImage] = useState(null);
-//     const [selectedImages, setSelectedImages] = useState([null, null, null, null]);
-//     const dispatch = useDispatch();
-
-//     const name = useSelector((state) => state.gender.username);
-//     const profession = useSelector((state) => state.gender.profession);
-
-//     const handleNameChange = (text) => {
-//         dispatch(setName(text));
-//     };
-
-//     const handleProfessionChange = (text) => {
-//         dispatch(setProfession(text));
-//     };
-
-//     // const selectImages = () => {
-//     //     ImagePicker.openPicker({
-//     //         multiple: true,
-//     //         maxFiles: 3,
-//     //         mediaType: 'photo',
-//     //     }).then(images => {
-//     //         const imagePaths = images.map(image => image.path);
-//     //         setSelectedImages(imagePaths);
-//     //         dispatch(setImages(imagePaths))
-//     //     }).catch(error => {
-//     //         console.log('Image selection error:', error);
-//     //     });
-//     // };
-
-//     const selectImages = () => {
-//         ImagePicker.openPicker({
-//             multiple: true,
-//             maxFiles: 4,
-//             mediaType: 'photo',
-//         }).then(images => {
-//             const imagePaths = images.map(image => image.path);
-//             setSelectedImages(imagePaths);
-//             dispatch(setImages(imagePaths))
-//         }).catch(error => {
-//             console.log('Image selection error:', error);
-//         });
-//     };
-
-
-
-//     return (
-//         <View style={styles.container}>
-
-
-//             <View style={{ backgroundColor: '(rgba(240,225,255,255))', justifyContent: 'center', alignItems: 'center' }}>
-
-//                 <View style={styles.ImagesContainer}>
-//                     {selectedImages.map((image, index) => (
-//                         <TouchableOpacity key={index} onPress={selectImages}>
-//                             <Image
-//                                 //source={image ? { uri: image } : require('./../../Assets/addImageIcon.png')}
-//                                 source={image ? { uri: image } : require('./../../Assets/imageIcon2.jpg')}
-
-//                                 style={styles.image}
-//                             />
-
-//                         </TouchableOpacity>
-//                     ))}
-
-//                 </View>
-//                 <View style={{ justifyContent: 'center', alignItems:'center', padding:4 }}>
-//                     <Text>En iyi sonuc icin 3 adet fincanin icini farkli acilardan </Text>
-//                     <Text>ve 1 adet tabagin fotografini ekle </Text>
-//                 </View>
-//             </View>
-
-
-//             <View style={styles.denemeContainer}>
-//                 <Input placeHolder={"Isim"} value={name} girilenDeger={handleNameChange} placeholderTextColor={"black)"} />
-
-
-
-//                 <View style={styles.datestyle}>
-//                     <BirthDate />
-//                 </View>
-
-//                 <View style={styles.genderContainer}>
-//                     <GenderSelection />
-//                 </View>
-
-
-//                 <View style={styles.RelationShip}>
-//                     <RelationShip />
-//                 </View>
-
-//                 {/* <View style={styles.burclar}>
-//                     <Burclar />
-//                 </View> */}
-
-//                 {/* <Input placeHolder={"Is"} value={profession} girilenDeger={handleProfessionChange} placeholderTextColor={"rgba(255, 255, 255, 0.5)"} /> */}
-//                 <Input placeHolder={"Is"} value={profession} girilenDeger={handleProfessionChange} placeholderTextColor={"black)"} />
-
-
-//                 {/* <Falcilar /> */}
-
-//             </View>
-
-//             {/* <Button text={"Falcı Seç"} theme="third" /> */}
-//             {/* <Button text={"Falcı Seç"} theme="third" onPress={() => navigation.navigate('Gallery')}/> */}
-//             <Button text={"Falcı Seç"} theme="third" onPress={() => navigation.navigate('Secilen')} />
-
-//         </View>
-//     )
-// }
-// export default Details;
-
-// const styles = StyleSheet.create({
-
-//     denemeContainer: {
-//         //justifyContent: 'flex-start',
-//         // alignItems: 'flex-start',
-//         alignItems: 'flex-start',
-//         //backgroundColor : 'white'
-//         justifyContent : 'center',
-
-//     },
-//     genderContainer: {
-//         //backgroundColor: '#f5f5f5',
-//         marginLeft: 11,
-//         //paddingTop : 9,
-//         //borderRadius : 5,
-
-//     },
-//     container: {
-
-//         backgroundColor: "white",
-//         flex: 1,
-//         justifyContent: 'center',
-//         alignItems: 'center',
-//     },
-
-//     ImagesContainer: {
-//         flexDirection: 'row',
-//         padding: 5,
-//         // backgroundColor : '#f2eaff'
-//         backgroundColor: '(rgba(240,225,255,255))',
-//         //rgba(240,235,255,255)
-
-//     },
-
-
-//     opacity: {
-//         flexDirection: 'row',
-
-//     },
-
-//     Image: {
-//         width: 90,
-//         height: 90,
-//         borderRadius: 40,
-//         // borderWidth : 20,
-//         // borderColor : 'red'
-//         //borderRadius : 2,
-//         //borderColor : 'red'
-//     },
-
-//     image: {
-//         width: 80,
-//         height: 80,
-//         margin: 5,
-//         borderWidth: 3,
-//         borderColor: 'purple'
-//     },
-
-//     iconStyle: {
-//         color: 'red',
-//     },
-
-//     datestyle: {
-//         marginLeft: 5,
-//         paddingLeft: 6,
-//         marginRight: 3,
-//         paddingBottom: 9,
-//         borderRadius: 5
-//         //marginBottom : 9
-//     },
-
-//     RelationShip: {
-//         paddingTop: 8,
-//         borderRadius: 5,
-//     },
-
-//     burclar: {
-//         paddingTop: 8,
-//         paddingBottom: 6,
-//         //backgroundColor : 'black'
-//     }
-
-
-// })
-
-
-
-
-// // const ImgComp = () => {
-// //     if (selectedImage)
-// //         return <Image source={{ uri: selectedImage }} style={styles.Image} />
-
-// //     else
-// //         //return <Image style={styles.Image} source={require('../../Assets/cr2.png')} />
-// //         //return <Icon name={"image"} size={65} color="#4F8EF7"/>
-// //         return <Icon name={"image"} size={65} color="white" />
-
-
-// // }
-
-
-
-// {/* <View style={styles.ImagesContainer}>
-//                 <TouchableOpacity style={styles.opacity}>
-//                     <ImgComp />
-//                     <ImgComp />
-//                     <ImgComp />
-//                 </TouchableOpacity>
-//             </View> */}
-
-
-// import React, { useState } from "react";
-// import { View, Text, StyleSheet, Image, TouchableOpacity } from "react-native";
-// import Input from "../../Components/Input";
-// import Button from "../../Components/Button";
-// import GenderSelection from "../../Components/genderInput";
-// import BirthDate from '../../Components/Date';
-// import RelationShip from '../../Components/relationshipStatus';
-// import SegmentedControl from '@react-native-segmented-control/segmented-control';
-// import ImagePicker from 'react-native-image-crop-picker';
-// import { useDispatch, useSelector } from "react-redux";
-// import { setName, setProfession, setImages } from "../../reduxMix/SliceReducer";
-
-// const Details = ({ navigation }) => {
-//     const [selectedSegment, setSelectedSegment] = useState(0); // Seçilen segmenti tutan state
-//     const [selectedImages, setSelectedImages] = useState({
-//         segment1: [null, null, null, null],
-//         segment2: [null, null, null, null],
-//     });
-//     const dispatch = useDispatch();
-
-//     const name = useSelector((state) => state.gender.username);
-//     const profession = useSelector((state) => state.gender.profession);
-
-//     const handleNameChange = (text) => {
-//         dispatch(setName(text));
-//     };
-
-//     const handleProfessionChange = (text) => {
-//         dispatch(setProfession(text));
-//     };
-
-//     const selectImages = () => {
-//         ImagePicker.openPicker({
-//             multiple: true,
-//             maxFiles: 4,
-//             mediaType: 'photo',
-//         }).then(images => {
-//             const imagePaths = images.map(image => image.path);
-//             const updatedImages = { ...selectedImages };
-//             if (selectedSegment === 0) {
-//                 updatedImages.segment1 = imagePaths; // Segment 1 için seçilen görüntüler
-//             } else {
-//                 updatedImages.segment2 = imagePaths; // Segment 2 için seçilen görüntüler
-//             }
-//             setSelectedImages(updatedImages);
-//             dispatch(setImages(imagePaths));
-//         }).catch(error => {
-//             console.log('Görsel seçme hatası:', error);
-//         });
-//     };
-
-//     return (
-//         <View style={styles.container}>
-//             <SegmentedControl
-//                 values={['Segment 1', 'Segment 2']}
-//                 selectedIndex={selectedSegment}
-//                 onChange={(event) => setSelectedSegment(event.nativeEvent.selectedSegmentIndex)}
-//                 style={styles.segmentedControl}
-//             />
-
-//             <View style={styles.ImagesContainer}>
-
-//                 {selectedSegment === 0 ? 
-//                     selectedImages.segment1.map((image, index) => (
-//                         <TouchableOpacity key={index} onPress={selectImages}>
-//             <Text>asdfadsf</Text>
-
-//                             <Image
-//                                 source={image ? { uri: image } : require('./../../Assets/imageIcon2.jpg')}
-//                                 style={styles.image}
-//                             />
-//                         </TouchableOpacity>
-//                     ))
-//                     : 
-//                     selectedImages.segment2.map((image, index) => (
-//                         <TouchableOpacity key={index} onPress={selectImages}>
-//                             <Image
-//                                 source={image ? { uri: image } : require('./../../Assets/imageIcon2.jpg')}
-//                                 style={styles.image}
-//                             />
-//                         </TouchableOpacity>
-//                     ))
-//                 }
-//             </View>
-
-//             <View style={{ justifyContent: 'center', alignItems: 'center', padding: 4 }}>
-//                 <Text>En iyi sonuç için 3 adet fincanın içini farklı açılardan </Text>
-//                 <Text>ve 1 adet tabağın fotoğrafını ekle </Text>
-//             </View>
-
-//             <View style={styles.denemeContainer}>
-//                 <Input placeHolder={"İsim"} value={name} girilenDeger={handleNameChange} placeholderTextColor={"black"} />
-//                 <View style={styles.datestyle}>
-//                     <BirthDate />
-//                 </View>
-//                 <View style={styles.genderContainer}>
-//                     <GenderSelection />
-//                 </View>
-//                 <View style={styles.RelationShip}>
-//                     <RelationShip />
-//                 </View>
-//                 <Input placeHolder={"İş"} value={profession} girilenDeger={handleProfessionChange} placeholderTextColor={"black"} />
-//             </View>
-
-//             <Button text={"Falcı Seç"} theme="third" onPress={() => navigation.navigate('Secilen')} />
-//         </View>
-//     );
-// };
-
-// export default Details;
-
-// const styles = StyleSheet.create({
-//     container: {
-//         backgroundColor: "white",
-//         flex: 1,
-//         justifyContent: 'center',
-//         alignItems: 'center',
-//     },
-//     segmentedControl: {
-//         margin: 10,
-//         width: '80%',
-//     },
-//     ImagesContainer: {
-//         flexDirection: 'row',
-//         padding: 5,
-//         backgroundColor: 'rgba(240,225,255,255)',
-//     },
-//     image: {
-//         width: 80,
-//         height: 80,
-//         margin: 5,
-//         borderWidth: 3,
-//         borderColor: 'purple',
-//     },
-//     denemeContainer: {
-//         alignItems: 'flex-start',
-//         justifyContent: 'center',
-//     },
-//     genderContainer: {
-//         marginLeft: 11,
-//     },
-//     datestyle: {
-//         marginLeft: 5,
-//         paddingLeft: 6,
-//         marginRight: 3,
-//         paddingBottom: 9,
-//         borderRadius: 5,
-//     },
-//     RelationShip: {
-//         paddingTop: 8,
-//         borderRadius: 5,
-//     },
-// });

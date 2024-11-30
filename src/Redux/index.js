@@ -2,9 +2,11 @@
  
  import { combineReducers } from "redux"; 
  import Reducer from "./reducer" 
+ import SelectedReducer from './selectedReducer'
 
 export default combineReducers({ 
-    GeneralResponse : Reducer 
+    GeneralResponse : Reducer, 
+    GeneralResponse2 : SelectedReducer,
  })
 
 

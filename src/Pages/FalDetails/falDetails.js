@@ -1,11 +1,9 @@
 
-
-
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Text, View, Image, StyleSheet, TouchableOpacity, TextInput, ScrollView, TouchableWithoutFeedback, Keyboard } from "react-native";
 import Icon from "react-native-vector-icons/FontAwesome";
 import { useNavigation } from "@react-navigation/native"; // Navigation için gerekli
-
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import Button from "../../Components/Button";
 
 const FaldDetails = () => {
@@ -15,6 +13,28 @@ const FaldDetails = () => {
 
     const getStarColor = (index) => (index <= selectedRating ? "#FFD700" : "#e0e0e0");
 
+
+    const [selectedFalci, setSelectedFalci] = useState(null)
+    const [selectedUser, setSelectedUser] = useState(null);
+
+    useEffect(() => {
+        const getFalciFromStorage = async () => {
+            try {
+                const falci = await AsyncStorage.getItem('selectedFalci');
+                const user = await AsyncStorage.getItem('selectedUser');
+                if (falci) {
+                    setSelectedFalci(falci)
+                }
+                if (user) {
+                    // setSelectedUser(JSON.parse(user))
+                   setSelectedUser(user)
+                }; // JSON.parse ile objeyi çöz
+            } catch (error) {
+                console.log('Falci bilgisi alinamadi : ', error)
+            }
+        }
+        getFalciFromStorage();
+    }, [])
 
 
 
@@ -41,7 +61,7 @@ const FaldDetails = () => {
                 <View style={styles.container}>
                     <View style={styles.header}>
                         <Image source={require("./../../Assets/AskFalci.png")} style={styles.image} />
-                        <Text>Sevgili Merve,</Text>
+                        <Text>{selectedUser}</Text>
                     </View>
 
                     <View style={styles.body}>
@@ -56,12 +76,33 @@ const FaldDetails = () => {
                         </Text>
 
                         <View style={styles.titlesContainer}>
-                            <Text>Falci Adi</Text>
-                            <Text>01/02/2002</Text>
+                        {selectedFalci && selectedUser ? (
+                            <>
+                                <Text style={styles.title}>Seçilen Falcı:</Text>
+                                <Text style={styles.name}>{selectedFalci}</Text>
+                                {/* İlgili görsel için isim veya başka bir şekilde eşleştirme yapılabilir */}
+                                <Image
+                                    source={
+                                        selectedFalci === 'GURU EROS'
+                                            ? require('./../../Assets/AskFalci.png')
+                                            : selectedFalci === 'GURU NAPOLYON'
+                                                ? require('./../../Assets/ParaFalci.png')
+                                                : require('./../../Assets/DilekFalci.png')
+                                    }
+                                    style={styles.falciImage}
+                                />
+                            </>
+                        ) : (
+                            <Text style={styles.loading}>Falcı bilgisi yükleniyor...</Text>
+                        )}
+                            {/* <Text>Falci Adi</Text>
+                            <Text>01/02/2002</Text> */}
                         </View>
 
-                        <View style = {{backgroundColor : '#f9f6f0', borderRadius : 12, paddingVertical : 16, paddingHorizontal : 12}}>
-                          <Text style={styles.ratingTitle}>Falcı'nın yorumunu beğendin mi ?</Text>
+                 
+
+                        <View style={{ backgroundColor: '#f9f6f0', borderRadius: 12, paddingVertical: 16, paddingHorizontal: 12 }}>
+                            <Text style={styles.ratingTitle}>Falcı'nın yorumunu beğendin mi ?</Text>
 
                             <View style={styles.ratingOptions}>
                                 {["Berbat", "Kötü", "Hallici", "İyi", "Müthiş"].map((rating, index) => (
@@ -145,6 +186,12 @@ const styles = StyleSheet.create({
         // marginTop : 5,
         margin: 12
     },
+
+    falciImage : {
+        width : 50,
+        height : 50,
+        borderRadius: 60,
+    },  
     titlesContainer: {
         paddingTop: 6,
         paddingRight: 12,
@@ -221,4 +268,87 @@ const styles = StyleSheet.create({
         color: 'white',
         fontWeight: 'bold',
     },
+
+
 });
+
+
+//asynstorage dan image ile falciyi cekme
+// import React, { useEffect, useState } from 'react';
+// import { View, Text, StyleSheet, Image } from 'react-native';
+// import AsyncStorage from '@react-native-async-storage/async-storage';
+
+// const FalciDetails = () => {
+//   const [selectedFalci, setSelectedFalci] = useState(null);
+
+//   useEffect(() => {
+//     const getFalciFromStorage = async () => {
+//       try {
+//         const falci = await AsyncStorage.getItem('selectedFalci');
+//         if (falci) {
+//           setSelectedFalci(falci);
+//         }
+//       } catch (error) {
+//         console.error('Falcı bilgisi alınamadı:', error);
+//       }
+//     };
+
+//     getFalciFromStorage();
+//   }, []);
+
+//   return (
+//     <View style={styles.container}>
+//       {selectedFalci ? (
+//         <>
+//           <Text style={styles.title}>Seçilen Falcı:</Text>
+//           <Text style={styles.name}>{selectedFalci}</Text>
+//           {/* İlgili görsel için isim veya başka bir şekilde eşleştirme yapılabilir */}
+//           <Image
+//             source={
+//               selectedFalci === 'GURU EROS'
+//                 ? require('./../../Assets/AskFalci.png')
+//                 : selectedFalci === 'GURU NAPOLYON'
+//                 ? require('./../../Assets/ParaFalci.png')
+//                 : require('./../../Assets/DilekFalci.png')
+//             }
+//             style={styles.image}
+//           />
+//         </>
+//       ) : (
+//         <Text style={styles.loading}>Falcı bilgisi yükleniyor...</Text>
+//       )}
+//     </View>
+//   );
+// };
+
+// const styles = StyleSheet.create({
+//   container: {
+//     flex: 1,
+//     justifyContent: 'center',
+//     alignItems: 'center',
+//     backgroundColor: '#fef6eb',
+//   },
+//   title: {
+//     fontSize: 24,
+//     fontWeight: 'bold',
+//     marginBottom: 20,
+//   },
+//   name: {
+//     fontSize: 20,
+//     fontWeight: '400',
+//     marginBottom: 15,
+//     textAlign: 'center',
+//   },
+//   image: {
+//     width: 250,
+//     height: 300,
+//     resizeMode: 'contain',
+//     marginTop: 20,
+//   },
+//   loading: {
+//     fontSize: 18,
+//     color: '#999',
+//   },
+// });
+
+// export default FalciDetails;

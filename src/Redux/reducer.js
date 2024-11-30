@@ -3,10 +3,14 @@
 
 const INITIAL_STATE = {
     name: "default",
-    //age: 12,
     birthDate: "default",
+    gender: "default",
     relationShip: "default",
-    gender : "default",
+
+    // guestName: "default",
+    // guestBirth: "default",
+    // guestGender: "default",
+    // guestRelationShip: "default",
 }
 
 export default (state = INITIAL_STATE, action) => {
@@ -22,6 +26,24 @@ export default (state = INITIAL_STATE, action) => {
 
         case "SET_RSHP":
             return { ...state, relationShip: action.payload } //name datasini guncelliyoruz
+
+        // //GuestPart
+
+        // case "SET_GUESTNAME":
+        //     return { ...state, guestName: action.payload } //name datasini guncelliyoruz
+
+        // case "SET_GUESTGENDER":
+        //     return { ...state, guestGender: action.payload } //name datasini guncelliyoruz
+
+        // case "SET_BIRTH":
+        //     return { ...state, guestBirth: action.payload } //name datasini guncelliyoruz
+
+        // case "SET_GUESTRELATIONSHIP":
+        //     return { ...state, guestRelationShip: action.payload } //name datasini guncelliyoruz
+
+
+
+
 
         default:
             return state

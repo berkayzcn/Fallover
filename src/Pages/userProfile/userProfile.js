@@ -18,7 +18,7 @@ const WelcomeCard = ({ usernName }) => {
         // <SafeAreaView styl={styles.safeArea}> 
         // <TouchableOpacity onPress={() => navigation.navigate("FalDetails")}>
 
-        <View style={{backgroundColor: "rgba(254,246,240,255)", flex : 1}}>
+        <View style={{ backgroundColor: "rgba(254,246,240,255)", flex: 1 }}>
 
             <View style={styles.container}>
 
@@ -42,18 +42,18 @@ const WelcomeCard = ({ usernName }) => {
                 </View>
             </View>
 
-            
 
-            <View style={{ marginHorizontal : 22, height : 350, paddingTop : 15, }}>
+
+            <View style={{ marginHorizontal: 22, height: 350, paddingTop: 15, }}>
                 <Text style={{ fontWeight: '450', fontSize: 25 }}>
                     Fallarım
                 </Text>
                 <Text>asdfasdfdsa sakjdnfklasdjf akljsdnfka.sdnf jkansflkaj.ns dflkja.nsd flkajdsnfljkasdnf lka.sdjn flkajsdnflka.jnd sflkaj dsflkf</Text>
-               
+
                 <Text>asdfasdfdsaf</Text>
             </View>
 
-            <View style={{ justifyContent: 'flex-end', alignItems: 'center', marginTop : 25 }}>
+            <View style={{ justifyContent: 'flex-end', alignItems: 'center', marginTop: 25 }}>
                 <Text style={{ alignItems: 'center', fontWeight: '600', fontSize: 15, color: 'grey' }}>Uygulama ile ilgili sormak istediklerini bize mesaj</Text>
                 <Text style={{ alignItems: 'center', fontWeight: '600', fontSize: 15, color: 'grey' }}> gönderebilirsin</Text>
                 <View style={{ bottom: 8 }}>

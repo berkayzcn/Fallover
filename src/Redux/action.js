@@ -31,3 +31,37 @@ export const SetRelationship = (relationShip) => {
     }
 }  
 
+
+
+
+export const SetSelectedName = (selectedName) => {
+    return {
+        type: "SET_SELECTEDNAME",
+        payload : selectedName
+    }
+}  
+ 
+
+export const SetSelectedGender = (selectedGender) => {
+    return {
+        type: "SET_SELECTEDGENDER",
+        payload : selectedGender
+    }
+}  
+
+export const SetSelectedBirth = (selectedBirth) => {
+    return {
+        type: "SET_SELECTEDBIRTH",
+        payload : selectedBirth
+    }
+}  
+
+
+export const SetSelectedRelationship = (selectedRelationShip) => {
+    return {
+        type: "SET_SELECTEDRELATIONSHIP",
+        payload : selectedRelationShip
+    }
+} 
+
+
