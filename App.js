@@ -21,7 +21,7 @@ import EkranButton from "./src/ekranbuton"
 import FalDetails from "./src/Pages/FalDetails";
 import { Text } from "react-native";
 import Falcilar from "./src/Pages/FalciLar/Falcilar";
-import userProfile from "./src/Pages/userProfile";
+import userProfile from "./src/Pages/Profile";
 import PapatyaFali from "./src/Pages/PapatyaFali";
 //import FalSonucChat from "./src/Pages/FalSonucChat";
 import { ScreenStackHeaderBackButtonImage } from "react-native-screens";
@@ -30,6 +30,9 @@ import BurcApi from './src/Components/BurcraAPI'
 import { blue } from "react-native-reanimated/lib/typescript/Colors";
 import ChatScreen from "./src/Pages/ChatScreen";
 import UserStepsIndicator from "./src/Pages/UserStepsIndicator";
+import AltinDeneme from './src/Pages/AltinScreen/Altin'
+import GoldUyelik from './src/Pages/GoldUyelik/goldUyelik'
+import EditProfile from "./src/Pages/ProfileEdit";
 
 
 //Yeni Redux yapisi
@@ -236,6 +239,27 @@ const App = () => {
           ),
 
         })} />
+        {/* 
+        <Tab.Screen name="AltinDeneme" component={AltinDeneme} options={(props) => ({
+          title: 'Profil',
+          headerTintColor: '#6856c2',
+          headerTintColor: 'white',
+          // headerStyle: { backgroundColor: 'white' }, //navigationbar kismi icin
+          headerStyle: { backgroundColor: "rgba(254,246,240,255)", }, //navigationbar kismi icin
+
+          headerRight: () => (
+            <View style={styles.tabright}>
+              <>
+                <View style={styles.tabTextContainer}>
+                  <Text style={{ color: 'black' }}>255</Text>
+                  <Icon3 name="coins" size={17} style={{ paddingLeft: 3 }} color="gold" />
+
+                </View>
+              </>
+            </View>
+          ),
+
+        })} /> */}
 
 
 
@@ -329,7 +353,7 @@ const App = () => {
           <Stack.Screen
             name="ChatScreen"
             component={ChatScreen}
-            options={{ headerShown: 'true' }}
+          // options={{ headerShown: 'false' }}
           />
 
           <Stack.Screen
@@ -345,6 +369,21 @@ const App = () => {
             component={Secilen}
           />
 
+
+          <Stack.Screen
+            name="AltinDeneme"
+            component={AltinDeneme}
+          />
+
+          <Stack.Screen
+            name="GoldUyelik"
+            component={GoldUyelik}
+          />
+
+          <Stack.Screen
+            name="EditProfile"
+            component={EditProfile}
+          />
 
         </Stack.Navigator>
 
@@ -391,8 +430,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#f0efeb',
     borderRadius: 7,
     padding: 7,
-
-
   },
 
   tabText: {

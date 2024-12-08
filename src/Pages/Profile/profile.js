@@ -4,12 +4,16 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Button from "../../Components/Button";
 import { useNavigation } from "@react-navigation/native";
 import { useSelector } from "react-redux";
+import Icon from 'react-native-vector-icons/Entypo'
 
 
 const WelcomeCard = ({ usernName }) => {
 
     const navigation = useNavigation();
 
+    const navigationToProfileEdit = () =>{
+        navigation.navigate("EditProfile")
+    }
     const { GeneralResponse } = useSelector(state => state);
 
     return (
@@ -19,6 +23,16 @@ const WelcomeCard = ({ usernName }) => {
         // <TouchableOpacity onPress={() => navigation.navigate("FalDetails")}>
 
         <View style={{ backgroundColor: "rgba(254,246,240,255)", flex: 1 }}>
+
+            <Text
+                style={{
+                    fontSize: 30,
+                    marginLeft: 23,
+                    marginVertical: 12,
+                    fontWeight: 'bold'
+                }}>
+                Profilim
+            </Text>
 
             <View style={styles.container}>
 
@@ -30,24 +44,44 @@ const WelcomeCard = ({ usernName }) => {
                         justifyContent: 'center',
                         //marginLeft: 15,
                         alignItems: 'center',
+                        flexDirection: 'row',
+                        paddingLeft: 3,
                     }}>
                         <TouchableOpacity>
                             <Image source={require('../../Assets/falciDilek.jpeg')} style={styles.image} />
                         </TouchableOpacity>
-                        <Text style={styles.userName}>userName</Text>
-                        <Text style={styles.userName}>{GeneralResponse.name}</Text>
-                        <Text style={{ color: 'white' }}>27 Yasinda </Text>
-                        <Text style={{ color: 'white' }} >Evli</Text>
+
+                        <View style={{
+                            paddingLeft: 14
+                        }}>
+                            <Text style={styles.userName}>{GeneralResponse.name},</Text>
+                            <Text style={styles.userBirthDate}>{GeneralResponse.birthDate}</Text>
+                            <Text style={styles.userRS}>{GeneralResponse.relationShip}</Text>
+                        </View>
+
+                        <TouchableOpacity style={{
+                            left: 82
+                        }}
+                        onPress={navigationToProfileEdit}
+                        >
+                            <Icon name="edit" size={26} color="black" style={styles.icon} />
+                        </TouchableOpacity>
+
+
                     </View>
+
+
                 </View>
             </View>
 
 
 
-            <View style={{ marginHorizontal: 22, height: 350, paddingTop: 15, }}>
+            <View style={{ marginHorizontal: 22, height: 350, paddingTop: 25, }}>
+
                 <Text style={{ fontWeight: '450', fontSize: 25 }}>
                     Fallarım
                 </Text>
+
                 <Text>asdfasdfdsa sakjdnfklasdjf akljsdnfka.sdnf jkansflkaj.ns dflkja.nsd flkajdsnfljkasdnf lka.sdjn flkajsdnflka.jnd sflkaj dsflkf</Text>
 
                 <Text>asdfasdfdsaf</Text>
@@ -88,25 +122,20 @@ const styles = StyleSheet.create({
 
         padding: 13,
         justifyContent: 'center',
-        alignItems: 'center',
+        //alignItems: 'flex-start',
         //backgroundColor: "#6856c2",
         // backgroundColor: "blue",
         backgroundColor: "#5232a8", //guzel
         backgroundColor: "#2d4cb3",
         backgroundColor: '#d2e8ff',
+        backgroundColor: '#ffefd4',
 
-
-        // backgroundColor: "white",
-        // position : 'absolute',
-        // top : 0
-        //flex : 1
-
-
-        //alignContent : 'flex-end',
     },
 
     userContainer: {
         flexDirection: 'row',
+        //alignItems : 'flex-start'
+
     },
 
     image: {
@@ -126,11 +155,28 @@ const styles = StyleSheet.create({
         paddingLeft: 8,
     },
 
+    icon: {
+        // marginRight: 10,
+        //top: 10
+    },
+
 
     userName: {
-        fontFamily: 'Party LET',
-        fontSize: 32,
-        color: 'white'
+        fontFamily: 'Menlo-Bold',
+        fontSize: 20,
+        // color: 'white',
+    },
+
+    userBirthDate: {
+        fontFamily: 'Menlo',
+        fontSize: 15,
+        // color: 'white'
+    },
+
+    userRS: {
+        fontFamily: 'Menlo',
+        fontSize: 15,
+        // color: 'white'
     },
 
 

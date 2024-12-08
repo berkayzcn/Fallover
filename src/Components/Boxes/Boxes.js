@@ -2,11 +2,11 @@ import React from "react";
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 
-const Boxes = ({image, text}) => {
+const Boxes = ({image, text, onpress}) => {
     return(
         
         <View style={styles.container}>  
-            <TouchableOpacity>
+            <TouchableOpacity onPress={onpress}>
                 <View>
                     {/* <Image style={styles.image} source={image}/> */}
                     <Image style={styles.image} source={image}/>

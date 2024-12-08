@@ -290,6 +290,77 @@ export default {
 
         },
     }),
+
+
+
+
+    seventh: StyleSheet.create({
+        ...base_style,
+        container: {
+
+            backgroundColor: '#2d4cb3',
+            backgroundColor: '#2d4cb3',
+            backgroundColor: 'woodgreen',
+            backgroundColor: 'white',
+            
+            //borderColor: '#00897b',
+            //   borderColor: '#ffa38c',
+            borderColor: 'black',
+
+            borderRadius: 15,
+            
+            
+            backgroundColor: 'rgba(0, 0, 0, 0.3)', //transparant
+            marginTop: 13,
+
+            padding: 8,
+
+            alignItems: 'center',
+            borderWidth : 1,
+            borderColor: 'white'
+            // shadowOpacity : 1,
+            // shadowOffset : 1,
+            // shadowOffset: {
+            //     width: 5, // sağa doğru
+            //     height: 5, // aşağı doğru
+            //   },
+            //   shadowOpacity: 0.9, // gölgenin opaklığı
+            //   //shadowRadius: 10, // gölgenin yayılma oranı
+
+            // borderTopWidth: 1,
+            // borderLeftWidth: 1,
+            // borderBottomWidth: 4, // alt kenar daha kalın
+            // borderRightWidth: 4,
+
+
+        },
+
+
+        title: {
+            ...base_style.title,
+            fontSize: 14,
+            color: 'white',
+            fontWeight: 'bold',
+            //fontFamily: 'HoeflerText-Black',
+            //fontFamily: 'Bodoni 72 Smallcaps',
+            // fontFamily: 'Chalkduster',
+            //fontFamily: 'GillSans',
+            //fontFamily: 'HoeflerText-Black',
+            //fontFamily: 'Menlo-Bold',
+            //fontFamily: 'HoeflerText-Black',
+            fontFamily: 'Menlo-Bold',
+            // fontFamily: 'Marker Felt', //G
+            //fontWeight : '500',
+            //       fontFamily: 'Copperplate', //G
+
+
+
+        },
+    }),
+
+
+
+
 };
 
 

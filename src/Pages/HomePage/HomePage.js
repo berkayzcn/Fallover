@@ -21,44 +21,44 @@ const FalList = () => {
 
     const fetchCurrentUserDataFromDatabase = async () => {
 
-       // const dispatch = useDispatch(); 
+        // const dispatch = useDispatch(); 
         //dispatch i bir hook icinde tanilama.burada oldugu gibi.disinda tanimlayip oyle kullan
-        
-        try {
-          const user = auth().currentUser;
-      
-          if (!user) {
-            throw new Error('Kullanıcı giriş yapmamış.');
-          }
-      
-          // Realtime Database'den veriyi al
-          const userSnapshot = await database()
-            .ref(`/users/${user.uid}`)
-            .once('value');
-      
-          if (!userSnapshot.exists()) {
-            throw new Error('Kullanıcı verisi bulunamadı.');
-          }
-      
-          const data = userSnapshot.val();
-          //console.log(data.email);
-         // dispatch(SetName(data.email))
-         dispatch(SetName(data.name));
-         dispatch(SetBirthDate(data.birthdate));
-         dispatch(SetGender(data.gender));
-         dispatch(SetRelationship(data.relationShip));
-          
 
-          //return data
-     
+        try {
+            const user = auth().currentUser;
+
+            if (!user) {
+                throw new Error('Kullanıcı giriş yapmamış.');
+            }
+
+            // Realtime Database'den veriyi al
+            const userSnapshot = await database()
+                .ref(`/users/${user.uid}`)
+                .once('value');
+
+            if (!userSnapshot.exists()) {
+                throw new Error('Kullanıcı verisi bulunamadı.');
+            }
+
+            const data = userSnapshot.val();
+            //console.log(data.email);
+            // dispatch(SetName(data.email))
+            dispatch(SetName(data.name));
+            dispatch(SetBirthDate(data.birthdate));
+            dispatch(SetGender(data.gender));
+            dispatch(SetRelationship(data.relationShip));
+
+
+            //return data
+
         } catch (error) {
-          console.error('Hata oluştu:', error);
-          throw error;
+            console.error('Hata oluştu:', error);
+            throw error;
         }
-      };
+    };
 
     useEffect(() => {
-    
+
         // getCurrentUser();
         fetchCurrentUserDataFromDatabase();
     }, []) // Boş bir bağımlılık dizisi kullanarak sadece bileşenin ilk renderında çalışmasını sağlıyoruz
@@ -75,6 +75,14 @@ const FalList = () => {
 
     const burcNav = () => {
         navigation.navigate("BurcYorum")
+    }
+
+    const goldenNav = () => {
+        navigation.navigate("AltinDeneme")
+    }
+
+    const goldUyelikNav = () => {
+        navigation.navigate("GoldUyelik")
     }
 
     const localImage = require('./../../Assets/SatinAl.png');
@@ -125,9 +133,9 @@ const FalList = () => {
                 <Text style={styles.cardText2}>Altın Al & Kazan</Text>
             </View>
             <View style={styles.boxesContainer}>
-                <Boxes text={"Altın Al"} image={localImage} />
-                <Boxes text={'Altın Kazan!'} image={localImage2} />
-                <Boxes text={"Reklam Kaldır"} image={removeAdd} />
+                <Boxes text={"Altın Al"} image={localImage} onpress={goldenNav} />
+                <Boxes text={'Altın Kazan!'} image={localImage2}/>
+                <Boxes text={"Reklam Kaldır"} image={removeAdd}   onpress={goldUyelikNav} />
             </View>
 
 

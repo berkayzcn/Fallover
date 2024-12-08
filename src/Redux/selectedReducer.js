@@ -6,6 +6,8 @@ const INITIAL_STATE = {
     selectedGender: "default",
     selectedBirth: "default",
     selectedRelationShip: "default",
+    selectedImages: [null, null, null],
+    selectedFalci: "default"
 }
 
 export default (state = INITIAL_STATE, action) => {
@@ -13,17 +15,23 @@ export default (state = INITIAL_STATE, action) => {
 
 
         case "SET_SELECTEDNAME":
-            return { ...state, selectedName: action.payload } //name datasini guncelliyoruz
+            return { ...state, selectedName: action.payload }
 
         case "SET_SELECTEDGENDER":
-            return { ...state, selectedGender: action.payload } //name datasini guncelliyoruz
+            return { ...state, selectedGender: action.payload }
 
         case "SET_SELECTEDBIRTH":
-            return { ...state, selectedBirth: action.payload } //name datasini guncelliyoruz
+            return { ...state, selectedBirth: action.payload }
 
         case "SET_SELECTEDRELATIONSHIP":
-            return { ...state, selectedRelationShip: action.payload } //name datasini guncelliyoruz
+            return { ...state, selectedRelationShip: action.payload }
 
+
+        case "SET_SELECTEDIMAGES":
+            return { ...state, selectedImages: action.payload }
+
+        case "SET_SELECTEDFALCI":
+            return { ...state, selectedFalci: action.payload }
 
         default:
             return state

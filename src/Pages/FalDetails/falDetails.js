@@ -5,11 +5,14 @@ import Icon from "react-native-vector-icons/FontAwesome";
 import { useNavigation } from "@react-navigation/native"; // Navigation için gerekli
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Button from "../../Components/Button";
+import { useSelector } from "react-redux";
 
 const FaldDetails = () => {
     const navigation = useNavigation(); // Navigation nesnesini tanımlayın
     const [selectedRating, setSelectedRating] = useState(null);
     const [comment, setComment] = useState('');
+
+    const { GeneralResponse2 } = useSelector(state => state)
 
     const getStarColor = (index) => (index <= selectedRating ? "#FFD700" : "#e0e0e0");
 
@@ -27,7 +30,7 @@ const FaldDetails = () => {
                 }
                 if (user) {
                     // setSelectedUser(JSON.parse(user))
-                   setSelectedUser(user)
+                    setSelectedUser(user)
                 }; // JSON.parse ile objeyi çöz
             } catch (error) {
                 console.log('Falci bilgisi alinamadi : ', error)
@@ -39,11 +42,13 @@ const FaldDetails = () => {
 
 
     const navigationToScreen = () => {
-        if (comment) {
-            console.log(`Değerlendirme Gönderildi: ${selectedRating}, Yorum: ${comment}`);
-            // Navigation işlemi - örneğin, "SonucSayfasi" adlı sayfaya yönlendirme
-            navigation.navigate("ChatScreen", { comment: comment });
-        }
+        navigation.navigate("ChatScreen");
+
+        // if (comment) {
+        //     console.log(`Değerlendirme Gönderildi: ${selectedRating}, Yorum: ${comment}`);
+        //     // Navigation işlemi - örneğin, "SonucSayfasi" adlı sayfaya yönlendirme
+        //     navigation.navigate("ChatScreen", { comment: comment });
+        // }
     };
 
     //hem rating hem comment dolu olursa
@@ -61,7 +66,8 @@ const FaldDetails = () => {
                 <View style={styles.container}>
                     <View style={styles.header}>
                         <Image source={require("./../../Assets/AskFalci.png")} style={styles.image} />
-                        <Text>{selectedUser}</Text>
+                        {/* <Text>{selectedUser}</Text> */}
+                        <Text>{GeneralResponse2.selectedName}</Text>
                     </View>
 
                     <View style={styles.body}>
@@ -76,13 +82,15 @@ const FaldDetails = () => {
                         </Text>
 
                         <View style={styles.titlesContainer}>
-                        {selectedFalci && selectedUser ? (
-                            <>
-                                <Text style={styles.title}>Seçilen Falcı:</Text>
-                                <Text style={styles.name}>{selectedFalci}</Text>
-                                {/* İlgili görsel için isim veya başka bir şekilde eşleştirme yapılabilir */}
-                                <Image
+                            {selectedFalci && selectedUser ? (
+                                <>
+                                    <Text style={styles.title}>Seçilen Falcı:</Text>
+                                    {/* <Text style={styles.name}>{selectedFalci}</Text> */}
+                                    <Text style={styles.name}>{GeneralResponse2.selectedFalci}</Text>
+                                    {/* İlgili görsel için isim veya başka bir şekilde eşleştirme yapılabilir */}
+                                    {/* <Image
                                     source={
+                                        // selectedFalci === 'GURU EROS'
                                         selectedFalci === 'GURU EROS'
                                             ? require('./../../Assets/AskFalci.png')
                                             : selectedFalci === 'GURU NAPOLYON'
@@ -90,16 +98,16 @@ const FaldDetails = () => {
                                                 : require('./../../Assets/DilekFalci.png')
                                     }
                                     style={styles.falciImage}
-                                />
-                            </>
-                        ) : (
-                            <Text style={styles.loading}>Falcı bilgisi yükleniyor...</Text>
-                        )}
+                                /> */}
+                                </>
+                            ) : (
+                                <Text style={styles.loading}>Falcı bilgisi yükleniyor...</Text>
+                            )}
                             {/* <Text>Falci Adi</Text>
                             <Text>01/02/2002</Text> */}
                         </View>
 
-                 
+
 
                         <View style={{ backgroundColor: '#f9f6f0', borderRadius: 12, paddingVertical: 16, paddingHorizontal: 12 }}>
                             <Text style={styles.ratingTitle}>Falcı'nın yorumunu beğendin mi ?</Text>
@@ -119,33 +127,40 @@ const FaldDetails = () => {
 
                     </View>
 
-                    <View style={styles.soruSection}>
 
-                        {/* <Text style={styles.ratingTitle}>Falcı'ya sor, hemen cevaplasın !</Text> */}
-                        {/* <Text style={styles.ratingTitle}>Soru Sor</Text> */}
-                        {/* <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}> */}
+                    {/* <Text style={styles.ratingTitle}>Falcı'ya sor, hemen cevaplasın !</Text> */}
+                    {/* <Text style={styles.ratingTitle}>Soru Sor</Text> */}
+                    {/* <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}> */}
+                    <View style={styles.soruSection}>
 
                         <Text style={styles.ratingTitle}>Fal Yorumun ile ilgili soruların mı var ? Falcı'ya sor, hemen cevaplasın !</Text>
 
-
+                        {/* 
                         <TextInput
                             style={styles.commentInput}
                             placeholder="Sormak istediklerini buraya yazabilirsin"
                             value={comment}
                             onChangeText={setComment}
                             multiline
-                        />
+                        /> */}
 
 
                         <TouchableOpacity
-                            style={[styles.sendButton, { backgroundColor: isSendButtonEnabled ? "#4CAF50" : "#d3d3d3" }]}
-                            disabled={!isSendButtonEnabled}
+                            // style={[styles.sendButton, { backgroundColor: isSendButtonEnabled ? "#4CAF50" : "#d3d3d3" }]}
+                            //disabled={!isSendButtonEnabled}
+                            style={[styles.sendButton, { backgroundColor: "#4CAF50" }]}
                             onPress={navigationToScreen}
                         >
+                            <Icon name="comments" size={20} color="#FFD700" style={styles.icon} />
                             <Text style={styles.sendButtonText}>Soru Sor</Text>
                         </TouchableOpacity>
-                        {/* </TouchableWithoutFeedback> */}
+
                     </View>
+                    {/* <TouchableOpacity style={styles.sendButton} onPress={handleNavigation}>
+                            <Text style={styles.sendButtonText}>Soru Sor</Text>
+                        </TouchableOpacity> */}
+
+                    {/* </TouchableWithoutFeedback> */}
                 </View>
             </View>
         </ScrollView>
@@ -176,9 +191,13 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         backgroundColor: '#f1e2c3',
-
-
     },
+
+         icon: {
+           // marginRight: 10,
+           paddingRight : 5
+        },
+
     image: {
         width: 110,
         height: 110,
@@ -187,11 +206,11 @@ const styles = StyleSheet.create({
         margin: 12
     },
 
-    falciImage : {
-        width : 50,
-        height : 50,
+    falciImage: {
+        width: 50,
+        height: 50,
         borderRadius: 60,
-    },  
+    },
     titlesContainer: {
         paddingTop: 6,
         paddingRight: 12,
@@ -262,6 +281,9 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
         borderRadius: 8,
         alignItems: 'center',
+        flexDirection : 'row',
+        //alignItems : 'center',
+        justifyContent : 'center'
     },
     sendButtonText: {
         fontSize: 16,
@@ -273,82 +295,22 @@ const styles = StyleSheet.create({
 });
 
 
-//asynstorage dan image ile falciyi cekme
-// import React, { useEffect, useState } from 'react';
-// import { View, Text, StyleSheet, Image } from 'react-native';
-// import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// const FalciDetails = () => {
-//   const [selectedFalci, setSelectedFalci] = useState(null);
-
-//   useEffect(() => {
-//     const getFalciFromStorage = async () => {
-//       try {
-//         const falci = await AsyncStorage.getItem('selectedFalci');
-//         if (falci) {
-//           setSelectedFalci(falci);
-//         }
-//       } catch (error) {
-//         console.error('Falcı bilgisi alınamadı:', error);
-//       }
-//     };
-
-//     getFalciFromStorage();
-//   }, []);
-
-//   return (
-//     <View style={styles.container}>
-//       {selectedFalci ? (
-//         <>
-//           <Text style={styles.title}>Seçilen Falcı:</Text>
-//           <Text style={styles.name}>{selectedFalci}</Text>
-//           {/* İlgili görsel için isim veya başka bir şekilde eşleştirme yapılabilir */}
-//           <Image
-//             source={
-//               selectedFalci === 'GURU EROS'
-//                 ? require('./../../Assets/AskFalci.png')
-//                 : selectedFalci === 'GURU NAPOLYON'
-//                 ? require('./../../Assets/ParaFalci.png')
-//                 : require('./../../Assets/DilekFalci.png')
-//             }
-//             style={styles.image}
-//           />
-//         </>
-//       ) : (
-//         <Text style={styles.loading}>Falcı bilgisi yükleniyor...</Text>
-//       )}
-//     </View>
-//   );
+//soru sorma butonu comment icon ile
+// const navigateToChatScreen = () => {
+//     navigation.navigate("ChatScreen");
 // };
 
-// const styles = StyleSheet.create({
-//   container: {
-//     flex: 1,
-//     justifyContent: 'center',
-//     alignItems: 'center',
-//     backgroundColor: '#fef6eb',
-//   },
-//   title: {
-//     fontSize: 24,
-//     fontWeight: 'bold',
-//     marginBottom: 20,
-//   },
-//   name: {
-//     fontSize: 20,
-//     fontWeight: '400',
-//     marginBottom: 15,
-//     textAlign: 'center',
-//   },
-//   image: {
-//     width: 250,
-//     height: 300,
-//     resizeMode: 'contain',
-//     marginTop: 20,
-//   },
-//   loading: {
-//     fontSize: 18,
-//     color: '#999',
-//   },
-// });
-
-// export default FalciDetails;
+// return (
+//     <View style={styles.container}>
+//         <View style={styles.soruSection}>
+//             <Text style={styles.ratingTitle}>
+//                 Fal Yorumun ile ilgili soruların mı var? Falcı'ya sor, hemen cevaplasın!
+//             </Text>
+//             <TouchableOpacity style={styles.sendButton} onPress={navigateToChatScreen}>
+//                 <Icon name="comments" size={20} color="#FFD700" style={styles.icon} />
+//                 <Text style={styles.sendButtonText}>Soru Sor</Text>
+//             </TouchableOpacity>
+//         </View>
+//     </View>
+// );

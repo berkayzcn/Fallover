@@ -5,21 +5,21 @@
 export const SetName = (name) => {
     return {
         type: "SET_NAME",
-        payload : name
+        payload: name
     }
 }
 
 export const SetGender = (gender) => {
     return {
         type: "SET_GENDER",
-        payload : gender
+        payload: gender
     }
 }
 
 export const SetBirthDate = (birthDate) => {
     return {
         type: "SET_BIRTHDATE",
-        payload : birthDate
+        payload: birthDate
     }
 }
 
@@ -27,9 +27,9 @@ export const SetBirthDate = (birthDate) => {
 export const SetRelationship = (relationShip) => {
     return {
         type: "SET_RSHP",
-        payload : relationShip
+        payload: relationShip
     }
-}  
+}
 
 
 
@@ -37,31 +37,56 @@ export const SetRelationship = (relationShip) => {
 export const SetSelectedName = (selectedName) => {
     return {
         type: "SET_SELECTEDNAME",
-        payload : selectedName
+        payload: selectedName
     }
-}  
- 
+}
+
 
 export const SetSelectedGender = (selectedGender) => {
     return {
         type: "SET_SELECTEDGENDER",
-        payload : selectedGender
+        payload: selectedGender
     }
-}  
+}
 
 export const SetSelectedBirth = (selectedBirth) => {
     return {
         type: "SET_SELECTEDBIRTH",
-        payload : selectedBirth
+        payload: selectedBirth
     }
-}  
+}
 
 
 export const SetSelectedRelationship = (selectedRelationShip) => {
     return {
         type: "SET_SELECTEDRELATIONSHIP",
-        payload : selectedRelationShip
+        payload: selectedRelationShip
     }
-} 
+}
+
+export const SetSelectedImages = (selectedImages) => {
+    return {
+        type: "SET_SELECTEDIMAGES",
+        payload: selectedImages
+    }
+}
+
+
+export const SetSelectedFalci = (selectedFalci) => {
+    return {
+        type: "SET_SELECTEDFALCI",
+        payload: selectedFalci
+    }
+}
+
+
+
+
+
+// images : [null, null, null],
+// setImages: (state, action) => {
+//   state.images = action.payload;
+// },
+
 
 

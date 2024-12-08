@@ -1,0 +1,165 @@
+import React from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image, ImageBackground } from 'react-native';
+import Icon from 'react-native-vector-icons/MaterialIcons'; // İkon için
+
+const SubscriptionScreen = () => {
+    const benefits = [
+        'Günlük 5 adet fal bakma bileti',
+        'Günlük astroloji yorumunu ücretsiz olarak oku',
+        'Falların her zaman hızlı yorumlansın, beklemek zorunda kalma',
+        'Premium müşteri desteği',
+        'Reklamlar ortadan kalksın, fal yorumlarına hızlıca eriş',
+        // 'Haftalık özel astroloji yorumları',
+        // 'Sürpriz ödüller ve avantajlar',
+        // 'Reklamsız kullanım deneyimi',
+    ];
+
+    return (
+
+        <ImageBackground
+            // source={require('../../Assets/falloverGoldBG.jpeg')}
+            // source={require('../../Assets/goldbg44.jpeg')}
+            source={require('../../Assets/goldbg45.png')}
+            style={{
+                flex: 1,
+            }}
+        //resizeMode='cover'
+        >
+
+            <View style={styles.container}>
+                {/* <ScrollView contentContainerStyle={styles.contentContainer}> */}
+                <Text style={styles.title}>Fallover keyfini sinirsizca yasa </Text>
+
+                {benefits.map((benefit, index) => (
+                    <View key={index} style={styles.itemContainer}>
+                        {/* <Icon name="check-circle" size={20} color="#4CAF50" style={styles.icon} /> */}
+                        <Icon name="check-circle" size={26} color="gold" style={styles.icon} />
+                        <Text style={styles.item}>{benefit}</Text>
+                    </View>
+                ))}
+                {/* </ScrollView> */}
+
+                <View style={{
+                    alignItems: 'center',
+                    // marginTop : 12,
+                    // paddingTop : 14
+                    top: 19,
+                    // justifyContent : 'space-between'
+                }}>
+
+                    <Text style={{
+                        fontWeight: 'bold',
+                        fontSize: 24,
+                        color: 'white',
+
+                        // marginBottom: 5,
+                    }}>
+                        Ayda sadece 5.99£
+                    </Text>
+
+
+                    <Text style={{
+                        fontWeight: 'bold',
+                        fontSize: 20,
+                        color: 'white',
+                        top: 6
+                    }} >
+                        Taahhüttsüz, istediğin zaman iptal et!
+                    </Text>
+
+
+                    <TouchableOpacity style={styles.button} onPress={() => alert('Abonelik Başlatıldı!')}>
+                        <Text style={styles.buttonText}>Aboneliği Başlat</Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity>
+                        <Text style={{
+                            fontWeight: 'bold',
+                            fontSize: 12,
+                            // color: 'white',
+                            top: 6
+                        }}
+                        >
+                            Kulllanim Kosullari ve Gizlilik Sozlesmesi
+                        </Text>
+                    </TouchableOpacity>
+
+                </View>
+
+            </View>
+        </ImageBackground>
+    );
+};
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        // backgroundColor: '#fff',
+        alignItems: 'center',
+        justifyContent: 'center',
+        // backgroundColor: "rgba(254,246,240,255)",
+        backgroundColor: 'rgba(0, 0, 0, 0.4)', //transparant
+
+
+
+    },
+    contentContainer: {
+        padding: 20,
+        alignItems: 'center',
+        justifyContent: 'center'
+    },
+    title: {
+        fontSize: 22,
+        fontWeight: 'bold',
+        marginBottom: 20,
+        textAlign: 'center',
+        color: "white",
+        color: "rgba(223,190,134,255)",
+        marginTop: 3
+    },
+    itemContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginBottom: 10,
+        marginHorizontal: 18,
+        paddingLeft: 13
+        //padding :4
+
+    },
+    icon: {
+        marginRight: 10,
+        top: 10
+    },
+    item: {
+        fontSize: 16,
+        flex: 1,
+        marginHorizontal: 5,
+        marginVertical: 15,
+        color: "white",
+        color: "rgba(243,194,134,255)",
+        fontWeight: 'bold',
+        top: 10,
+
+    },
+    button: {
+        backgroundColor: '#FFD700',
+        // padding: 15,
+        paddingHorizontal: 75,
+        paddingVertical: 14,
+        justifyContent: 'center',
+        alignItems: 'center',
+        margin: 20,
+        borderRadius: 10,
+        backgroundColor: 'rgba(243,159,26,255)',
+        top: 15
+
+    },
+    buttonText: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: '#fff',
+    },
+});
+
+export default SubscriptionScreen;
+

@@ -1,5 +1,3 @@
-
-
 import React, { useEffect, useState } from "react";
 import { View, Text, StyleSheet, Image, TouchableOpacity, TextInput, Animated } from "react-native";
 import Input from "../../Components/Input";
@@ -11,18 +9,15 @@ import SegmentedControl from '@react-native-segmented-control/segmented-control'
 import ImagePicker from 'react-native-image-crop-picker';
 import { useDispatch, useSelector } from "react-redux";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { SetSelectedGender, SetSelectedName, setsele } from "../../Redux/action";
-
-
-//import { setName, setProfession, setImages } from "../../reduxMix/SliceReducer";
+import { SetSelectedGender, SetSelectedName, SetSelectedImages, SetSelectedBirth, SetSelectedRelationship } from "../../Redux/action";
 
 import Falcilar from "../../Components/FalciSecme/FalcilarCard";
-import { SetName, SetGender, SetRelationship, SetBirthDate } from "../../Redux/action";
+//import { SetName, SetGender, SetRelationship, SetBirthDate } from "../../Redux/action";
 
 
 const Details = ({ navigation }) => {
     const [selectedSegment, setSelectedSegment] = useState(0); // Seçilen segmenti tutan state
-    const [selectedImages, setSelectedImages] = useState({
+    const [selectedImages, setSelectedImage] = useState({
         segment1: [null, null, null],
         segment2: [null, null, null],
     });
@@ -35,6 +30,7 @@ const Details = ({ navigation }) => {
         name: '',
         gender: '',
         relationShip: '',
+        birthDate: '',
     });
 
     //asynstorage kismi
@@ -45,27 +41,28 @@ const Details = ({ navigation }) => {
             //value: JSON.stringify(user) → user nesnesini JSON formatına çevirir. Çünkü AsyncStorage sadece string tipindeki verileri saklayabilir.
             // await: Bu ifade, AsyncStorage işlemini tamamlamasını bekler. İşlem tamamlanmadan bir sonraki satıra geçmez.
             await AsyncStorage.setItem('selectedUser', JSON.stringify(user))
-        }catch(error) {
+        } catch (error) {
             console.log("Kullanici bilgileri kaydedilemedi", (error))
         }
     }
+    // Mevcut kullanıcı seçildiğinde çağrılan fonksiyon
+    const handleSelectExistingUser = () => {
+        dispatch(SetSelectedName(GeneralResponse.name));
+        dispatch(SetSelectedGender(GeneralResponse.gender));
+        dispatch(SetSelectedRelationship(GeneralResponse.relationShip));
+        dispatch(SetSelectedBirth(GeneralResponse.birthDate));
+        setIsFormVisible(false);
+    };
 
-    const userRedux = () => {
-
-    }
-
-        // Mevcut kullanıcı seçildiğinde çağrılan fonksiyon
-        const handleSelectExistingUser = () => {
-           // setSelectedUser(GeneralResponse); bu kod u kullandigimda mevcut kullanicinin bilgilerini ekle ye aktariyor
-            setIsFormVisible(false);
-            storeUserInfo(GeneralResponse); // Mevcut kullanıcı bilgilerini kaydet
-        };
-
-            // Form gönderildiğinde çağrılan fonksiyon
+    // Form gönderildiğinde çağrılan fonksiyon
     const handleFormSubmit = () => {
         setSelectedUser(formData);
+        dispatch(SetSelectedName(formData.name));
+        dispatch(SetSelectedGender(formData.gender));
+        dispatch(SetSelectedRelationship(formData.relationShip));
+        dispatch(SetSelectedBirth(formData.birthDate));
         setIsFormVisible(false);
-        storeUserInfo(formData); // Yeni eklenen kullanıcı bilgilerini kaydet
+        //storeUserInfo(formData); // Yeni eklenen kullanıcı bilgilerini kaydet
     };
 
 
@@ -80,8 +77,16 @@ const Details = ({ navigation }) => {
     };
 
     const isFormValid = () => { //Bu fonksiyon, formun geçerli olup olmadığını kontrol edip, true veya false döndürecek.
-        return formData.name.trim() !== '' && formData.relationShip.trim() !== '' && formData.gender.trim() !== '';
+        return formData.name.trim() !== '' && formData.relationShip.trim() !== '' && formData.gender.trim() !== '' && formData.birthDate.trim() !== '';
     };
+
+    const isContinueButtonEnabled = () => {
+        const imagesSelected = selectedImages.segment1.some(image => image !== null) || selectedImages.segment2.some(image => image !== null);
+        const profileSelected = selectedUser !== null || (GeneralResponse.name && GeneralResponse.gender && GeneralResponse.relationShip);
+
+        return imagesSelected && profileSelected;
+    };
+
 
     // const handleFormSubmit = () => {
     //     setSelectedUser(formData); // Kullanıcıdan gelen bilgileri seç
@@ -101,6 +106,7 @@ const Details = ({ navigation }) => {
         // dispatch(setProfession(text));
     };
 
+
     const selectImages = () => {
         ImagePicker.openPicker({
             multiple: true,
@@ -114,7 +120,9 @@ const Details = ({ navigation }) => {
             } else {
                 updatedImages.segment2 = imagePaths; // Segment 2 için seçilen görüntüler
             }
-            setSelectedImages(updatedImages);
+            setSelectedImage(updatedImages);
+
+            dispatch(SetSelectedImages(imagePaths))
             //dispatch(setImages(imagePaths));
         }).catch(error => {
             console.log('Görsel seçme hatası:', error);
@@ -194,6 +202,7 @@ const Details = ({ navigation }) => {
                             source={require('../../Assets/profile2.jpg')}
                             style={[
                                 styles.userImage,
+                               // selectedUser === null && !isFormVisible ? styles.selectedStyle : null
                                 selectedUser === null && !isFormVisible ? styles.selectedStyle : null
                             ]}
                         />
@@ -247,6 +256,14 @@ const Details = ({ navigation }) => {
                     // keyboardType="email-address"
                     />
 
+                    <TextInput
+                        style={styles.input}
+                        placeholder="Dogum Tarihi"
+                        value={formData.birthDate}
+                        onChangeText={(text) => handleInputChange('birthDate', text)}
+                        keyboardType="numeric"
+                    />
+
                     <TouchableOpacity
                         style={[
                             styles.submitButton,
@@ -255,13 +272,24 @@ const Details = ({ navigation }) => {
                         onPress={handleFormSubmit}
                         disabled={!isFormValid()}
                     >
+
                         <Text style={styles.submitButtonText}>Kaydet</Text>
                     </TouchableOpacity>
                 </View>
             )}
 
+            <TouchableOpacity
 
-            <Button text={"Devam"} theme="third" onPress={handleNavigation} />
+                style={[
+                    styles.submitButton,
+                    { backgroundColor: isContinueButtonEnabled() ? 'rgba(243,159,26,255)' : '#ccc' }
+                ]}
+                onPress={handleNavigation}
+
+                disabled={!isContinueButtonEnabled()} // Kullanıcı seçilmediyse buton devre dışı
+            >
+                <Text style={styles.continueButtonText}>Devam</Text>
+            </TouchableOpacity>
 
             {/* <Falcilar/> */}
         </View>
@@ -271,6 +299,20 @@ const Details = ({ navigation }) => {
 export default Details;
 
 const styles = StyleSheet.create({
+
+    continueButton: {
+        padding: 15,
+        borderRadius: 8,
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginTop: 20,
+        width: '80%',
+    },
+    continueButtonText: {
+        color: '#fff',
+        fontWeight: 'bold',
+        fontSize: 16,
+    },
     container: {
         flex: 1,
         //justifyContent: 'center',
@@ -364,10 +406,11 @@ const styles = StyleSheet.create({
     },
 
     formContainer: {
-        marginTop: 20,
+        marginTop: 4,
         backgroundColor: '#f0f0f0',
         padding: 15,
         borderRadius: 10,
+        width: 300
     },
     input: {
         borderWidth: 1,
@@ -379,28 +422,23 @@ const styles = StyleSheet.create({
     submitButton: {
         backgroundColor: '#4caf50',
         padding: 10,
-        borderRadius: 5,
+        marginTop : 15,
         alignItems: 'center',
+
+        borderRadius: 10,
+        borderTopWidth: 1,
+        borderLeftWidth: 1,
+        borderBottomWidth: 4, //alt kenar daha kalın
+        borderRightWidth: 4,
     },
     submitButtonText: {
         color: '#fff',
         fontWeight: 'bold',
+        fontSize : 15
     },
 
-
-
-    // selectedStyle: {
-    //     borderColor: 'orange',
-    //     borderWidth: 3,
-    //     borderRadius: 10,
-    //     shadowColor: 'orange',
-    //     shadowOffset: { width: 0, height: 2 },
-    //     shadowOpacity: 0.8,
-    //     shadowRadius: 4,
-    //     elevation: 5, // Android için gölge efekti
-    // },
     selectedStyle: {
-        borderWidth : 4,
+        borderWidth: 4,
         borderColor: 'orange',
         shadowColor: 'orange',
         shadowOffset: { width: 0, height: 2 },
