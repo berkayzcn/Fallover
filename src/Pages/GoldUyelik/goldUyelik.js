@@ -1,6 +1,9 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image, ImageBackground } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons'; // İkon için
+import Icon2 from 'react-native-vector-icons/FontAwesome'; // "X" ikonu için
+import { useNavigation } from '@react-navigation/native';
+
 
 const SubscriptionScreen = () => {
     const benefits = [
@@ -14,7 +17,12 @@ const SubscriptionScreen = () => {
         // 'Reklamsız kullanım deneyimi',
     ];
 
+    const navigation = useNavigation();
+    
+
     return (
+
+        
 
         <ImageBackground
             // source={require('../../Assets/falloverGoldBG.jpeg')}
@@ -23,10 +31,15 @@ const SubscriptionScreen = () => {
             style={{
                 flex: 1,
             }}
-        //resizeMode='cover'
         >
 
+
             <View style={styles.container}>
+
+        <TouchableOpacity style={styles.closeButton} onPress={() => navigation.goBack()}>
+          <Icon2 name="times" size={24} color="white" />
+        </TouchableOpacity>
+
                 {/* <ScrollView contentContainerStyle={styles.contentContainer}> */}
                 <Text style={styles.title}>Fallover keyfini sinirsizca yasa </Text>
 
@@ -54,7 +67,7 @@ const SubscriptionScreen = () => {
 
                         // marginBottom: 5,
                     }}>
-                        Ayda sadece 5.99£
+                        Ayda sadece 299 TL
                     </Text>
 
 
@@ -103,6 +116,15 @@ const styles = StyleSheet.create({
 
 
     },
+
+
+  closeButton: {
+    position: 'absolute',
+    top: 60,
+    //marginTop : 60,
+    left: 345,
+    zIndex: 1,
+  },
     contentContainer: {
         padding: 20,
         alignItems: 'center',

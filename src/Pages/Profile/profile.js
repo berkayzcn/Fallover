@@ -15,7 +15,7 @@ const WelcomeCard = ({ usernName }) => {
         navigation.navigate("EditProfile")
     }
     const { GeneralResponse } = useSelector(state => state);
-
+ 
     return (
 
         //Safearea yi temizleyince uyguladigimiz view da kaldiramadigimiz o bosluklar gitti
@@ -87,13 +87,13 @@ const WelcomeCard = ({ usernName }) => {
                 <Text>asdfasdfdsaf</Text>
             </View>
 
-            <View style={{ justifyContent: 'flex-end', alignItems: 'center', marginTop: 25 }}>
+            {/* <View style={{ justifyContent: 'flex-end', alignItems: 'center', marginTop: 25 }}>
                 <Text style={{ alignItems: 'center', fontWeight: '600', fontSize: 15, color: 'grey' }}>Uygulama ile ilgili sormak istediklerini bize mesaj</Text>
                 <Text style={{ alignItems: 'center', fontWeight: '600', fontSize: 15, color: 'grey' }}> gönderebilirsin</Text>
                 <View style={{ bottom: 8 }}>
                     <Button text={'Mesaj Gõnder'} theme="third" />
                 </View>
-            </View>
+            </View> */}
 
 
 
@@ -164,6 +164,7 @@ const styles = StyleSheet.create({
     userName: {
         fontFamily: 'Menlo-Bold',
         fontSize: 20,
+       // maxWidth : 25
         // color: 'white',
     },
 

@@ -18,9 +18,24 @@ import Falcilar from "../../Components/FalciSecme/FalcilarCard";
 const Details = ({ navigation }) => {
     const [selectedSegment, setSelectedSegment] = useState(0); // Seçilen segmenti tutan state
     const [selectedImages, setSelectedImage] = useState({
-        segment1: [null, null, null],
-        segment2: [null, null, null],
+        segment0: [null, null, null],
+
     });
+
+     const [randomImages, setRandomImages] = useState([]);
+
+
+    useEffect(() => {
+        if (selectedSegment === 1) {
+            setRandomImages(getRandomImages());
+            dispatch(SetSelectedImages(randomImages))
+            console.log('segment1fotoyuklemebasarili')
+        }else{
+            setRandomImages([null])
+        }
+    }, [selectedSegment]);
+
+
 
     const dispatch = useDispatch();
     const { GeneralResponse } = useSelector(state => state);
@@ -32,6 +47,40 @@ const Details = ({ navigation }) => {
         relationShip: '',
         birthDate: '',
     });
+
+    const placeholderImages = [
+        require('./../../Assets/fincanici1.jpg'),
+        require('./../../Assets/fincanici2.jpg'),
+        require('./../../Assets/fincanici3.jpg'),
+        require('./../../Assets/fincanici4.jpg'),
+        require('./../../Assets/fincanici5.jpeg'),
+        require('./../../Assets/fincanici6.jpeg'),
+        require('./../../Assets/fincanici7.jpg'),
+        require('./../../Assets/fincanici8.jpg'),
+    ];
+
+
+    const getRandomImages = () => {
+        const shuffled = [...placeholderImages].sort(() => 0.5 - Math.random());
+        return shuffled.slice(0, 3); // İlk 3 görseli al
+    };
+
+
+    // Segment değiştiğinde rastgele görselleri güncelle
+    const handleSegmentChange = (index) => {
+        setSelectedSegment(index);
+        if (index === 1) {
+            setRandomImages(getRandomImages()); // "Benim Yerime Kapat" için rastgele görüntüleri seç
+            dispatch(SetSelectedImages(randomImages))
+        }else{
+            // setRandomImages(null)
+            setRandomImages([]); // Segment1 görsellerini sıfırla
+            setSelectedImage({
+                ...selectedImages,
+                segment0: [null, null, null], // Segment0 görsellerini sıfırla
+            });
+        }
+    };
 
     //asynstorage kismi
     //kullanici bilgielrini asyn e kaydeden fonksiyon
@@ -81,17 +130,15 @@ const Details = ({ navigation }) => {
     };
 
     const isContinueButtonEnabled = () => {
-        const imagesSelected = selectedImages.segment1.some(image => image !== null) || selectedImages.segment2.some(image => image !== null);
+        // const imagesSelected = selectedImages.segment0.some(image => image !== null) || selectedImages.segment1.some(image => image !== null);
+        const imagesSelected = selectedImages.segment0.some(image => image !== null) || randomImages.some(image => image !== null);
         const profileSelected = selectedUser !== null || (GeneralResponse.name && GeneralResponse.gender && GeneralResponse.relationShip);
 
         return imagesSelected && profileSelected;
     };
 
 
-    // const handleFormSubmit = () => {
-    //     setSelectedUser(formData); // Kullanıcıdan gelen bilgileri seç
-    //     setIsFormVisible(false); // Formu kapat
-    // };
+
     const handleNavigation = () => {
         const userInfo = selectedUser || GeneralResponse; // ikincicisi sadece birincini false olma durumunda devreye girer.
         navigation.navigate('Falcilar', { userInfo }); // Seçilen kullanıcının bilgilerini gönder
@@ -112,13 +159,24 @@ const Details = ({ navigation }) => {
             multiple: true,
             maxFiles: 3,
             mediaType: 'photo',
-        }).then(images => {
+        }).then(images => { // images -> ImagePicker.openPicker fonksiyonu başarılı bir şekilde çalıştığında, kullanıcı tarafından seçilen görselleri içeren bir dizi döner. Bu dizide her görsel bir obje olarak temsil edilir.
             const imagePaths = images.map(image => image.path);
+            //             images: Bir dizi.
+            // image: Dizideki her bir öğeyi temsil eder.
+            // image.path: image objesinin path adlı özelliğini alır ve döndürür.
+            //image.path: Her bir görselin dosya yolunu alır.
+            //path -> 
+            //map() JavaScript'in bir diziyi dönüştürmek için kullanılan bir fonksiyonudur.
+            // map -> burada map Her bir image objesinin içindeki path değerini alarak, sadece dosya yollarından oluşan yeni bir dizi oluşturur.
+            // imagePaths: Görsellerin dosya yollarını içeren bir dizi oluşturur.
+            //Bu işlem, diğer verileri (ör. width, height, mime) atlayarak sadece görsellerin dosya yollarını kullanmamızı sağlar.
             const updatedImages = { ...selectedImages };
+            //selectedImages'in kopyasını oluşturur.
+            //Orijinal veriyi bozmadan bu kopya üzerinde değişiklik yapılmasına olanak tanır.
             if (selectedSegment === 0) {
-                updatedImages.segment1 = imagePaths; // Segment 1 için seçilen görüntüler
+                updatedImages.segment0 = imagePaths; // Segment 1 için seçilen görüntüler
             } else {
-                updatedImages.segment2 = imagePaths; // Segment 2 için seçilen görüntüler
+                updatedImages.segment1 = imagePaths; // Segment 2 için seçilen görüntüler
             }
             setSelectedImage(updatedImages);
 
@@ -144,7 +202,11 @@ const Details = ({ navigation }) => {
 
             <View style={styles.ImagesContainer}>
                 {selectedSegment === 0 ?
-                    selectedImages.segment1.map((image, index) => (
+                    selectedImages.segment0.map((image, index) => (
+                        //selectedImage icinde tanimladigimiz segment0 objesine ulasiyor
+                        //map : fonksiyonu her görüntü için bir işlem yapar.
+                        //image: Dizideki her bir öğeyi temsil eder (örneğin, "image1-url").
+                        //index: Dizideki öğenin sırasını temsil eder (örneğin, 0, 1, vb.).
                         <TouchableOpacity key={index} onPress={selectImages}>
                             <Image
                                 source={image ? { uri: image } : require('./../../Assets/imageIcon2.jpg')}
@@ -153,16 +215,19 @@ const Details = ({ navigation }) => {
                         </TouchableOpacity>
                     ))
                     :
-                    selectedImages.segment2.map((image, index) => (
-                        <TouchableOpacity key={index} onPress={selectImages}>
-                            <Image
-                                source={image ? { uri: image } : require('./../../Assets/imageIcon2.jpg')}
-                                style={styles.image}
-                            />
-                        </TouchableOpacity>
-                    ))
+                    (
+                        // Random görselleri bir kez al
+                        // getRandomImages().map((image, index) => (
+                        //     <Image key={index} source={image} style={styles.image} />
+                        // ))
+
+                        randomImages.map((image, index) => (
+                            <Image key={index} source={image} style={styles.image} />
+                        ))
+                    )
                 }
             </View>
+
 
             {/* Bu metin sadece Segment 1 seçili olduğunda gösterilecek */}
             {selectedSegment === 0 && (
@@ -174,7 +239,7 @@ const Details = ({ navigation }) => {
 
             {selectedSegment === 1 && (
                 <View style={styles.textContainer}>
-                    <Text>Senin yerine kahve iciyorum,</Text>
+                    <Text>Niyetine iciyorum,</Text>
                     <Text>Guven bana !</Text>
 
                 </View>
@@ -202,7 +267,7 @@ const Details = ({ navigation }) => {
                             source={require('../../Assets/profile2.jpg')}
                             style={[
                                 styles.userImage,
-                               // selectedUser === null && !isFormVisible ? styles.selectedStyle : null
+                                // selectedUser === null && !isFormVisible ? styles.selectedStyle : null
                                 selectedUser === null && !isFormVisible ? styles.selectedStyle : null
                             ]}
                         />
@@ -422,7 +487,7 @@ const styles = StyleSheet.create({
     submitButton: {
         backgroundColor: '#4caf50',
         padding: 10,
-        marginTop : 15,
+        marginTop: 15,
         alignItems: 'center',
 
         borderRadius: 10,
@@ -434,7 +499,7 @@ const styles = StyleSheet.create({
     submitButtonText: {
         color: '#fff',
         fontWeight: 'bold',
-        fontSize : 15
+        fontSize: 15
     },
 
     selectedStyle: {

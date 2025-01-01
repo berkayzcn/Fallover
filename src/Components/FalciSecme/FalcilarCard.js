@@ -7,6 +7,9 @@ import { SetSelectedFalci } from '../../Redux/action';
 import { useDispatch } from 'react-redux';
 
 const { width } = Dimensions.get('window');
+//dimension get bir nesne doner ornegin{ width: 360, height: 640, scale: 2, fontScale: 1 }
+//biz bunun icerisinden width i almak icin const {width} olarak tanimlariz degiskeni
+
 const CARD_WIDTH = 250;
 const CARD_HEIGHT = 340;
 const SPACING = 20;
@@ -24,12 +27,17 @@ const Falcilar = () => {
   ];
 
   const scrollX = useRef(new Animated.Value(0)).current;
+//   Animated.Value bir animasyon değeridir ve başlangıç değerini belirtir.
+// Burada 0 değeri, yatay eksende kaydırma hareketinin başlangıçta 0 (başlangıç noktası) olduğunu ifade eder.
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedFalci, setSelectedFalci] = useState(null); // Seçilen falcıyı yerel state'te tutuyoruz
 
   const saveFalciToAsyncStorage = async (falciName) => {
     try {
       await AsyncStorage.setItem('selectedFalci', falciName);
+      //async islemleri asenkron calisir.biz bu asenkron calismayi yonetebilmek icin await islemi ile bu asenkron isleminin bitmesini bekletiyoruz]
+      //Asenkron işlemler sırasında hata oluşma ihtimali her zaman vardır. 
       setSelectedFalci(falciName);
       console.log(`Falcı "${falciName}" AsyncStorage'a kaydedildi.`);
     } catch (error) {
@@ -37,12 +45,6 @@ const Falcilar = () => {
     }
   };
 
-
-  // const saveFalciToRedux = (falciName) => {
-  //   // Redux'a falcıyı kaydet
-  //   dispatch(SetSelectedFalci(falciName));
-
-  // };
 
   const saveFalciToRedux = async (falciName) => {
     try {
@@ -114,15 +116,6 @@ const Falcilar = () => {
           {falcilar[activeIndex].description}
         </Text>
       </View>
-{/* 
-      <View style={{ bottom: 125 }}>
-        <Button
-          text={"DEVAM ET"}
-          theme='third'
-          disabledTheme='disabledTheme'
-          onPress={() => navigation.navigate("FalDetails")}
-        />
-      </View> */}
 
       <TouchableOpacity
 

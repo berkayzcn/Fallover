@@ -16,6 +16,13 @@ export const SetGender = (gender) => {
     }
 }
 
+export const SetZodiacSign = (zodiacSign) => {
+    return {
+        type: "SET_ZODIACSIGN",
+        payload: zodiacSign
+    }
+}
+
 export const SetBirthDate = (birthDate) => {
     return {
         type: "SET_BIRTHDATE",

@@ -8,7 +8,7 @@ import database from '@react-native-firebase/database';
 import { useDispatch } from 'react-redux';
 //import { setName1, setBirthDate1, setRelationship1, setGender1 } from '../../reduxMix/SliceReducer';
 
-import { SetName, SetBirthDate, SetRelationship, SetGender } from '../../Redux/action';
+import { SetName, SetBirthDate, SetRelationship, SetGender, SetZodiacSign } from '../../Redux/action';
 import { useNavigation } from '@react-navigation/native';
 
 const StepOne = ({ onNext }) => {
@@ -211,6 +211,7 @@ const StepTwo = ({ onNext }) => {
 const StepThree = ({ onNext, onBack }) => {
     const [date, setDate] = useState(new Date());
     const [isDateSelected, setIsDateSelected] = useState(false);
+    const [zodiacSign, setZodiacSign] = useState('');
 
     const { width: deviceWidth } = Dimensions.get('window');
 
@@ -218,6 +219,27 @@ const StepThree = ({ onNext, onBack }) => {
     const handleConfirmDate = (selectedDate) => {
         setDate(selectedDate);
         setIsDateSelected(true);
+
+        setZodiacSign(calculateZodiacSign(selectedDate));
+
+    };
+
+    const calculateZodiacSign = (date) => {
+        const day = date.getDate();
+        const month = date.getMonth() + 1; // Ay 0 tabanlı olduğundan 1 ekliyoruz
+
+        if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return 'Koç';
+        if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return 'Boğa';
+        if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return 'İkizler';
+        if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return 'Yengeç';
+        if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return 'Aslan';
+        if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return 'Başak';
+        if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return 'Terazi';
+        if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return 'Akrep';
+        if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) return 'Yay';
+        if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return 'Oğlak';
+        if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return 'Kova';
+        if ((month === 2 && day >= 19) || (month === 3 && day <= 20)) return 'Balık';
     };
 
     return (
@@ -249,6 +271,11 @@ const StepThree = ({ onNext, onBack }) => {
             {/* DatePicker bileşeni */}
 
 
+            {isDateSelected && (
+                <Text style={styles.zodiacText}>
+                    {zodiacSign} Burcu
+                </Text>
+            )}
 
             <DatePicker
                 date={date}
@@ -271,7 +298,8 @@ const StepThree = ({ onNext, onBack }) => {
 
                 <TouchableOpacity
 
-                    onPress={() => onNext({ date })}
+                    // onPress={() => onNext({ date })}
+                    onPress={() => onNext({ date, zodiacSign })}
                     disabled={!isDateSelected}
 
                     style={[
@@ -294,6 +322,7 @@ const StepThree = ({ onNext, onBack }) => {
                         }
                     ]}
                 >
+
 
                     <Text style={{
                         fontSize: 20,
@@ -537,6 +566,8 @@ const MultiStepForm = () => {
                 gender: data.gender,
 
                 relationShip: data.relationShip ? data.relationShip : "Veri yok",
+
+                zodiacSign  : data.zodiacSign, 
             };
 
             database()
@@ -551,6 +582,7 @@ const MultiStepForm = () => {
                     dispatch(SetBirthDate(userData.birthdate));
                     dispatch(SetGender(userData.gender));
                     dispatch(SetRelationship(userData.relationShip));
+                    dispatch(SetZodiacSign(userData.zodiacSign))
                 })
                 .catch((error) => {
                     console.error('Hata:', error);
@@ -652,7 +684,14 @@ const styles = StyleSheet.create({
         borderRadius: 15
     },
 
+    zodiacText: {
+        fontSize: 16,
+        marginTop: 8,
+        textAlign: 'center',
 
+        //fontWeight: 'bold',
+        //color: 'darkorange',
+    },
 
 
     dateContainer: {
@@ -664,7 +703,7 @@ const styles = StyleSheet.create({
         //paddingRight : 16
     },
     selectedDate: {
-        fontSize: 16,
+        fontSize: 17,
         color: 'gray',
         textAlign: 'center',
         marginVertical: 10,

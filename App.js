@@ -25,7 +25,8 @@ import userProfile from "./src/Pages/Profile";
 import PapatyaFali from "./src/Pages/PapatyaFali";
 //import FalSonucChat from "./src/Pages/FalSonucChat";
 import { ScreenStackHeaderBackButtonImage } from "react-native-screens";
-import BurcYorumCard from "./src/Components/BurcYorumCard";
+// import BurcYorumCard from "./src/Pages/BurcYorumCard";
+import BurcYorumCard from "./src/Pages/BurcYorumCard";
 import BurcApi from './src/Components/BurcraAPI'
 import { blue } from "react-native-reanimated/lib/typescript/Colors";
 import ChatScreen from "./src/Pages/ChatScreen";
@@ -33,12 +34,16 @@ import UserStepsIndicator from "./src/Pages/UserStepsIndicator";
 import AltinDeneme from './src/Pages/AltinScreen/Altin'
 import GoldUyelik from './src/Pages/GoldUyelik/goldUyelik'
 import EditProfile from "./src/Pages/ProfileEdit";
+import DigerBurclar from "./src/Pages/DigerBurclar"
+import SecilenBurc from "./src/Pages/SecilenBurc";
+
 
 
 //Yeni Redux yapisi
 import { Provider } from "react-redux";
 import { createStore } from "redux";
 import reducers from "./src/Redux";
+
 
 function LogoTitle() {
   return (
@@ -210,10 +215,10 @@ const App = () => {
             </View>
           ),
 
-          headerLeft: () => (
-            <Icon name="menu" size={30} color="#grey" style={{ paddingLeft: 13 }} onPress={() => auth().signOut()} />
+          // headerLeft: () => (
+          //   <Icon name="menu" size={30} color="#grey" style={{ paddingLeft: 13 }} onPress={() => auth().signOut()} />
 
-          )
+          // )
 
 
         })} />
@@ -322,27 +327,28 @@ const App = () => {
           <Stack.Screen
             name="PapatyaFali"
             component={PapatyaFali}
-            options={{
-              headerShown: true,
-              headerTransparent: true,
-              headerTitleStyle: {
-                fontSize: 20,
-                color: '#d2e8ff',
+          // options={{
+          //   headerShown: true,
+          //   headerTransparent: true,
+          //   headerTitleStyle: {
+          //     fontSize: 20,
+          //     color: '#d2e8ff',
 
-                //fontFamily : 'MarkerFelt-Thin',
+          //     //fontFamily : 'MarkerFelt-Thin',
 
-              }
+          //   }
 
 
-              // headerTintColor : 'white',
-            }
-            }
+          //   // headerTintColor : 'white',
+          // }
+          // }
           />
+
 
           <Stack.Screen
             name="BurcYorum"
             component={BurcYorumCard}
-            options={{ headerShown: 'true' }}
+          // options={{ headerShown: 'true' }}
           />
 
           <Stack.Screen
@@ -384,6 +390,18 @@ const App = () => {
             name="EditProfile"
             component={EditProfile}
           />
+
+          <Stack.Screen
+            name="DigerBurclar"
+            component={DigerBurclar}
+          />
+
+          <Stack.Screen
+            name="SecilenBurc"
+            component={SecilenBurc}
+          />
+
+
 
         </Stack.Navigator>
 

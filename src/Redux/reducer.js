@@ -6,6 +6,7 @@ const INITIAL_STATE = {
     birthDate: "default",
     gender: "default",
     relationShip: "default",
+    zodiacSign: "default"
 }
 
 export default (state = INITIAL_STATE, action) => {
@@ -22,6 +23,8 @@ export default (state = INITIAL_STATE, action) => {
         case "SET_RSHP":
             return { ...state, relationShip: action.payload } //name datasini guncelliyoruz
 
+        case "SET_ZODIACSIGN":
+            return { ...state, zodiacSign: action.payload }
 
         default:
             return state

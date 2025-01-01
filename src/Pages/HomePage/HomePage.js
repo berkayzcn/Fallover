@@ -3,7 +3,7 @@ import { StyleSheet, Text, View, TouchableOpacity, Image, ScrollView, TextInput 
 import FalCard from "../../Components/FalListCard/falListCard";
 import { useNavigation } from "@react-navigation/native";
 import WelcomeCard from "../../Components/WelcomeCard";
-import BurcYorumCard from "../../Components/BurcYorumCard";
+import BurcYorumCard from "../../Pages/BurcYorumCard";
 import Boxes from "../../Components/Boxes";
 import LinearGradient from "react-native-linear-gradient";
 import Button from "../../Components/Button";
@@ -13,7 +13,7 @@ import database from "@react-native-firebase/database"
 
 //reduxyeni
 import { useSelector, useDispatch } from "react-redux";
-import { SetName, SetGender, SetBirthDate, SetRelationship } from "../../Redux/action";
+import { SetName, SetGender, SetBirthDate, SetRelationship, SetZodiacSign } from "../../Redux/action";
 
 const FalList = () => {
 
@@ -47,6 +47,8 @@ const FalList = () => {
             dispatch(SetBirthDate(data.birthdate));
             dispatch(SetGender(data.gender));
             dispatch(SetRelationship(data.relationShip));
+            dispatch(SetZodiacSign(data.zodiacSign))
+            // dispatch
 
 
             //return data
@@ -85,14 +87,17 @@ const FalList = () => {
         navigation.navigate("GoldUyelik")
     }
 
-    const localImage = require('./../../Assets/SatinAl.png');
-    const localImage2 = require('./../../Assets/altinKazan.png');
+    // const localImage = require('./../../Assets/SatinAl.png');
+    const localImage = require('./../../Assets/altin14.jpeg');
+    // const localImage2 = require('./../../Assets/watch2.png');
+    const localImage2 = require('./../../Assets/watch.jpeg');
     const removeAdd = require('./../../Assets/removeAdd.png');
 
-
-    const cardImage = require('./../../Assets/turkishCup13.png');
-    const card2Image2 = require('./../../Assets/horoscope12.png');
-    const cardImage3 = require('./../../Assets/removeAdd.png');
+    // const cardImage = require('./../../Assets/turkishCup13.png');
+    const cardImage = require('./../../Assets/fincan8.jpeg');
+    // const card2Image2 = require('./../../Assets/horoscope12.png');
+    const card2Image2 = require('./../../Assets/astrolojiharitasi.jpeg');
+    const cardImage3 = require('./../../Assets/fincan15.jpeg');
 
 
     return (
@@ -100,14 +105,8 @@ const FalList = () => {
         <View style={styles.container}>
             {/* <View style={{ marginTop: 9, marginBottom: 5, marginHorizontal: 4 }}> */}
 
-            <View style={{ marginBottom: 5, marginTop: 14 }}>
+            <View style={{ marginBottom: 5, marginTop: 8 }}>
                 <WelcomeCard />
-
-                {/* <Text style={{ marginTop: 9, fontSize: 20 }}>isim : {GeneralResponse.name}</Text>
-                 
-                 <Text style={{ marginTop: 9, fontSize: 20 }}>Dtarigi : {GeneralResponse.birthDate}</Text>
-                 <Text style={{ marginTop: 9, fontSize: 20 }}>Cinsiyet : {GeneralResponse.gender}</Text>
-                <Text style={{ marginTop: 9, fontSize: 20 }}>relationShip : {GeneralResponse.relationShip}</Text>   */}
             </View>
 
 
@@ -121,21 +120,21 @@ const FalList = () => {
                 {/* Yatay kaydırılabilir kartlar */}
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.scrollContainer}>
                     {/* Burç Yorum Kartı */}
-                    <Cards image={cardImage} text1={"Kahve"} text2={"Falı"} onPress={handleButtonPress} backgroundColor={'#fde4dd'} />
+                    <Cards image={cardImage} text1={"Kahve"} text2={"Falı"} text3={"Kahve Falı"} onPress={handleButtonPress} backgroundColor={'#fde4dd'} />
                     {/* <Cards image={card2Image2} text1={"Günlük Burç"} text2={"Yorumun"} onPress={burcNav} backgroundColor={'#d2e8ff'} /> */}
-                    <Cards image={card2Image2} text1={"Günlük Burç"} text2={"Yorumun"} onPress={burcNav} backgroundColor={'#cce4eb'} />
-                    <Cards image={cardImage} text1={"Fallarımı"} text2={"Göster"} />
+                    <Cards image={card2Image2} text1={"Günlük Burç"} text2={"Yorumun"} text3={"Astroloji"} onPress={burcNav} backgroundColor={'#cce4eb'} />
+                    <Cards image={cardImage3} text1={"Fallarımı"} text2={"Göster"} text3={"Tum Fallarim"} />
 
                 </ScrollView>
             </View>
 
-            <View style={{ marginHorizontal: 15, marginTop: 23, marginBottom: 7 }}>
+            <View style={{ marginHorizontal: 15, marginTop: 13, marginBottom: 7 }}>
                 <Text style={styles.cardText2}>Altın Al & Kazan</Text>
             </View>
             <View style={styles.boxesContainer}>
-                <Boxes text={"Altın Al"} image={localImage} onpress={goldenNav} />
-                <Boxes text={'Altın Kazan!'} image={localImage2}/>
-                <Boxes text={"Reklam Kaldır"} image={removeAdd}   onpress={goldUyelikNav} />
+                <Boxes left={34} text3={'Altin Al'} image={localImage} onPress={goldenNav} />
+                <Boxes left={16} text3={'Altın Kazan!'} customBG={{ backgroundColor: 'rgba(224,226,229,255)' }} image={localImage2} />
+                <Boxes left={14} text3={"Reklam Kaldır"} customBG={{ backgroundColor: 'rgba(253,200,192,255)' }} image={removeAdd} onPress={goldUyelikNav} />
             </View>
 
 
@@ -218,10 +217,10 @@ const styles = StyleSheet.create({
         fontWeight: '400',
         marginBottom: 4,
         marginTop: 4,
+        fontWeight: 'bold',
+        paddingLeft: 4,
         fontFamily: 'GillSans',
         //fontFamily: 'HoeflerText-Black',
-        paddingLeft: 4,
-        fontWeight: 'bold',
         //fontFamily: 'Menlo-Bold',
         // fontFamily: 'Chalkduster',
         //fontFamily: 'Copperplate', //G

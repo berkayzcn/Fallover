@@ -1,23 +1,31 @@
-
-
-
 import React from 'react';
 import { View, Text, TouchableOpacity, FlatList, StyleSheet, Image } from 'react-native';
 import WelcomeCard from '../Profile';
 import GoldCard from '../../Components/GoldCard';
 import GoldTitle from '../../Components/GoldenTitleCard/goldenTitle';
 import { useNavigation } from '@react-navigation/native';
+import Icon from 'react-native-vector-icons/FontAwesome'; // "X" ikonu için
+
+
+// import Purchases from 'react-native-purchases';
+
+// Purchases.configure({
+//     apiKey: 'appl_oFJPbHrGFfqrUdMyJCZfpsVtnmq', // RevenueCat'ten aldığınız API Key
+// });
+
+
 
 const GoldOffersScreen = () => {
+
+    
 
     const navigation = useNavigation();
 
     const goldOffers = [
-        { id: '1', amount: '100 Altın', ekstra: '+10 Kredi BEDAVA!', image: require('./../../Assets/golden.png') },
-        { id: '2', amount: '200 Altın', ekstra: '+20 Kredi BEDAVA!', image: require('./../../Assets/golden.png') },
-        { id: '3', amount: '300 Altın', ekstra: '+50 Kredi BEDAVA!', image: require('./../../Assets/golden.png') },
-        { id: '4', amount: '400 Altın', ekstra: '+100 Kredi BEDAVA!', image: require('./../../Assets/golden.png') },
-        { id: '5', amount: '500 Altın', ekstra: '+250 Kredi BEDAVA!', image: require('./../../Assets/golden.png') },
+        { id: '1', amount: '100 Altın', ekstra: '+50 Altın BEDAVA!', image: require('./../../Assets/golden.png') },
+        { id: '2', amount: '250 Altın', ekstra: '+100 Altın BEDAVA!', image: require('./../../Assets/golden.png') },
+        { id: '3', amount: '500 Altın', ekstra: '+150 Altın BEDAVA!', image: require('./../../Assets/golden.png') },
+        { id: '4', amount: '1000 Altın', ekstra: '+200 Altın BEDAVA!', image: require('./../../Assets/golden.png') },
     ];
 
     const renderCard = ({ item }) => (
@@ -35,10 +43,35 @@ const GoldOffersScreen = () => {
         navigation.navigate('GoldUyelik')
     }
 
+    const purchasePackage = async (packageIdentifier) => {
+        try {
+            const { purchaserInfo, productIdentifier } = await Purchases.purchaseProduct(packageIdentifier);
+    
+            // Kullanıcının satın alma işlemi başarılı olduysa
+            if (purchaserInfo.entitlements.active.gold_offers) {
+                console.log(`Kullanıcı ${productIdentifier} satın aldı!`);
+                alert('Satın alma işlemi başarılı!');
+            }
+        } catch (error) {
+            if (error.userCancelled) {
+                alert('Satın alma işlemi iptal edildi.');
+            } else {
+                console.error('Satın alma hatası:', error);
+                alert('Bir hata oluştu. Lütfen tekrar deneyin.');
+            }
+        }
+    };
+    
+
     return (
         <View style={styles.container}>
+          <TouchableOpacity style={styles.closeButton} onPress={() => navigation.goBack()}>
+                <Icon name="times" size={24} color="black" />
+            </TouchableOpacity>
 
             <Text style={styles.title}>Altın Paketleri</Text>
+
+
 
             <View style={{ marginTop: 15 }}>
                 <GoldTitle />
@@ -48,10 +81,11 @@ const GoldOffersScreen = () => {
                 <GoldCard onpress={navigationToGoldUyelik}/>
             </View>
 
+
             <FlatList
                 data={goldOffers}
                 renderItem={renderCard}
-                keyExtractor={(item) => item.id}
+                keyExtractor={(item) => item.id} //opsiyonel
                 numColumns={2}  // 2 sütunlu düzen
                 contentContainerStyle={styles.list}
             />
@@ -67,14 +101,20 @@ const styles = StyleSheet.create({
         paddingTop: 20,
         // marginTop: 50,
         backgroundColor: "rgba(254,246,240,255)",
+    },
 
-
+    closeButton: {
+        position: 'absolute',
+        top: 60,
+        //marginTop : 60,
+        left: 345,
+        zIndex: 1,
     },
     title: {
         fontSize: 18,
         fontWeight: 'bold',
         // marginBottom: 20,
-        marginTop: 40
+        marginTop: 55
     },
     list: {
         paddingBottom: 20,
