@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, StyleSheet, Image, TouchableOpacity, TextInput, Animated } from "react-native";
+import { View, Text, StyleSheet, Image, TouchableOpacity, TextInput, Animated, Alert } from "react-native";
 import Input from "../../Components/Input";
 import Button from "../../Components/Button";
 import GenderSelection from "../../Components/genderInput";
@@ -9,7 +9,7 @@ import SegmentedControl from '@react-native-segmented-control/segmented-control'
 import ImagePicker from 'react-native-image-crop-picker';
 import { useDispatch, useSelector } from "react-redux";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { SetSelectedGender, SetSelectedName, SetSelectedImages, SetSelectedBirth, SetSelectedRelationship } from "../../Redux/action";
+import { SetSelectedGender, SetSelectedName, SetSelectedImages, SetSelectedBirth, SetSelectedRelationship, SetSelectedZodiac } from "../../Redux/action";
 
 import Falcilar from "../../Components/FalciSecme/FalcilarCard";
 //import { SetName, SetGender, SetRelationship, SetBirthDate } from "../../Redux/action";
@@ -22,7 +22,24 @@ const Details = ({ navigation }) => {
 
     });
 
-     const [randomImages, setRandomImages] = useState([]);
+    const [randomImages, setRandomImages] = useState([]);
+
+    const {GeneralResponse3} = useSelector(state => state)
+
+    const goldAmoutCheck = () => {
+
+
+        const goldAmount = GeneralResponse3.goldAmount
+        if (goldAmount < 25) {
+            Alert.alert("yetersiz")
+        }else{
+            Alert.alert("yert")
+        }
+
+        // if gold < 25 {
+
+        // }
+    }
 
 
     useEffect(() => {
@@ -30,9 +47,12 @@ const Details = ({ navigation }) => {
             setRandomImages(getRandomImages());
             dispatch(SetSelectedImages(randomImages))
             console.log('segment1fotoyuklemebasarili')
-        }else{
+        } else {
             setRandomImages([null])
         }
+
+       // goldAmoutCheck()
+
     }, [selectedSegment]);
 
 
@@ -72,7 +92,7 @@ const Details = ({ navigation }) => {
         if (index === 1) {
             setRandomImages(getRandomImages()); // "Benim Yerime Kapat" için rastgele görüntüleri seç
             dispatch(SetSelectedImages(randomImages))
-        }else{
+        } else {
             // setRandomImages(null)
             setRandomImages([]); // Segment1 görsellerini sıfırla
             setSelectedImage({
@@ -100,6 +120,7 @@ const Details = ({ navigation }) => {
         dispatch(SetSelectedGender(GeneralResponse.gender));
         dispatch(SetSelectedRelationship(GeneralResponse.relationShip));
         dispatch(SetSelectedBirth(GeneralResponse.birthDate));
+        dispatch(SetSelectedZodiac(GeneralResponse.zodiacSign))
         setIsFormVisible(false);
     };
 
@@ -214,7 +235,9 @@ const Details = ({ navigation }) => {
                             />
                         </TouchableOpacity>
                     ))
+
                     :
+
                     (
                         // Random görselleri bir kez al
                         // getRandomImages().map((image, index) => (
@@ -311,7 +334,7 @@ const Details = ({ navigation }) => {
                         placeholder="Cinsiyet"
                         value={formData.gender}
                         onChangeText={(text) => handleInputChange('gender', text)}
-                        keyboardType="numeric"
+                        // keyboardType="numeric"
                     />
                     <TextInput
                         style={styles.input}
@@ -354,6 +377,7 @@ const Details = ({ navigation }) => {
                 disabled={!isContinueButtonEnabled()} // Kullanıcı seçilmediyse buton devre dışı
             >
                 <Text style={styles.continueButtonText}>Devam</Text>
+                
             </TouchableOpacity>
 
             {/* <Falcilar/> */}
@@ -471,7 +495,9 @@ const styles = StyleSheet.create({
     },
 
     formContainer: {
-        marginTop: 4,
+        // marginTop: 4,
+        // margin: 4,
+        bottom : 17,
         backgroundColor: '#f0f0f0',
         padding: 15,
         borderRadius: 10,

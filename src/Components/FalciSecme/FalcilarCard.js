@@ -1,10 +1,11 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, StyleSheet, Image, FlatList, TouchableOpacity, Animated, Dimensions } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage'; // AsyncStorage import
 import Button from '../Button';
 import { useNavigation } from '@react-navigation/native';
-import { SetSelectedFalci } from '../../Redux/action';
-import { useDispatch } from 'react-redux';
+import { SetSelectedFalci, SetSelectedTopic } from '../../Redux/action';
+import { useDispatch, useSelector } from 'react-redux';
+
 
 const { width } = Dimensions.get('window');
 //dimension get bir nesne doner ornegin{ width: 360, height: 640, scale: 2, fontScale: 1 }
@@ -19,11 +20,17 @@ const Falcilar = () => {
 
   const navigation = useNavigation();
   const dispatch = useDispatch();
+  const { GeneralResponse2 } = useSelector(state => state)
+
+  useEffect(() => {
+    console.log(GeneralResponse2)
+  }, [])
+
 
   const falcilar = [
-    { id: '1', name: 'GURU EROS', image: require('./../../Assets/AskFalci.png'), description: 'Aşkın sırlarını keşfet, kalbinin yolunu aydınlat!' },
-    { id: '2', name: 'GURU NAPOLYON', image: require('./../../Assets/ParaFalci.png'), description: 'Finansal yıldızların mı kayıyor? Kahve falında bütçeni dengeleyelim!' },
-    { id: '3', name: 'GURU ALADDIN', image: require('./../../Assets/DilekFalci.png'), description: 'Dileğini kalbinin en derin köşesinden tut, kahve fincanının telvesi hayallerinin yolunu çizecek!' },
+    { id: '1', name: 'GURU EROS', topic : 'Așk', image: require('./../../Assets/AskFalci.png'), description: 'Aşkın sırlarını keşfet, kalbinin yolunu aydınlat!' },
+    { id: '2', name: 'GURU NAPOLYON', topic : 'Para', image: require('./../../Assets/ParaFalci.png'), description: 'Finansal yıldızların mı kayıyor? Kahve falında bütçeni dengeleyelim!' },
+    { id: '3', name: 'GURU ALADDIN', topic : 'Dilek', image: require('./../../Assets/DilekFalci.png'), description: 'Dileğini kalbinin en derin köşesinden tut, kahve fincanının telvesi hayallerinin yolunu çizecek!' },
   ];
 
   const scrollX = useRef(new Animated.Value(0)).current;
@@ -33,27 +40,18 @@ const Falcilar = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedFalci, setSelectedFalci] = useState(null); // Seçilen falcıyı yerel state'te tutuyoruz
 
-  const saveFalciToAsyncStorage = async (falciName) => {
-    try {
-      await AsyncStorage.setItem('selectedFalci', falciName);
-      //async islemleri asenkron calisir.biz bu asenkron calismayi yonetebilmek icin await islemi ile bu asenkron isleminin bitmesini bekletiyoruz]
-      //Asenkron işlemler sırasında hata oluşma ihtimali her zaman vardır. 
-      setSelectedFalci(falciName);
-      console.log(`Falcı "${falciName}" AsyncStorage'a kaydedildi.`);
-    } catch (error) {
-      console.error('Falcı kaydedilemedi:', error);
-    }
-  };
 
-
-  const saveFalciToRedux = async (falciName) => {
+  const saveFalcAndTopicToRedux = async (falciName, falKonusu) => {
     try {
       await dispatch(SetSelectedFalci(falciName));
+      await dispatch(SetSelectedTopic(falKonusu))
       setSelectedFalci(falciName);
-      console.log(`Falcı "${falciName}" AsyncStorage'a kaydedildi.`);
+      console.log(`Falcı "${falciName}" ve "${falKonusu}" Redux'a kaydedildi.`);
+      
     } catch (error) {
       console.error('Falcı kaydedilemedi:', error);
     }
+
   };
 
 
@@ -73,7 +71,7 @@ const Falcilar = () => {
     const isSelected = item.name === selectedFalci; // AsyncStorage yerine yerel state kontrolü
 
     return (
-      <TouchableOpacity onPress={() => saveFalciToRedux(item.name)}>
+      <TouchableOpacity onPress={() => saveFalcAndTopicToRedux(item.name, item.topic)}>
         <Animated.View style={[
           styles.card,
           { transform: [{ scale }] },
@@ -91,6 +89,7 @@ const Falcilar = () => {
   const handleScroll = (event) => {
     const index = Math.round(event.nativeEvent.contentOffset.x / FULL_CARD_WIDTH);
     setActiveIndex(index);
+    
   };
 
   return (
@@ -223,3 +222,24 @@ submitButtonText: {
 });
 
 export default Falcilar;
+
+
+
+
+
+
+
+  // const saveFalciToAsyncStorage = async (falciName) => {
+  //   try {
+  //     await AsyncStorage.setItem('selectedFalci', falciName);
+  //     //async islemleri asenkron calisir.biz bu asenkron calismayi yonetebilmek icin await islemi ile bu asenkron isleminin bitmesini bekletiyoruz]
+  //     //Asenkron işlemler sırasında hata oluşma ihtimali her zaman vardır. 
+  //     setSelectedFalci(falciName);
+  //     console.log(`Falcı "${falciName}" AsyncStorage'a kaydedildi.`);
+  //   } catch (error) {
+  //     console.error('Falcı kaydedilemedi:', error);
+  //   }
+  // };
+
+
+  // const saveFalciToRedux = async (falciName) => {

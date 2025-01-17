@@ -86,6 +86,30 @@ export const SetSelectedFalci = (selectedFalci) => {
     }
 }
 
+export const SetSelectedZodiac = (selectedZodiac) => {
+    return {
+        type: "SET_SELECTEDZODIAC",
+        payload: selectedZodiac
+    }
+}
+
+export const SetSelectedTopic = (selectedTopic) => {
+    return {
+        type: "SET_SELECTEDTOPIC",
+        payload: selectedTopic
+    }
+}
+
+
+export const SetGoldAmount = (goldAmount) => {
+    return{
+        type : "SET_GOLDAMOUNT",
+        payload : goldAmount
+    }
+}
+
+
+
 
 
 

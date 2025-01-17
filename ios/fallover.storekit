@@ -1,0 +1,410 @@
+{
+  "identifier" : "01A869E3",
+  "nonRenewingSubscriptions" : [
+    {
+      "displayPrice" : "9.99",
+      "familyShareable" : false,
+      "internalID" : "1220071587",
+      "localizations" : [
+        {
+          "description" : "",
+          "displayName" : "1 Ay VIP Üyelik",
+          "locale" : "tr"
+        },
+        {
+          "description" : "",
+          "displayName" : "1 Month VIP Subscribtion",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "kf_elit_34_99",
+      "referenceName" : "1 Ay VIP Üyelik",
+      "type" : "NonRenewingSubscription"
+    },
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : false,
+      "internalID" : "1225519858",
+      "localizations" : [
+        {
+          "description" : "1 Yıl boyunca hiçbir reklam görüntülemeden uygulamayı kullanım hakkı",
+          "displayName" : "1 Yıl Boyunca Reklamsız Kullanım",
+          "locale" : "tr"
+        },
+        {
+          "description" : "1 Year ads free",
+          "displayName" : "1 Year ads free",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "kf_reklamsiz",
+      "referenceName" : "Reklamsız Kullanım",
+      "type" : "NonRenewingSubscription"
+    }
+  ],
+  "products" : [
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "1220070763",
+      "localizations" : [
+        {
+          "description" : "",
+          "displayName" : "10 Cup Fal Packages",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "",
+          "displayName" : "10 Fincan Fal paketi",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "kf_elit_17_99",
+      "referenceName" : "10 Fincan Fal paketi",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : false,
+      "internalID" : "1220065204",
+      "localizations" : [
+        {
+          "description" : "",
+          "displayName" : "100 Gold Credits",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "",
+          "displayName" : "100 Altın Kredi",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "kf_elit_24_99",
+      "referenceName" : "100 Altın Kredi",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "1220068901",
+      "localizations" : [
+        {
+          "description" : "",
+          "displayName" : "1000 Altın Kredi Kampanyası",
+          "locale" : "tr"
+        },
+        {
+          "description" : "1000 Gold Credits",
+          "displayName" : "1000 Gold Credits",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "kf_elit_kampanya",
+      "referenceName" : "1000 Altın Kredi Kampanyası",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "6.99",
+      "familyShareable" : false,
+      "internalID" : "6739970705",
+      "localizations" : [
+        {
+          "description" : "200 Altın Kredi",
+          "displayName" : "200 Altın Kredi",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "com.fallover.200.gold",
+      "referenceName" : "200 Altın Kredi ",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : false,
+      "internalID" : "1220065188",
+      "localizations" : [
+        {
+          "description" : "",
+          "displayName" : "21 Gold Credits",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "",
+          "displayName" : "21 Altın Kredi",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "kf_elit_6_99",
+      "referenceName" : "21 Altın Kredi",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : false,
+      "internalID" : "1220066999",
+      "localizations" : [
+        {
+          "description" : "",
+          "displayName" : "250 Altın Kredi",
+          "locale" : "tr"
+        },
+        {
+          "description" : "",
+          "displayName" : "250 Gold Credits",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "kf_elit_39_99",
+      "referenceName" : "250 Altın Kredi",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "2.99",
+      "familyShareable" : false,
+      "internalID" : "1220067008",
+      "localizations" : [
+        {
+          "description" : "",
+          "displayName" : "500 Altın Kredi",
+          "locale" : "tr"
+        },
+        {
+          "description" : "",
+          "displayName" : "500 Gold Credits",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "kf_elit_79_99",
+      "referenceName" : "500 Altın Kredi",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "1553430670",
+      "localizations" : [
+        {
+          "description" : "10 fal hakkı verir",
+          "displayName" : "10 Fal Kredisi",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "large_pack2",
+      "referenceName" : "large_pack2",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "10.99",
+      "familyShareable" : false,
+      "internalID" : "1553430787",
+      "localizations" : [
+        {
+          "description" : "5 Dilek Falı Hakkı",
+          "displayName" : "5 Dilek Falı Hakkı",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "large_wish2",
+      "referenceName" : "large_wish2",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "3.99",
+      "familyShareable" : false,
+      "internalID" : "1553430802",
+      "localizations" : [
+        {
+          "description" : "5 Fal Kredisi",
+          "displayName" : "5 Fal Kredisi",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "medium_pack2",
+      "referenceName" : "medium_pack2",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : false,
+      "internalID" : "1553431337",
+      "localizations" : [
+        {
+          "description" : "Ömür boyu reklamsız kullanma hakkı verir.",
+          "displayName" : "Reklamsız Kullanım",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "no_ads_nc3",
+      "referenceName" : "no_ads_nc3",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : false,
+      "internalID" : "1553431385",
+      "localizations" : [
+        {
+          "description" : "1 Fal Kredisi",
+          "displayName" : "1 Fal Kredisi",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "small_pack2",
+      "referenceName" : "small_pack2",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "2.99",
+      "familyShareable" : false,
+      "internalID" : "1553431545",
+      "localizations" : [
+        {
+          "description" : "1 Dilek Falı Hakkı",
+          "displayName" : "1 Dilek Falı Hakkı",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "small_wish2",
+      "referenceName" : "small_wish2",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "5.99",
+      "familyShareable" : false,
+      "internalID" : "1553434406",
+      "localizations" : [
+        {
+          "description" : "15 Fal Kredisi",
+          "displayName" : "15 Fal Kredisi",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "xlarge_pack2",
+      "referenceName" : "xlarge_pack2",
+      "type" : "Consumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "1219711807",
+    "_developerTeamID" : "NS6ZBSM327",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 758217401.48337698,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+      {
+        "current" : {
+          "index" : 2,
+          "type" : "generic"
+        },
+        "enabled" : false,
+        "name" : "Load Products"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Purchase"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Verification"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Store Sync"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Subscription Status"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Transaction"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Manage Subscriptions Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Refund Request Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Offer Code Redeem Sheet"
+      }
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "20737820",
+      "localizations" : [
+
+      ],
+      "name" : "vip_group",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "5.99",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "6740057835",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Aylık Gold Üyelik Paketi",
+              "displayName" : "Gold Uye",
+              "locale" : "tr"
+            }
+          ],
+          "productID" : "gold_Uye",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "gold_Uye",
+          "subscriptionGroupID" : "20737820",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "2.49",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "1553432405",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "VIP üyelik",
+              "displayName" : "VIP üyelik",
+              "locale" : "tr"
+            }
+          ],
+          "productID" : "vip_pack2",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "vip_pack2",
+          "subscriptionGroupID" : "20737820",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

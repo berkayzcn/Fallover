@@ -31,7 +31,7 @@ const EditProfile = ({ navigation }) => {
     const calculateZodiacSign = (date) => {
         const month = date.getMonth() + 1; // Aylar 0 tabanlı olduğu için 1 ekliyoruz.
         const day = date.getDate();
-    
+
         if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return 'Koç';
         if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return 'Boğa';
         if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return 'İkizler';
@@ -44,10 +44,10 @@ const EditProfile = ({ navigation }) => {
         if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return 'Oğlak';
         if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return 'Kova';
         if ((month === 2 && day >= 19) || (month === 3 && day <= 20)) return 'Balık';
-    
+
         return 'Bilinmiyor';
     };
-    
+
 
     const updateUserData = () => {
         const user = auth().currentUser;
@@ -61,7 +61,7 @@ const EditProfile = ({ navigation }) => {
                     gender: gender,
                     relationShip: relationship,
                     birthdate: birthDate,
-                    zodiacSign : zodiacSign
+                    zodiacSign: zodiacSign
                 })
                 .then(() => {
                     console.log('Kullanıcı verisi başarıyla kaydedildi');
@@ -85,7 +85,7 @@ const EditProfile = ({ navigation }) => {
     return (
         <View style={styles.container}>
 
-<TouchableOpacity style={styles.closeButton} onPress={() => navigation.goBack()}>
+            <TouchableOpacity style={styles.closeButton} onPress={() => navigation.goBack()}>
                 <Icon2 name="times" size={24} color="#5a4632" />
             </TouchableOpacity>
 
@@ -243,7 +243,7 @@ const styles = StyleSheet.create({
 
         zIndex: 1,
     },
-    
+
     title: {
         fontSize: 28,
         fontWeight: 'bold',

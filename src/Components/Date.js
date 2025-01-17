@@ -4,7 +4,7 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
 import Buton from './Button';
 import { useDispatch } from 'react-redux';
-import { setBirthDate } from '../reduxMix/SliceReducer' // Redux'dan action'ı import et
+//import { setBirthDate } from '../reduxMix/SliceReducer' // Redux'dan action'ı import et
 
 const getZodiacSign = (date) => {
   const day = date.getDate();

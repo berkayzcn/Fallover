@@ -3,10 +3,12 @@
  import { combineReducers } from "redux"; 
  import Reducer from "./reducer" 
  import SelectedReducer from './selectedReducer'
+ import GoldAmountReducer from './goldAmountReducer'
 
 export default combineReducers({ 
     GeneralResponse : Reducer, 
     GeneralResponse2 : SelectedReducer,
+    GeneralResponse3 : GoldAmountReducer,
  })
 
 

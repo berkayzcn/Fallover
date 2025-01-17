@@ -67,6 +67,7 @@ const FalList = () => {
 
 
     const { GeneralResponse } = useSelector(state => state);
+    const {GeneralResponse3} = useSelector(state => state)
 
 
     const navigation = useNavigation();

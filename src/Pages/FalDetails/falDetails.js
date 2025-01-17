@@ -36,6 +36,7 @@ const FaldDetails = () => {
                 console.log('Falci bilgisi alinamadi : ', error)
             }
         }
+        console.log(GeneralResponse2)
         getFalciFromStorage();
     }, [])
 
@@ -71,6 +72,7 @@ const FaldDetails = () => {
                     </View>
 
                     <View style={styles.body}>
+                        {/* cekilen fal */}
                         <Text style={styles.description}>
                             1914 translation by H. Rackham
                             "But I must explain to you how all this mistaken ide
@@ -101,7 +103,7 @@ const FaldDetails = () => {
                                 /> */}
                                 </>
                             ) : (
-                                <Text style={styles.loading}>Falcı bilgisi yükleniyor...</Text>
+                                <Text style={styles.loading}>fasdfasdf</Text>
                             )}
                             {/* <Text>Falci Adi</Text>
                             <Text>01/02/2002</Text> */}

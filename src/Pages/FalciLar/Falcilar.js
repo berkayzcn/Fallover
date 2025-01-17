@@ -2,8 +2,13 @@ import FalCard from "../../Components/FalciSecme";
 import { View, Text, StyleSheet } from "react-native";
 import React from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useSelector } from "react-redux";
+import { useEffect } from "react";
+
 
 const Falcilar = () => {
+
+
     return (
         <SafeAreaView style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
 
@@ -11,8 +16,7 @@ const Falcilar = () => {
             <FalCard />
 
         </SafeAreaView>
-        // <View style={styles.container}>
-        // </View>
+       
     )
 }
 export default Falcilar;

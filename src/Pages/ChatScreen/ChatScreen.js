@@ -1,12 +1,9 @@
 
-
-
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, TextInput, TouchableOpacity, FlatList, StyleSheet, Image } from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome'; // "X" ikonu için
 import Icon2 from 'react-native-vector-icons/FontAwesome5'; // "X" ikonu için
-import { useSelector } from 'react-redux';
-
+import { useDispatch, useSelector } from 'react-redux';
 
 
 const ChatScreen = ({ route, navigation }) => {
@@ -16,6 +13,10 @@ const ChatScreen = ({ route, navigation }) => {
     // const [messages, setMessages] = useState([{ id: '1', text: comment }]);
 
     const { GeneralResponse2 } = useSelector(state => state)
+
+    useEffect(() => {
+        console.log(GeneralResponse2)
+      }, [])
 
     const [messages, setMessages] = useState([]);
     const [newMessage, setNewMessage] = useState('');
@@ -40,7 +41,6 @@ const ChatScreen = ({ route, navigation }) => {
             <TouchableOpacity style={styles.closeButton} onPress={() => navigation.goBack()}>
                 <Icon name="times" size={24} color="#5a4632" />
             </TouchableOpacity>
-
 
             <TouchableOpacity style={styles.goldenButton} onPress={() => navigation.goBack()}>
                 {/* <Icon name="star" size={30} color="#5a4632" /> */}

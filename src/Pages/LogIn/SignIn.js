@@ -8,7 +8,8 @@ import auth from '@react-native-firebase/auth';
 import { AppleButton, appleAuth } from '@invertase/react-native-apple-authentication';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-import { setEmail } from "../../reduxMix/SliceReducer";
+// import { SetBirthDate } from "../../reduxMix/SliceReducer";
+import { SetBirthDate } from "../../Redux/action";
 import { useDispatch } from "react-redux";
 
 import database from '@react-native-firebase/database';
@@ -34,7 +35,7 @@ const SignIn = () => {
 
                 if (isLoggedIn === 'true' && userEmail) {
                     // Eğer giriş yapılmışsa, başka bir sayfaya yönlendir.Yoksa bu page de kalir
-                    dispatch(setEmail(userEmail));
+                    dispatch(SetBirthDate(userEmail));
                     //navigation.navigate('Details');
                     navigation.navigate('Home');
                 }
@@ -101,7 +102,7 @@ const onGoogleButtonPress = async () => {
         await auth().signInWithCredential(googleCredential);//Firebase üzerinde oturum açmayı sağlar.
 
         const userEmail = user.email; // Kullanıcının e-postası
-        dispatch(setEmail(userEmail));
+        dispatch(SetBirthDate(userEmail));
 
         // Firebase'de e-posta kontrolü
         const isUserInDatabase = await checkUserInDatabase(userEmail);

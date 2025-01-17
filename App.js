@@ -3,11 +3,8 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import SignIn from "./src/Pages/LogIn/SignIn";
 import Details from "./src/Pages/UserDetails/userDetails";
-//import Falci from "./src/Pages/Falci";
 import FalList from "./src/Pages/HomePage";
 import { Image, ImageBackground, StyleSheet, View } from "react-native";
-//import Provider from "./src/reduxMix/provider/provider"
-//import store from "./src/Redux/store";
 import Gallery from "./src/gallery";
 import Secilen from './src/selectedDetails'
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -19,13 +16,11 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { SafeAreaView } from "react-native-safe-area-context";
 import EkranButton from "./src/ekranbuton"
 import FalDetails from "./src/Pages/FalDetails";
-import { Text } from "react-native";
+import { Text, Platform } from "react-native";
 import Falcilar from "./src/Pages/FalciLar/Falcilar";
 import userProfile from "./src/Pages/Profile";
 import PapatyaFali from "./src/Pages/PapatyaFali";
-//import FalSonucChat from "./src/Pages/FalSonucChat";
 import { ScreenStackHeaderBackButtonImage } from "react-native-screens";
-// import BurcYorumCard from "./src/Pages/BurcYorumCard";
 import BurcYorumCard from "./src/Pages/BurcYorumCard";
 import BurcApi from './src/Components/BurcraAPI'
 import { blue } from "react-native-reanimated/lib/typescript/Colors";
@@ -36,13 +31,20 @@ import GoldUyelik from './src/Pages/GoldUyelik/goldUyelik'
 import EditProfile from "./src/Pages/ProfileEdit";
 import DigerBurclar from "./src/Pages/DigerBurclar"
 import SecilenBurc from "./src/Pages/SecilenBurc";
-
+import { useSelector } from "react-redux";
+import { SetGoldAmount } from "./src/Redux/action";
+import { useDispatch } from "react-redux";
+import auth from '@react-native-firebase/auth'
+import database from '@react-native-firebase/database'
 
 
 //Yeni Redux yapisi
 import { Provider } from "react-redux";
 import { createStore } from "redux";
 import reducers from "./src/Redux";
+
+import Purchases, { LOG_LEVEL } from 'react-native-purchases';
+import { current } from "@reduxjs/toolkit";
 
 
 function LogoTitle() {
@@ -57,12 +59,14 @@ function LogoTitle() {
   );
 }
 
+
+
+
+
 const App = () => {
 
   //yeniRedux
   const store = createStore(reducers)
-
-
 
 
   const Tab = createBottomTabNavigator();
@@ -70,6 +74,26 @@ const App = () => {
   const Stack = createNativeStackNavigator()
 
   const [isLoggedIn, setIsLoggedIn] = useState(null);
+
+
+  //Configure Revenuecat
+  //Proje acilir acilmaz cagirmis olmak icin burada confiugre ediyoruz.Bu sekilde projenin her yerinde kullanabiliriz
+  const setPurchaseConfigs = async () => {
+
+    const revenueCatApiKey = 'appl_oFJPbHrGFfqrUdMyJCZfpsVtnmq';
+    Purchases.setLogLevel(LOG_LEVEL.VERBOSE) //her adımda ne yaptığına dair bilgileri konsola yazdırır 
+    Purchases.configure({ apiKey: revenueCatApiKey, usesStoreKit2IfAvailable: true }) // usesStoreKit2IfAvailable true yapma sebebim: bunu eklemeyince satışlarda sorun oluyor hata veriyor felan.
+
+
+    if (Platform.OS === "ios") {
+    } else if (Platform.OS === "android") {
+      Purchases.configure({ apiKey: revenueCatApiKey, usesStoreKit2IfAvailable: true })
+    }
+
+    const customerInfo = await Purchases.getCustomerInfo();
+    console.log('customerInfo', customerInfo)
+
+  }
 
 
 
@@ -80,6 +104,10 @@ const App = () => {
     };
 
     checkLoginStatus();
+    setPurchaseConfigs();
+
+    //fetchAndSetGold();
+
   }, []);
 
   if (isLoggedIn === null) {
@@ -106,6 +134,57 @@ const App = () => {
   };
   //
   function Home() {
+
+
+    const { GeneralResponse3 } = useSelector(state => state)
+
+ 
+    const dispatch = useDispatch();
+
+    const fetchUserGoldBalance = async () => {
+
+
+      try {
+        // Kullanıcının UID'sini al
+        const currentUser = auth().currentUser;
+        if (!currentUser) {
+          console.log('Kullanıcı giriş yapmamış.');
+          return;
+        }
+        const userId = currentUser.uid;
+    
+        // Firebase Realtime Database'den "goldBalance" değerini çek
+        const goldBalanceSnapshot = await database()
+          .ref(`/users/${userId}/goldBalance`) // Sadece "goldBalance" düğümüne erişiyoruz
+          .once('value');
+    
+        // Çekilen veriyi işleme
+        if (goldBalanceSnapshot.exists()) {
+          const goldBalance = goldBalanceSnapshot.val();
+          
+          console.log('Kullanıcının Altın Bakiyesi:', goldBalance);
+          //return goldBalance; // Altın bakiyesini döndür
+          dispatch(SetGoldAmount(goldBalance))
+        } else {
+          console.log('Altın bakiyesi bulunamadı.');
+         // return null;
+        }
+      } catch (error) {
+        console.error('Altın bakiyesi alınırken hata oluştu:', error);
+       // return null;
+      }
+    };
+    
+
+    useEffect(() => {
+      // fetchUserGoldBalance(dispatch)
+      fetchUserGoldBalance()
+
+    // }, [dispatch]);
+    }, []);
+
+
+
     return (
 
 
@@ -182,7 +261,8 @@ const App = () => {
             <View style={styles.tabright}>
               <>
                 <View style={styles.tabTextContainer}>
-                  <Text style={{ color: 'black' }}>255</Text>
+                  {/* <Text style={{ color: 'black' }}>255</Text> */}
+                  <Text style={{ color: 'black' }}>{GeneralResponse3.goldAmount}</Text>
                   <Icon3 name="coins" size={17} style={{ paddingLeft: 3 }} color="gold" />
                 </View>
 
@@ -205,21 +285,16 @@ const App = () => {
 
 
           headerRight: () => (
+
             <View style={styles.tabright}>
               <>
                 <View style={styles.tabTextContainer}>
-                  <Text style={{ color: 'black' }}>255</Text>
+                  <Text style={{ color: 'black' }}>{GeneralResponse3.goldAmount}</Text>
                   <Icon3 name="coins" size={17} style={{ paddingLeft: 3 }} color="gold" />
                 </View>
               </>
             </View>
           ),
-
-          // headerLeft: () => (
-          //   <Icon name="menu" size={30} color="#grey" style={{ paddingLeft: 13 }} onPress={() => auth().signOut()} />
-
-          // )
-
 
         })} />
 
@@ -235,7 +310,7 @@ const App = () => {
             <View style={styles.tabright}>
               <>
                 <View style={styles.tabTextContainer}>
-                  <Text style={{ color: 'black' }}>255</Text>
+                  <Text style={{ color: 'black' }}>{GeneralResponse3.goldAmount}</Text>
                   <Icon3 name="coins" size={17} style={{ paddingLeft: 3 }} color="gold" />
 
                 </View>
@@ -244,29 +319,6 @@ const App = () => {
           ),
 
         })} />
-        {/* 
-        <Tab.Screen name="AltinDeneme" component={AltinDeneme} options={(props) => ({
-          title: 'Profil',
-          headerTintColor: '#6856c2',
-          headerTintColor: 'white',
-          // headerStyle: { backgroundColor: 'white' }, //navigationbar kismi icin
-          headerStyle: { backgroundColor: "rgba(254,246,240,255)", }, //navigationbar kismi icin
-
-          headerRight: () => (
-            <View style={styles.tabright}>
-              <>
-                <View style={styles.tabTextContainer}>
-                  <Text style={{ color: 'black' }}>255</Text>
-                  <Icon3 name="coins" size={17} style={{ paddingLeft: 3 }} color="gold" />
-
-                </View>
-              </>
-            </View>
-          ),
-
-        })} /> */}
-
-
 
 
 
