@@ -98,11 +98,18 @@
 
 // export default RelationshipStatusDropdown;
 
+import React, {useState, useRef} from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  FlatList,
+  StyleSheet,
+  Animated,
+  Dimensions,
+} from 'react-native';
 
-import React, { useState, useRef } from 'react';
-import { View, Text, TouchableOpacity, FlatList, StyleSheet, Animated, Dimensions } from 'react-native';
-
-const { width } = Dimensions.get('window');
+const {width} = Dimensions.get('window');
 
 const RelationshipStatusDropdown = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -124,16 +131,16 @@ const RelationshipStatusDropdown = () => {
     'Nişanlı',
     'Evli',
     'Boşanmış',
-    'Dul'
+    'Dul',
   ];
 
-  const renderItem = ({ item }) => (
+  const renderItem = ({item}) => (
     <TouchableOpacity style={styles.item} onPress={() => selectStatus(item)}>
       <Text style={styles.itemText}>{item}</Text>
     </TouchableOpacity>
   );
 
-  const selectStatus = (status) => {
+  const selectStatus = status => {
     setSelectedStatus(status);
     setIsOpen(false);
     Animated.timing(animation, {
@@ -151,14 +158,16 @@ const RelationshipStatusDropdown = () => {
   return (
     <View style={styles.container}>
       <TouchableOpacity style={styles.button} onPress={toggleDropdown}>
-        <Text style={styles.buttonText}>{selectedStatus || 'İlişki Durumu Seçin'}</Text>
+        <Text style={styles.buttonText}>
+          {selectedStatus || 'İlişki Durumu Seçin'}
+        </Text>
       </TouchableOpacity>
       {isOpen && (
-        <Animated.View style={[styles.dropdown, { height: dropdownHeight }]}>
+        <Animated.View style={[styles.dropdown, {height: dropdownHeight}]}>
           <FlatList
             data={statuses}
             renderItem={renderItem}
-            keyExtractor={(item) => item}
+            keyExtractor={item => item}
           />
         </Animated.View>
       )}
@@ -169,8 +178,8 @@ const RelationshipStatusDropdown = () => {
 const styles = StyleSheet.create({
   container: {
     padding: 20,
-    flex : 1,
-    justifyContent : 'center'
+    flex: 1,
+    justifyContent: 'center',
   },
   button: {
     backgroundColor: '#007BFF',

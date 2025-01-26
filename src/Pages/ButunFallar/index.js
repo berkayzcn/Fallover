@@ -1,1 +1,1 @@
-export {default} from './butunFallar'
+export {default} from './butunFallar';

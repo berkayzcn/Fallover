@@ -56,7 +56,6 @@
 
 // export default MyPage;
 
-
 // import React from 'react';
 // import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Image } from 'react-native';
 // import { useNavigation } from '@react-navigation/native';
@@ -124,8 +123,15 @@
 // export default MyPage;
 
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Image } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  ScrollView,
+  Image,
+} from 'react-native';
+import {useNavigation} from '@react-navigation/native';
 
 const MyPage = () => {
   const navigation = useNavigation();
@@ -138,16 +144,20 @@ const MyPage = () => {
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        <Text style={styles.textContent}>Burada sayfanızın içeriği olacak...</Text>
+        <Text style={styles.textContent}>
+          Burada sayfanızın içeriği olacak...
+        </Text>
         <Text style={styles.textContent}>Ekran kaydırılabilir...</Text>
         <Text style={styles.textContent}>Daha fazla içerik...</Text>
       </ScrollView>
 
       {/* Sabit Yuvarlak Buton ve Altındaki Metin */}
       <View style={styles.buttonWrapper}>
-        <TouchableOpacity style={styles.fixedButton} onPress={handleButtonPress}>
+        <TouchableOpacity
+          style={styles.fixedButton}
+          onPress={handleButtonPress}>
           <Image
-            source={{ uri: 'https://example.com/your-image-url.png' }} // Buraya istediğiniz resmin URL'sini ekleyin
+            source={{uri: 'https://example.com/your-image-url.png'}} // Buraya istediğiniz resmin URL'sini ekleyin
             style={styles.buttonImage}
           />
         </TouchableOpacity>
@@ -198,4 +208,3 @@ const styles = StyleSheet.create({
 });
 
 export default MyPage;
-

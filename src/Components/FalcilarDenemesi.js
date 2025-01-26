@@ -1,18 +1,25 @@
-import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, Modal, FlatList, StyleSheet } from 'react-native';
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  Modal,
+  FlatList,
+  StyleSheet,
+} from 'react-native';
 
 const GenderSelection = () => {
   const [modalVisible, setModalVisible] = useState(false);
   //const [selectedGender, setSelectedGender] = useState(null);
 
   const genders = [
-    { key: 'ask', label: 'Aşk' },
-    { key: 'para', label: 'Para' },
-    { key: 'dilek', label: 'Dilek' },
+    {key: 'ask', label: 'Aşk'},
+    {key: 'para', label: 'Para'},
+    {key: 'dilek', label: 'Dilek'},
   ];
 
-  const selectGender = (gender) => {
-  //  setSelectedGender(gender);
+  const selectGender = gender => {
+    //  setSelectedGender(gender);
     setModalVisible(false);
   };
 
@@ -20,8 +27,7 @@ const GenderSelection = () => {
     <View style={styles.container}>
       <TouchableOpacity
         style={styles.selectionButton}
-        onPress={() => setModalVisible(true)}
-      >
+        onPress={() => setModalVisible(true)}>
         <Text style={styles.buttonText}>
           {/* {selectedGender ? genders.find(g => g.key === selectedGender).label : 'Falcı Seç'} */}
         </Text>
@@ -31,27 +37,25 @@ const GenderSelection = () => {
         animationType="slide"
         transparent={true}
         visible={modalVisible}
-        onRequestClose={() => setModalVisible(false)}
-      >
+        onRequestClose={() => setModalVisible(false)}>
         <View style={styles.modalContainer}>
           <View style={styles.modalContent}>
             <Text style={styles.modalTitle}>Falcı Seçimi</Text>
             <FlatList
               data={genders}
-              renderItem={({ item }) => (
+              renderItem={({item}) => (
                 <TouchableOpacity
                   style={styles.genderOption}
-                 // onPress={() => selectGender(item.key)}
+                  // onPress={() => selectGender(item.key)}
                 >
                   <Text style={styles.genderText}>{item.label}</Text>
                 </TouchableOpacity>
               )}
-              keyExtractor={(item) => item.key}
+              keyExtractor={item => item.key}
             />
             <TouchableOpacity
               style={styles.closeButton}
-              onPress={() => setModalVisible(false)}
-            >
+              onPress={() => setModalVisible(false)}>
               <Text style={styles.closeButtonText}>Kapat</Text>
             </TouchableOpacity>
           </View>
@@ -64,14 +68,13 @@ const GenderSelection = () => {
 const styles = StyleSheet.create({
   container: {
     backgroundColor: '#fcc203',
-    width : 375,
-    
+    width: 375,
+
     //paddingLeft : 10,
-    marginLeft : 10,
-    borderRadius : 40,
+    marginLeft: 10,
+    borderRadius: 40,
     //paddingTop : 6 //padding icten verir margin distan verir
-    marginTop : 6,
-    
+    marginTop: 6,
   },
   selectionButton: {
     padding: 10,
@@ -83,9 +86,8 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     fontSize: 15,
-    color : 'black',
-    fontWeight : '500',
-
+    color: 'black',
+    fontWeight: '500',
   },
   modalContainer: {
     flex: 1,

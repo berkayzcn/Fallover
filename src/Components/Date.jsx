@@ -1,33 +1,59 @@
-import React, { useState } from 'react';
-import { View, Text, Button, Platform, StyleSheet } from 'react-native';
+import React, {useState} from 'react';
+import {View, Text, Button, Platform, StyleSheet} from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Buton from './Button';
-import { useDispatch } from 'react-redux';
+import {useDispatch} from 'react-redux';
+import {SetBirthDate} from '../Redux/action';
 //import { setBirthDate } from '../reduxMix/SliceReducer' // Redux'dan action'ı import et
 
-const getZodiacSign = (date) => {
+
+const getZodiacSign = date => {
   const day = date.getDate();
   const month = date.getMonth() + 1;
 
-  if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) return "Kova";
-  if ((month == 2 && day >= 19) || (month == 3 && day <= 20)) return "Balık";
-  if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) return "Koç";
-  if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) return "Boğa";
-  if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) return "İkizler";
-  if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) return "Yengeç";
-  if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) return "Aslan";
-  if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) return "Başak";
-  if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) return "Terazi";
-  if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) return "Akrep";
-  if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) return "Yay";
-  if ((month == 12 && day >= 22) || (month == 1 && day <= 19)) return "Oğlak";
+  if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) {
+    return 'Kova';
+  }
+  if ((month == 2 && day >= 19) || (month == 3 && day <= 20)) {
+    return 'Balık';
+  }
+  if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) {
+    return 'Koç';
+  }
+  if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) {
+    return 'Boğa';
+  }
+  if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) {
+    return 'İkizler';
+  }
+  if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) {
+    return 'Yengeç';
+  }
+  if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) {
+    return 'Aslan';
+  }
+  if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) {
+    return 'Başak';
+  }
+  if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) {
+    return 'Terazi';
+  }
+  if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) {
+    return 'Akrep';
+  }
+  if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) {
+    return 'Yay';
+  }
+  if ((month == 12 && day >= 22) || (month == 1 && day <= 19)) {
+    return 'Oğlak';
+  }
 };
 
 const DatePickerExample = () => {
   const [date, setDate] = useState(new Date(2000, 0, 1));
   const [show, setShow] = useState(true);
-  const [zodiacSign, setZodiacSign] = useState("");
+  const [zodiacSign, setZodiacSign] = useState('');
 
   const dispatch = useDispatch();
 
@@ -40,30 +66,30 @@ const DatePickerExample = () => {
     setZodiacSign(sign);
 
     // Redux state'ine tarihi kaydet
-    dispatch(setBirthDate(currentDate));
+    dispatch(SetBirthDate(currentDate));
   };
 
-
   return (
-
     <View style={styles.bigContainer}>
-
-
       <View style={styles.containerStyle}>
         {/* <Text>Doğum Tarihinizi Seçin:</Text> */}
         <View style={{}}>
-          <Buton onPress={() => setShow(true)} text={"Doğum Tarihi"} theme='sixth' />
-
+          <Buton
+            onPress={() => setShow(true)}
+            text={'Doğum Tarihi'}
+            theme="sixth"
+          />
         </View>
 
-        <View style={{ 
-          backgroundColor: '#b5b0ae60',
-           alignItems : 'center', 
-           justifyContent : 'center',
-            borderTopRightRadius : 7, 
-            borderBottomRightRadius : 7,
+        <View
+          style={{
+            backgroundColor: '#b5b0ae60',
+            alignItems: 'center',
+            justifyContent: 'center',
+            borderTopRightRadius: 7,
+            borderBottomRightRadius: 7,
             //padding : 4
-            }}>
+          }}>
           {show && (
             <DateTimePicker
               testID="dateTimePicker"
@@ -79,32 +105,28 @@ const DatePickerExample = () => {
         </View>
 
         {/* <Text>Seçilen Tarih: {date.toDateString()}</Text> */}
-
-
       </View>
 
-      <View style={styles.burcContainer} >
+      <View style={styles.burcContainer}>
         {/* {zodiacSign ? <Text>Burcunuz: {zodiacSign}</Text> : null} */}
-        {zodiacSign ? <Text style={styles.burcText}>Burcunuz : {zodiacSign}</Text> : null}
+        {zodiacSign ? (
+          <Text style={styles.burcText}>Burcunuz : {zodiacSign}</Text>
+        ) : null}
       </View>
-
     </View>
-
-
   );
-}
+};
 
 export default DatePickerExample;
 
 const styles = StyleSheet.create({
   bigContainer: {
     flexDirection: 'column',
-   
   },
   containerStyle: {
-    // flex: 1, 
-    // justifyContent: 'center', 
-    // alignItems: 'center', 
+    // flex: 1,
+    // justifyContent: 'center',
+    // alignItems: 'center',
     flexDirection: 'row',
     borderRadius: 8,
     borderWidth: 1,
@@ -114,7 +136,6 @@ const styles = StyleSheet.create({
     // backgroundColor: '#fcc203',
     // backgroundColor: 'purple',
     //backgroundColor: "#6856c2",
-
   },
 
   burcContainer: {
@@ -128,16 +149,8 @@ const styles = StyleSheet.create({
     //  borderRightWidth: 4,
     marginTop: 10,
     //backgroundColor: '#fcc203',
-    backgroundColor: '(rgba(240,225,255,255))',
-    backgroundColor: 'rgba(210, 232, 255, 0.5)',
+
     backgroundColor: '(rgba(243,179,26,255))',
-
-  
-    
-
-
-
-
     paddingLeft: 6,
   },
 
@@ -147,35 +160,22 @@ const styles = StyleSheet.create({
     fontFamily: 'MarkerFelt-Thin',
     padding: 7,
     //color: '#6856c2'
-
   },
 
-  buttonContiner: {
-
-
-  },
+  buttonContiner: {},
 
   date: {
     //color : 'white',
-   // backgroundColor: 'grey',
+    // backgroundColor: 'grey',
     // backgroundColor: '#85817f10',
     //backgroundColor: '#85817f10',
     backgroundColor: '#b5b0ae10',
-    fontWeight : '100'
-    
+    fontWeight: '100',
+
     // flex : 1,
-    
-    
 
     // fontWeight : 'bold'
 
     //fontWeight : 'bold'
-
-
-  }
-
-
-})
-
-
-
+  },
+});

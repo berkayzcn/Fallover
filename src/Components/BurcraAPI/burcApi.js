@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
+import React, {useState, useEffect} from 'react';
+import {View, Text, ActivityIndicator, StyleSheet} from 'react-native';
 import axios from 'axios';
 
-const WeeklyHoroscope = ({ route }) => {
-  const { horoscope } = route.params;
+const WeeklyHoroscope = ({route}) => {
+  const {horoscope} = route.params;
   const [weeklyHoroscope, setWeeklyHoroscope] = useState('');
   const [loading, setLoading] = useState(true);
 
@@ -11,10 +11,12 @@ const WeeklyHoroscope = ({ route }) => {
     fetchWeeklyHoroscope(horoscope.name);
   }, [horoscope]);
 
-  const fetchWeeklyHoroscope = async (sign) => {
+  const fetchWeeklyHoroscope = async sign => {
     try {
       setLoading(true);
-      const response = await axios.get(`https://api.horoscope.com/v1/weekly?sign=${sign}`);
+      const response = await axios.get(
+        `https://api.horoscope.com/v1/weekly?sign=${sign}`,
+      );
       setWeeklyHoroscope(response.data.weeklyHoroscope);
     } catch (error) {
       console.error('Error fetching weekly horoscope:', error);

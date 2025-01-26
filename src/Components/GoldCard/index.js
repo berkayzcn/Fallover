@@ -1,1 +1,1 @@
-export {default} from './goldCard'
+export {default} from './goldCard';

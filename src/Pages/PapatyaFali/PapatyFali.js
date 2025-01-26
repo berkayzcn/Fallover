@@ -1,15 +1,20 @@
-
-
-import React, { useState } from 'react';
-import { View, Text, Button, Image, Modal, StyleSheet, ImageBackground, TouchableOpacity } from 'react-native';
-import Svg, { Circle, Ellipse } from 'react-native-svg';
-import { BlurView } from '@react-native-community/blur';
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  Button,
+  Image,
+  Modal,
+  StyleSheet,
+  ImageBackground,
+  TouchableOpacity,
+} from 'react-native';
+import Svg, {Circle, Ellipse} from 'react-native-svg';
+import {BlurView} from '@react-native-community/blur';
 import CustomButtonStyle from '../../Components/Button/customButtonStyle';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 import Buton from '../../Components/Button';
 import Icon2 from 'react-native-vector-icons/FontAwesome'; // "X" ikonu için
-
-
 
 const DaisyFortune = () => {
   const [petals, setPetals] = useState(12);
@@ -33,7 +38,9 @@ const DaisyFortune = () => {
           setMessage('Kalbin doğru yolu bulmuş, aşk size göz kırpıyor!');
           setImageSource(require('./../../Assets/falciPara.jpeg')); // Seviyor için kalp resmi
         } else {
-          setMessage('Sevgi bazen geç gelir, ama geldiğinde çok daha değerli olur..');
+          setMessage(
+            'Sevgi bazen geç gelir, ama geldiğinde çok daha değerli olur..',
+          );
           setImageSource(require('./../../Assets/falciPara.jpeg')); // Sevmiyor için kırık kalp resmi
         }
         setShowModal(true); // Modalı göster
@@ -51,28 +58,30 @@ const DaisyFortune = () => {
 
   const navigation = useNavigation();
   const navigateHome = () => {
-    navigation.navigate("Home")
-  }
+    navigation.navigate('Home');
+  };
   return (
-
     // <ImageBackground source={require("./../../Assets/garden.jpg")} style={{flex : 1}}>
-    <ImageBackground source={require("./../../Assets/papatyaBG2.jpg")} style={{ flex: 1, }}>
-     <TouchableOpacity style={styles.closeButton} onPress={() => navigation.goBack()}>
+    <ImageBackground
+      source={require('./../../Assets/papatyaBG2.jpg')}
+      style={{flex: 1}}>
+      <TouchableOpacity
+        style={styles.closeButton}
+        onPress={() => navigation.goBack()}>
         {/* <Icon name="times" size={24} color="white" /> */}
-        <Icon2 name="times" size={24} color = "white" />
+        <Icon2 name="times" size={24} color="white" />
       </TouchableOpacity>
-      <View style={{
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        //backgroundColor: '#fde4dd',
-        //backgroundColor: '#d2e8ff',
-
-      }}>
+      <View
+        style={{
+          flex: 1,
+          justifyContent: 'center',
+          alignItems: 'center',
+          //backgroundColor: '#fde4dd',
+          //backgroundColor: '#d2e8ff',
+        }}>
         {/* Papatya SVG */}
         <Text style={styles.titleText}>Seviyor mu, Sevmiyor mu? </Text>
         <Svg height="300" width="300" viewBox="0 0 200 200">
-
           {/* Orta sarı kısım */}
           <Circle cx="100" cy="100" r="20" fill="yellow" />
           {/* Yapraklar */}
@@ -93,7 +102,10 @@ const DaisyFortune = () => {
             );
           })}
         </Svg>
-        <Text style={{ marginTop: 20, fontSize: 24, fontFamily: 'MarkerFelt-Thin' }}>{result}</Text>
+        <Text
+          style={{marginTop: 20, fontSize: 24, fontFamily: 'MarkerFelt-Thin'}}>
+          {result}
+        </Text>
         {petals === 0 && ( // Yapraklar kalmadığında butonu göster
           <Button title="Tekrar Oyna" onPress={handleReset} />
         )}
@@ -101,22 +113,32 @@ const DaisyFortune = () => {
         {/* Modal */}
         <Modal visible={showModal} transparent={true} animationType="slide">
           <View style={styles.modalContainer}>
-            <BlurView style={styles.blurView} blurType="light" blurAmount={10} />
+            <BlurView
+              style={styles.blurView}
+              blurType="light"
+              blurAmount={10}
+            />
             <View style={styles.modalContent}>
               {imageSource && (
                 <Image source={imageSource} style={styles.resultImage} />
               )}
               <Text style={styles.resultMessage}>{message}</Text>
-              <View style={{ flexDirection: 'row' }}>
+              <View style={{flexDirection: 'row'}}>
                 {/* <Button title="Ana Sayfa" onPress={navigateHome} /> */}
-                <View style={{ marginRight: 44 }}>
-
-                  <Buton text={"Anasayfa"} theme='fourth' onPress={navigateHome} />
+                <View style={{marginRight: 44}}>
+                  <Buton
+                    text={'Anasayfa'}
+                    theme="fourth"
+                    onPress={navigateHome}
+                  />
                 </View>
 
-                <Buton text={"Tekrar Oyna"} theme='fourth' onPress={handleReset} />
+                <Buton
+                  text={'Tekrar Oyna'}
+                  theme="fourth"
+                  onPress={handleReset}
+                />
                 {/* <Button title="Tekrar Oyna" onPress={handleReset} /> */}
-
               </View>
             </View>
           </View>
@@ -150,12 +172,11 @@ const styles = StyleSheet.create({
     padding: 30,
     borderRadius: 15,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: {width: 0, height: 2},
     shadowOpacity: 0.3,
     shadowRadius: 5,
     elevation: 5,
     marginHorizontal: 5.5,
-
   },
   resultImage: {
     width: 120,
@@ -184,7 +205,8 @@ const styles = StyleSheet.create({
     //fontFamily : 'Thonburi',
     //fontFamily : 'Verdana',
     //fontFamily : 'Savoye LET',
-  }
+    color: 'white',
+  },
 });
 
 export default DaisyFortune;

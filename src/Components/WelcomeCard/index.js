@@ -1,1 +1,1 @@
-export {default} from './welcomeCard'
+export {default} from './welcomeCard';

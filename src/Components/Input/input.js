@@ -1,27 +1,32 @@
-import React from "react";
-import { Text, View, SafeAreaView, TextInput } from "react-native";
+import React from 'react';
+import {Text, View, SafeAreaView, TextInput} from 'react-native';
 
-import inputstyle from "./inputstyle";
+import inputstyle from './inputstyle';
 
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
-const Input = ({placeHolder, value, girilenDeger, iconName, isSecure, placeholderTextColor}) => {
-    return (
-     <View style={inputstyle.container}>
-        <TextInput 
+const Input = ({
+  placeHolder,
+  value,
+  girilenDeger,
+  iconName,
+  isSecure,
+  placeholderTextColor,
+}) => {
+  return (
+    <View style={inputstyle.container}>
+      <TextInput
         autoCapitalize="none" //buyuk harfle baslamayi kapayir
-        style={inputstyle.input} 
-        placeholder={placeHolder} 
-        onChangeText={girilenDeger} 
+        style={inputstyle.input}
+        placeholder={placeHolder}
+        onChangeText={girilenDeger}
         value={value}
         secureTextEntry={isSecure}
         placeholderTextColor={placeholderTextColor}
-        
-        
-        />
-        <Icon name = {iconName} size={24}/>
-     </View>
-    )
-}
+      />
+      <Icon name={iconName} size={24} />
+    </View>
+  );
+};
 
 export default Input;

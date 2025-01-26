@@ -1,1 +1,1 @@
-export {default} from './PapatyFali'
+export {default} from './PapatyFali';

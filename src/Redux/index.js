@@ -1,20 +1,14 @@
- 
- 
- import { combineReducers } from "redux"; 
- import Reducer from "./reducer" 
- import SelectedReducer from './selectedReducer'
- import GoldAmountReducer from './goldAmountReducer'
+import {combineReducers} from 'redux';
+import Reducer from './reducer';
+import SelectedReducer from './selectedReducer';
+import GoldAmountReducer from './goldAmountReducer';
 
-export default combineReducers({ 
-    GeneralResponse : Reducer, 
-    GeneralResponse2 : SelectedReducer,
-    GeneralResponse3 : GoldAmountReducer,
- })
-
-
-
+export default combineReducers({
+  GeneralResponse: Reducer,
+  GeneralResponse2: SelectedReducer,
+  GeneralResponse3: GoldAmountReducer,
+});
 
 //birden fazla reducer kullanirsak bunlari birlestirmek icin combineReducer kullaniyoruz
-  //birden fazla reducer kullanirsak bunlari birlestirmek icin combineReducer kullaniyoruz
-//mesela birden fazla reducer dosyamiz olabilir mesela reducer2.js ve onlari burda import edip combineIcinde birlestiririz yani tuturazi 
- 
+//birden fazla reducer kullanirsak bunlari birlestirmek icin combineReducer kullaniyoruz
+//mesela birden fazla reducer dosyamiz olabilir mesela reducer2.js ve onlari burda import edip combineIcinde birlestiririz yani tuturazi

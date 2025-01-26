@@ -1,1 +1,1 @@
-export {default} from './burcYorumCard'
+export {default} from './burcYorumCard';

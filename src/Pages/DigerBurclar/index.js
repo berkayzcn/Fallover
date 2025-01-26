@@ -1,1 +1,1 @@
-export {default} from './digerBurclar'
+export {default} from './digerBurclar';

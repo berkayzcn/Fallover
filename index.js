@@ -21,8 +21,6 @@ import App from './App';
 //import App from './src/Pages/UserDetails';
 //import App from './src/Denemeler/dateburcdeneme';
 
-
-
 //import App from './src/Pages/LogIn';
 //import App from './src/Denemeler/googleGirisDenem';
 //import App from './src/dateDeneme';

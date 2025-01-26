@@ -1,1 +1,1 @@
-export {default} from './Falcilar'
+export {default} from './Falcilar';

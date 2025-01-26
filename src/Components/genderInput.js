@@ -1,25 +1,30 @@
-import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, Modal, FlatList, StyleSheet } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  Modal,
+  FlatList,
+  StyleSheet,
+} from 'react-native';
+import {useDispatch, useSelector} from 'react-redux';
 //import {selectGender} from './../reduxMix/acitons/genderActions'
 
-import { setGender } from '../reduxMix/SliceReducer';
+import {setGender} from '../reduxMix/SliceReducer';
 
 const GenderSelection = () => {
-
   const [modalVisible, setModalVisible] = useState(false);
   //const selectedGender = useSelector((state) => state.gender.selectedGender);
   const dispatch = useDispatch();
 
-  
   const genders = [
-    { key: 'male', label: 'Erkek' },
-    { key: 'female', label: 'Kadın' },
-    { key: 'other', label: 'Diğer' }
+    {key: 'male', label: 'Erkek'},
+    {key: 'female', label: 'Kadın'},
+    {key: 'other', label: 'Diğer'},
   ];
 
   // const selectGender = (gender) => {
- 
+
   //   setModalVisible(false);
   //   dispatch(setGender(gender));
   // };
@@ -28,8 +33,7 @@ const GenderSelection = () => {
     <View style={styles.container}>
       <TouchableOpacity
         style={styles.selectionButton}
-        onPress={() => setModalVisible(true)}
-      >
+        onPress={() => setModalVisible(true)}>
         <Text style={styles.buttonText}>
           {/* {selectedGender ? genders.find(g => g.key === selectedGender).label : 'Cinsiyet Seçimi'} */}
         </Text>
@@ -39,14 +43,13 @@ const GenderSelection = () => {
         animationType="slide"
         transparent={true}
         visible={modalVisible}
-        onRequestClose={() => setModalVisible(false)}
-      >
+        onRequestClose={() => setModalVisible(false)}>
         <View style={styles.modalContainer}>
           <View style={styles.modalContent}>
             <Text style={styles.modalTitle}>Cinsiyet Seçimi</Text>
             <FlatList
               data={genders}
-              renderItem={({ item }) => (
+              renderItem={({item}) => (
                 <TouchableOpacity
                   style={styles.genderOption}
                   //onPress={() => selectGender(item.key)}
@@ -54,12 +57,11 @@ const GenderSelection = () => {
                   <Text style={styles.genderText}>{item.label}</Text>
                 </TouchableOpacity>
               )}
-              keyExtractor={(item) => item.key}
+              keyExtractor={item => item.key}
             />
             <TouchableOpacity
               style={styles.closeButton}
-              onPress={() => setModalVisible(false)}
-            >
+              onPress={() => setModalVisible(false)}>
               <Text style={styles.closeButtonText}>Kapat</Text>
             </TouchableOpacity>
           </View>
@@ -75,9 +77,8 @@ const styles = StyleSheet.create({
     //backgroundColor: '#fff',
     //backgroundColor: 'black',
     //backgroundColor: '#fcc203',
-   // backgroundColor: 'rgba(137,84,241,255)',
+    // backgroundColor: 'rgba(137,84,241,255)',
     //borderRadius : 20,
-
   },
   selectionButton: {
     padding: 10,
@@ -87,25 +88,17 @@ const styles = StyleSheet.create({
     borderBottomWidth: 4, // alt kenar daha kalın
     borderRightWidth: 4,
     alignItems: 'center',
-   // backgroundColor: '#d2e8ff',
+    // backgroundColor: '#d2e8ff',
     backgroundColor: 'rgba(210, 232, 255, 0.5)',
-    backgroundColor: 'rgba(243,151,26,255)',
-    backgroundColor: 'rgba(243,159,26,255)',
-    width : 330,
-  
-
-
-
-
-    
+    width: 330,
   },
   buttonText: {
     fontSize: 17,
     // color : 'white',
     // color : 'purple',
     // color : '#6856c2',
-    fontWeight : 'bold',
-    fontFamily : 'MarkerFelt-Thin'
+    fontWeight: 'bold',
+    fontFamily: 'MarkerFelt-Thin',
   },
   modalContainer: {
     flex: 1,
@@ -141,7 +134,7 @@ const styles = StyleSheet.create({
   },
   closeButtonText: {
     color: 'white',
-    fontFamily : 'MarkerFelt-Thin',
+    fontFamily: 'MarkerFelt-Thin',
     fontSize: 18,
   },
 });

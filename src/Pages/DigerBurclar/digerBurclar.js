@@ -1,66 +1,72 @@
-import React, { useState } from 'react';
-import { View, Text, FlatList, TouchableOpacity, Image, StyleSheet, Dimensions } from 'react-native';
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  FlatList,
+  TouchableOpacity,
+  Image,
+  StyleSheet,
+  Dimensions,
+} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { useSelector } from 'react-redux';
+import {useSelector} from 'react-redux';
 import Icon from 'react-native-vector-icons/FontAwesome'; // "X" ikonu için
-import Icon2 from 'react-native-vector-icons/Ionicons'
-import { useNavigation } from '@react-navigation/native';
+import Icon2 from 'react-native-vector-icons/Ionicons';
+import {useNavigation} from '@react-navigation/native';
 
 const horoscopes = [
-  { id: '1', name: 'Koç', image: require('../../Assets/koc.png') },
-  { id: '2', name: 'Boğa', image: require('../../Assets/boga.png') },
-  { id: '3', name: 'İkizler', image: require('../../Assets/ikizler.png') },
-  { id: '4', name: 'Yengeç', image: require('../../Assets/yengec.png') },
-  { id: '5', name: 'Aslan', image: require('../../Assets/aslan.png') },
-  { id: '6', name: 'Başak', image: require('../../Assets/basak.png') },
-  { id: '7', name: 'Terazi', image: require('../../Assets/terazi.png') },
-  { id: '8', name: 'Akrep', image: require('../../Assets/akrep.png') },
-  { id: '9', name: 'Yay', image: require('../../Assets/yay.png') },
-  { id: '10', name: 'Oğlak', image: require('../../Assets/oglak.png') },
-  { id: '11', name: 'Kova', image: require('../../Assets/kova.png') },
-  { id: '12', name: 'Balık', image: require('../../Assets/balik.png') },
+  {id: '1', name: 'Koç', image: require('../../Assets/koc.png')},
+  {id: '2', name: 'Boğa', image: require('../../Assets/boga.png')},
+  {id: '3', name: 'İkizler', image: require('../../Assets/ikizler.png')},
+  {id: '4', name: 'Yengeç', image: require('../../Assets/yengec.png')},
+  {id: '5', name: 'Aslan', image: require('../../Assets/aslan.png')},
+  {id: '6', name: 'Başak', image: require('../../Assets/basak.png')},
+  {id: '7', name: 'Terazi', image: require('../../Assets/terazi.png')},
+  {id: '8', name: 'Akrep', image: require('../../Assets/akrep.png')},
+  {id: '9', name: 'Yay', image: require('../../Assets/yay.png')},
+  {id: '10', name: 'Oğlak', image: require('../../Assets/oglak.png')},
+  {id: '11', name: 'Kova', image: require('../../Assets/kova.png')},
+  {id: '12', name: 'Balık', image: require('../../Assets/balik.png')},
   // Diğer burçları buraya ekleyebilirsin
 ];
 
-const { width } = Dimensions.get('window');
+const {width} = Dimensions.get('window');
 //const CARD_WIDTH = (width / 2) - 24; // Ekran genişliğine göre kart genişliğini ayarlıyoruz
-const CARD_WIDTH = (width / 3) - 16; // Ekran genişliğine göre kart genişliğini ayarlıyoruz
+const CARD_WIDTH = width / 3 - 16; // Ekran genişliğine göre kart genişliğini ayarlıyoruz
 //const CARD_WIDTH = (width / 3)  // Ekran genişliğine göre kart genişliğini ayarlıyoruz
 
-const HoroscopeSelection = ({ navigation }) => {
+const HoroscopeSelection = ({navigation}) => {
   const [selectedHoroscope, setSelectedHoroscope] = useState(null);
 
-  const { GeneralResponse } = useSelector(state => state);
+  const {GeneralResponse} = useSelector(state => state);
 
-  const renderHoroscope = ({ item }) => (
+  const renderHoroscope = ({item}) => (
     <TouchableOpacity
       style={styles.card}
       onPress={() => {
         setSelectedHoroscope(item);
-         navigation.navigate('SecilenBurc', { horoscope: item });
+        navigation.navigate('SecilenBurc', {horoscope: item});
         //navigation.navigate('BurcApi', { horoscope: item });
-      }}
-    >
+      }}>
       <Image source={item.image} style={styles.image} />
       <Text style={styles.name}>{item.name}</Text>
     </TouchableOpacity>
   );
 
   return (
-    <LinearGradient
-      colors={['#C33764', '#1D2671']}
-      style={{ flex: 1 }}
-    >
-      <TouchableOpacity style={styles.closeButton} onPress={() => navigation.goBack()}>
+    <LinearGradient colors={['#C33764', '#1D2671']} style={{flex: 1}}>
+      <TouchableOpacity
+        style={styles.closeButton}
+        onPress={() => navigation.goBack()}>
         {/* <Icon name="times" size={24} color="white" /> */}
-        <Icon2 name="chevron-back" size={24} color = "white" />
+        <Icon2 name="chevron-back" size={24} color="white" />
       </TouchableOpacity>
 
       <View style={styles.container}>
         <FlatList
           data={horoscopes}
           renderItem={renderHoroscope}
-          keyExtractor={(item) => item.id}
+          keyExtractor={item => item.id}
           numColumns={3}
           columnWrapperStyle={styles.row} // Satır stilini ayarlamak için
         />
@@ -75,8 +81,7 @@ const styles = StyleSheet.create({
     // padding: 16,
     padding: 8,
     //backgroundColor: '#fff',
-    paddingTop: 90
-
+    paddingTop: 90,
   },
   row: {
     justifyContent: 'space-between', // Kartlar arasında boşluk bırakmak için
@@ -99,7 +104,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 1,
     shadowColor: 'grey',
 
-
     borderTopWidth: 1,
     borderLeftWidth: 1,
     borderBottomWidth: 4, // alt kenar daha kalın
@@ -110,9 +114,9 @@ const styles = StyleSheet.create({
     shadowOffset: 1,
     shadowOffset: {
       width: 3, // sağa doğru
-      height: 3,  //aşağı doğru
+      height: 3, //aşağı doğru
     },
-    shadowOpacity: 0.6
+    shadowOpacity: 0.6,
   },
   image: {
     width: 70,
@@ -134,5 +138,3 @@ const styles = StyleSheet.create({
 });
 
 export default HoroscopeSelection;
-
-

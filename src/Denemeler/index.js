@@ -1,1 +1,1 @@
-export {default} from './userIndicator'
+export {default} from './userIndicator';

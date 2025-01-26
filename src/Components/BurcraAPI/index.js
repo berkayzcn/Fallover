@@ -1,1 +1,1 @@
-export {default} from './burcApi'
+export {default} from './burcApi';

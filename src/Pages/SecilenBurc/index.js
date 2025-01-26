@@ -1,1 +1,1 @@
-export {default} from './secilenBurc'
+export {default} from './secilenBurc';

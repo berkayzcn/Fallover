@@ -1,1 +1,1 @@
-export {default} from './falDetails'
+export {default} from './falDetails';

@@ -1,35 +1,40 @@
-import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, Modal, FlatList, StyleSheet } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  Modal,
+  FlatList,
+  StyleSheet,
+} from 'react-native';
+import {useDispatch, useSelector} from 'react-redux';
 
-import {setRelationship} from './../reduxMix/SliceReducer'
+import {setRelationship} from './../reduxMix/SliceReducer';
 
 const RelationShipSelection = () => {
-
   const [modalVisible, setModalVisible] = useState(false);
   //const selectedRelationship = useSelector((state) => state.gender.relationship)
   const dispatch = useDispatch();
 
   const genders = [
-    { key: 'bekar', label: 'Muzmin Bekar' },
-    { key: 'seviyeli', label: 'Seviyeli bir ilişkisi var' },
-    { key: 'karmasik', label: 'Karmasik' },
-    { key: 'emc', label: 'Evli Mutlu Cocuklu' },
-    { key: 'dul', label: 'Sen dul' },
-    { key: 'mucize', label: 'Mucize Bekliyor' },
+    {key: 'bekar', label: 'Muzmin Bekar'},
+    {key: 'seviyeli', label: 'Seviyeli bir ilişkisi var'},
+    {key: 'karmasik', label: 'Karmasik'},
+    {key: 'emc', label: 'Evli Mutlu Cocuklu'},
+    {key: 'dul', label: 'Sen dul'},
+    {key: 'mucize', label: 'Mucize Bekliyor'},
   ];
 
-  const selectRelationship = (gender) => {
+  const selectRelationship = gender => {
     setModalVisible(false);
-   // dispatch(setRelationship(gender));
+    // dispatch(setRelationship(gender));
   };
 
   return (
     <View style={styles.container}>
       <TouchableOpacity
         style={styles.selectionButton}
-        onPress={() => setModalVisible(true)}
-      >
+        onPress={() => setModalVisible(true)}>
         <Text style={styles.buttonText}>
           {/* {selectedRelationship ? genders.find(g => g.key === selectedRelationship).label : 'İlişki Durumu'} */}
         </Text>
@@ -39,27 +44,24 @@ const RelationShipSelection = () => {
         animationType="slide"
         transparent={true}
         visible={modalVisible}
-        onRequestClose={() => setModalVisible(false)}
-      >
+        onRequestClose={() => setModalVisible(false)}>
         <View style={styles.modalContainer}>
           <View style={styles.modalContent}>
             <Text style={styles.modalTitle}>İlişki Durumu</Text>
             <FlatList
               data={genders}
-              renderItem={({ item }) => (
+              renderItem={({item}) => (
                 <TouchableOpacity
                   style={styles.genderOption}
-                  onPress={() => selectRelationship(item.key)}
-                >
+                  onPress={() => selectRelationship(item.key)}>
                   <Text style={styles.genderText}>{item.label}</Text>
                 </TouchableOpacity>
               )}
-              keyExtractor={(item) => item.key}
+              keyExtractor={item => item.key}
             />
             <TouchableOpacity
               style={styles.closeButton}
-              onPress={() => setModalVisible(false)}
-            >
+              onPress={() => setModalVisible(false)}>
               <Text style={styles.closeButtonText}>Kapat</Text>
             </TouchableOpacity>
           </View>
@@ -71,26 +73,24 @@ const RelationShipSelection = () => {
 
 const styles = StyleSheet.create({
   container: {
-  
-    width : 330,
-    borderRadius : 40,
-    marginLeft : 12,
+    width: 330,
+    borderRadius: 40,
+    marginLeft: 12,
 
     //paddingTop : 6 //padding icten verir margin distan verir
-    marginTop : 6,
-
+    marginTop: 6,
   },
 
   selectionButton: {
     padding: 10,
     borderWidth: 3,
-    
-   // borderColor: 'white', CEMBER RENGI
-   
+
+    // borderColor: 'white', CEMBER RENGI
+
     borderRadius: 7,
     alignItems: 'center',
     // borderColor: 'purple',
-   // borderColor: '#6856c2',
+    // borderColor: '#6856c2',
 
     borderRadius: 15,
     borderTopWidth: 1,
@@ -98,22 +98,17 @@ const styles = StyleSheet.create({
     borderBottomWidth: 4, // alt kenar daha kalın
     borderRightWidth: 4,
     backgroundColor: 'rgba(243,159,26,255)',
-    
-
-
-
   },
   buttonText: {
     fontSize: 17,
-    fontWeight : 'bold',
-    fontFamily : 'MarkerFelt-Thin'
-    
+    fontWeight: 'bold',
+    fontFamily: 'MarkerFelt-Thin',
   },
   modalContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.5)', //secim ekrani acilinca arka plani seffaf yaparak acilan pencereyi daha belirgin yapar 
+    backgroundColor: 'rgba(0, 0, 0, 0.5)', //secim ekrani acilinca arka plani seffaf yaparak acilan pencereyi daha belirgin yapar
   },
   modalContent: {
     width: '80%',
@@ -125,7 +120,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 24,
     marginBottom: 20,
-   // color : "#6856c2"
+    // color : "#6856c2"
   },
   genderOption: {
     padding: 15,

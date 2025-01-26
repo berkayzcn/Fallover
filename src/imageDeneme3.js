@@ -1,7 +1,5 @@
-
-
-import React, { useState } from 'react';
-import { View, Image, TouchableOpacity, StyleSheet } from 'react-native';
+import React, {useState} from 'react';
+import {View, Image, TouchableOpacity, StyleSheet} from 'react-native';
 import ImagePicker from 'react-native-image-crop-picker';
 
 const App = () => {
@@ -12,12 +10,14 @@ const App = () => {
       multiple: true,
       maxFiles: 3,
       mediaType: 'photo',
-    }).then(images => {
-      const imagePaths = images.map(image => image.path);
-      setSelectedImages(imagePaths);
-    }).catch(error => {
-      console.log('Image selection error:', error);
-    });
+    })
+      .then(images => {
+        const imagePaths = images.map(image => image.path);
+        setSelectedImages(imagePaths);
+      })
+      .catch(error => {
+        console.log('Image selection error:', error);
+      });
   };
 
   return (
@@ -25,12 +25,11 @@ const App = () => {
       {selectedImages.map((image, index) => (
         <TouchableOpacity key={index} onPress={selectImages}>
           <Image
-            source={image ? { uri: image } : require('./Assets/googleIcon.png')}
+            source={image ? {uri: image} : require('./Assets/googleIcon.png')}
             style={styles.image}
           />
         </TouchableOpacity>
       ))}
-
     </View>
   );
 };
@@ -50,10 +49,6 @@ const styles = StyleSheet.create({
 });
 
 export default App;
-
-
-
-
 
 //Tiklanamaz olan
 
@@ -117,5 +112,3 @@ export default App;
 // });
 
 // export default App;
-
-

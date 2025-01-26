@@ -1,4 +1,3 @@
-
 // import React, { useState } from 'react';
 // import { View, Text, Button, TouchableOpacity, StyleSheet } from 'react-native';
 // import Modal from 'react-native-modal';
@@ -26,16 +25,16 @@
 //   return (
 //     <View style={styles.container}>
 //       <Text>Cinsiyetinizi seçiniz:</Text>
-      
+
 //       {/* Seçilen cinsiyeti göster */}
 //       {/* <Text style={styles.selectedGender}>{gender ? `Seçilen: ${gender}` : 'Henüz seçilmedi'}</Text> */}
-      
+
 //       {/* Cinsiyet seçme butonunun metnini güncelle */}
-//       <Button 
-//         title={gender ? `Seçilen: ${gender}` : "Cinsiyet Seç"} 
-//         onPress={handleOpenModal} 
+//       <Button
+//         title={gender ? `Seçilen: ${gender}` : "Cinsiyet Seç"}
+//         onPress={handleOpenModal}
 //       />
-      
+
 //       {/* Modal */}
 //       <Modal isVisible={isModalVisible} onBackdropPress={handleCloseModal} style={styles.modal}>
 //         <View style={styles.modalContent}>
@@ -50,7 +49,7 @@
 //           </TouchableOpacity>
 //         </View>
 //       </Modal>
-      
+
 //       {/* "İleri" butonu sadece cinsiyet seçildiğinde aktif olur */}
 //       <Button title="İleri" onPress={() => onNext({ gender })} disabled={!gender} />
 //     </View>
@@ -88,10 +87,6 @@
 
 // export default StepTwo;
 
-
-
-
-
 // import React, { useState } from 'react';
 // import { View, Text, Button, StyleSheet, Dimensions } from 'react-native';
 // import DatePicker from 'react-native-date-picker';
@@ -111,12 +106,12 @@
 //   return (
 //     <View style={styles.container}>
 //       <Text>Doğum Tarihinizi Seçiniz:</Text>
-      
+
 //       {/* Seçilen tarihi göster */}
 //       <Text style={styles.selectedDate}>
 //         {isDateSelected ? date.toLocaleDateString() : 'Henüz seçilmedi'}
 //       </Text>
-      
+
 //       {/* DatePicker bileşeni */}
 //       <DatePicker
 //         date={date}
@@ -126,7 +121,7 @@
 //         maximumDate={new Date()} // Gelecek tarihleri engelle
 //         style={[styles.datePicker, { width: deviceWidth }]} //bottomda tarih bolumunun kullanildigi ekrana gore sabitlenmesi icin
 //       />
-      
+
 //       {/* "İleri" butonu sadece tarih seçildiğinde aktif olur */}
 //       <Button title="İleri" onPress={() => onNext({ birthdate: date })} disabled={!isDateSelected} />
 //     </View>
@@ -155,11 +150,11 @@
 
 // export default StepThree;
 
-import React, { useState } from 'react';
-import { View, Text, Button, TouchableOpacity, StyleSheet } from 'react-native';
+import React, {useState} from 'react';
+import {View, Text, Button, TouchableOpacity, StyleSheet} from 'react-native';
 import Modal from 'react-native-modal';
 
-const StepFour = ({ onNext }) => {
+const StepFour = ({onNext}) => {
   const [relationshipStatus, setRelationshipStatus] = useState('');
   const [isModalVisible, setIsModalVisible] = useState(false);
 
@@ -174,7 +169,7 @@ const StepFour = ({ onNext }) => {
   };
 
   // İlişki durumu seçimi
-  const handleSelectStatus = (status) => {
+  const handleSelectStatus = status => {
     setRelationshipStatus(status);
     handleCloseModal(); // Seçim yapıldığında modal'ı kapat
   };
@@ -182,43 +177,64 @@ const StepFour = ({ onNext }) => {
   return (
     <View style={styles.container}>
       <Text>İlişki Durumunuzu Seçiniz:</Text>
-      
+
       {/* Seçilen ilişki durumunu göster */}
       {/* <Text style={styles.selectedStatus}>
         {relationshipStatus ? `Seçilen: ${relationshipStatus}` : 'Henüz seçilmedi'}
       </Text> */}
-      
+
       {/* İlişki durumu seçme butonu */}
-      <Button 
-        title={relationshipStatus ? `Seçilen: ${relationshipStatus}` : "İlişki Durumu Seç"} 
-        onPress={handleOpenModal} 
+      <Button
+        title={
+          relationshipStatus
+            ? `Seçilen: ${relationshipStatus}`
+            : 'İlişki Durumu Seç'
+        }
+        onPress={handleOpenModal}
       />
-      
+
       {/* Modal */}
-      <Modal isVisible={isModalVisible} onBackdropPress={handleCloseModal} style={styles.modal}>
+      <Modal
+        isVisible={isModalVisible}
+        onBackdropPress={handleCloseModal}
+        style={styles.modal}>
         <View style={styles.modalContent}>
-          <TouchableOpacity onPress={() => handleSelectStatus('Bekar')} style={styles.optionButton}>
+          <TouchableOpacity
+            onPress={() => handleSelectStatus('Bekar')}
+            style={styles.optionButton}>
             <Text>Bekar</Text>
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => handleSelectStatus('Evli')} style={styles.optionButton}>
+          <TouchableOpacity
+            onPress={() => handleSelectStatus('Evli')}
+            style={styles.optionButton}>
             <Text>Evli</Text>
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => handleSelectStatus('Seviyeli bir ilişkisi var')} style={styles.optionButton}>
+          <TouchableOpacity
+            onPress={() => handleSelectStatus('Seviyeli bir ilişkisi var')}
+            style={styles.optionButton}>
             <Text>Seviyeli bir ilişkisi var</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity onPress={() => handleSelectStatus('Mucize Bekliyor')} style={styles.optionButton}>
+          <TouchableOpacity
+            onPress={() => handleSelectStatus('Mucize Bekliyor')}
+            style={styles.optionButton}>
             <Text>Mucize bekliyor</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity onPress={() => handleSelectStatus('Karmaşık')} style={styles.optionButton}>
+          <TouchableOpacity
+            onPress={() => handleSelectStatus('Karmaşık')}
+            style={styles.optionButton}>
             <Text>Karmașık</Text>
           </TouchableOpacity>
         </View>
       </Modal>
-      
+
       {/* "İleri" butonu sadece ilişki durumu seçildiğinde aktif olur */}
-      <Button title="İleri" onPress={() => onNext({ relationshipStatus })} disabled={!relationshipStatus} />
+      <Button
+        title="İleri"
+        onPress={() => onNext({relationshipStatus})}
+        disabled={!relationshipStatus}
+      />
     </View>
   );
 };

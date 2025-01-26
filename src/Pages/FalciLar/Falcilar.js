@@ -1,37 +1,27 @@
-import FalCard from "../../Components/FalciSecme";
-import { View, Text, StyleSheet } from "react-native";
-import React from "react";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { useSelector } from "react-redux";
-import { useEffect } from "react";
-
+import FalCard from '../../Components/FalciSecme';
+import {View, Text, StyleSheet} from 'react-native';
+import React from 'react';
+import {SafeAreaView} from 'react-native-safe-area-context';
+import {useSelector} from 'react-redux';
+import {useEffect} from 'react';
 
 const Falcilar = () => {
-
-
-    return (
-        <SafeAreaView style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-
-
-            <FalCard />
-
-        </SafeAreaView>
-       
-    )
-}
+  return (
+    <SafeAreaView
+      style={{flex: 1, alignItems: 'center', justifyContent: 'center'}}>
+      <FalCard />
+    </SafeAreaView>
+  );
+};
 export default Falcilar;
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-    }
-
-})
-
-
-
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+});
 
 // import React, { useEffect, useState } from 'react';
 // import { View, Text, StyleSheet, Image } from 'react-native';
@@ -103,8 +93,6 @@ const styles = StyleSheet.create({
 // });
 
 // export default ProfilePage;
-
-
 
 //Navigation ile aldik
 // import { View, Text, StyleSheet } from "react-native";

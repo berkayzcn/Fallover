@@ -1,1 +1,1 @@
-export {default} from './FalcilarCard'
+export {default} from './FalcilarCard';

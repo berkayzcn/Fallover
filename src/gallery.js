@@ -1,15 +1,18 @@
 import React from 'react';
-import { View, Image, StyleSheet } from 'react-native';
-import { useSelector } from 'react-redux';
+import {View, Image, StyleSheet} from 'react-native';
+import {useSelector} from 'react-redux';
 
 const Gallery = () => {
   const selectedImages = useSelector(state => state.images);
 
   return (
     <View style={styles.container}>
-      {selectedImages.map((image, index) => (
-        image && <Image key={index} source={{ uri: image }} style={styles.image} />//image true yani varsa calisir
-      ))}
+      {selectedImages.map(
+        (image, index) =>
+          image && (
+            <Image key={index} source={{uri: image}} style={styles.image} />
+          ), //image true yani varsa calisir
+      )}
     </View>
   );
 };

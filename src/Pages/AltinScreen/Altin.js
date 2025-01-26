@@ -10,23 +10,26 @@ import {
 import WelcomeCard from '../Profile';
 import GoldCard from '../../Components/GoldCard';
 import GoldTitle from '../../Components/GoldenTitleCard/goldenTitle';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/FontAwesome'; // "X" ikonu için
-import { useState, useEffect } from 'react';
+import {useState, useEffect} from 'react';
 import Purchases from 'react-native-purchases';
 import database from '@react-native-firebase/database';
-import auth from '@react-native-firebase/auth'
-import { useDispatch } from 'react-redux';
-import { SetGoldAmount } from '../../Redux/action';
-
+import auth from '@react-native-firebase/auth';
+import {useDispatch} from 'react-redux';
+import {SetGoldAmount} from '../../Redux/action';
 
 const GoldOffersScreen = () => {
-
   const [packages, setPackages] = useState([]);
   const dispatch = useDispatch();
 
   useEffect(() => {
-    const list = ['kf_elit_24_99', 'kf_elit_79_99', 'kf_elit_39_99', 'kf_elit_kampanya'];
+    const list = [
+      'kf_elit_24_99',
+      'kf_elit_79_99',
+      'kf_elit_39_99',
+      'kf_elit_kampanya',
+    ];
     const fetchPackages = async () => {
       try {
         const offerings = await Purchases.getProducts(list); // Ürünleri çekiyoruz
@@ -42,7 +45,7 @@ const GoldOffersScreen = () => {
 
   const navigation = useNavigation();
 
-  const updateGoldBalance = async (goldAmount) => {
+  const updateGoldBalance = async goldAmount => {
     try {
       const userId = auth().currentUser.uid; // Kullanıcı kimliği
       const userRef = database().ref(`/users/${userId}/goldBalance`);
@@ -62,18 +65,20 @@ const GoldOffersScreen = () => {
     }
   };
 
-
-
-  const renderCard = ({ item }) => (
+  const renderCard = ({item}) => (
     <View style={styles.card}>
       {/* <Image source={item.image} style={styles.cardImage} /> */}
-      <Image source={require('./../../Assets/golden.png')} style={styles.cardImage} />
+      <Image
+        source={require('./../../Assets/golden.png')}
+        style={styles.cardImage}
+      />
 
       {/* <Text style={styles.cardText}>{item.amount}</Text> */}
       <Text style={styles.cardText}>{item.title}</Text>
       <Text style={styles.ekstraText}>{item.priceString}</Text>
       {/* <Text style={styles.ekstraText}>{item.ekstra}</Text> */}
-      <TouchableOpacity style={styles.buyButton}
+      <TouchableOpacity
+        style={styles.buyButton}
         onPress={() => handlePurchase(item)} // Satın alma işlemi
       >
         <Text style={styles.buyButtonText}>Satın Al</Text>
@@ -81,10 +86,11 @@ const GoldOffersScreen = () => {
     </View>
   );
 
-
-  const handlePurchase = async (product) => {
+  const handlePurchase = async product => {
     try {
-      const purchaseResult = await Purchases.purchaseProduct(product.identifier);
+      const purchaseResult = await Purchases.purchaseProduct(
+        product.identifier,
+      );
       console.log('Satın alma başarılı:', purchaseResult);
 
       const currentUserId = auth().currentUser?.uid;
@@ -94,20 +100,19 @@ const GoldOffersScreen = () => {
 
         // Firebase'de mevcut altın bakiyesini çekiyoruz
         const userRef = database().ref(`users/${currentUserId}`);
-        userRef.once('value', (snapshot) => {
+        userRef.once('value', snapshot => {
           const currentBalance = snapshot.val()?.goldBalance || 0;
           const updatedBalance = currentBalance + goldToAdd;
           //dispatch(SetGoldAmount(updatedBalance))
 
-
-
           // Yeni bakiyeyi Firebase'e kaydediyoruz
-          userRef.update({ goldBalance: updatedBalance })
+          userRef
+            .update({goldBalance: updatedBalance})
             .then(() => {
-              console.log('Altın bakiyesi güncellendi:', updatedBalance)
-              dispatch(SetGoldAmount(updatedBalance))
+              console.log('Altın bakiyesi güncellendi:', updatedBalance);
+              dispatch(SetGoldAmount(updatedBalance));
             })
-            .catch((error) => console.error('Altın güncellenirken hata:', error));
+            .catch(error => console.error('Altın güncellenirken hata:', error));
         });
       }
     } catch (error) {
@@ -115,7 +120,7 @@ const GoldOffersScreen = () => {
     }
   };
 
-  const getGoldAmount = (identifier) => {
+  const getGoldAmount = identifier => {
     switch (identifier) {
       case 'kf_elit_24_99':
         return 100; // Örneğin 100 altın
@@ -129,9 +134,6 @@ const GoldOffersScreen = () => {
         return 0;
     }
   };
-
-
-
 
   const navigationToGoldUyelik = () => {
     navigation.navigate('GoldUyelik');
@@ -147,11 +149,11 @@ const GoldOffersScreen = () => {
 
       <Text style={styles.title}>Altın Paketleri</Text>
 
-      <View style={{ marginTop: 15 }}>
+      <View style={{marginTop: 15}}>
         <GoldTitle />
       </View>
 
-      <View style={{ marginBottom: 18, marginTop: 14, alignItems: 'center' }}>
+      <View style={{marginBottom: 18, marginTop: 14, alignItems: 'center'}}>
         <GoldCard onpress={navigationToGoldUyelik} />
       </View>
 
