@@ -46,7 +46,6 @@ target 'Fallover' do
     inherit! :complete
     # Pods for testing
   end
-  Command GenerateDSYMFile failed with a nonzero exit code
 
   post_install do |installer|
     # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202

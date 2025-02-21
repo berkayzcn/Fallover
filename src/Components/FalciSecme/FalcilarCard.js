@@ -101,7 +101,7 @@ const Falcilar = () => {
 
     try {
       const response = await axios.post(
-        'https://dmapp.roocket.ai/api/fal-create',
+        'https://dmapp.roocket.ai/api/fal-create/',
         {
           name: GeneralResponse2.selectedName,
           gender: GeneralResponse2.selectedGender,
@@ -113,7 +113,7 @@ const Falcilar = () => {
           userid: userId,
         },
       );
-      console.log('Fal sonucu:', response.data);
+      console.log('Fal sonucu:', response.data.fal);
       
       
       //console.log('Fal sonucu:', response.data.fal);
