@@ -15,7 +15,7 @@ import Icon3 from 'react-native-vector-icons/FontAwesome5';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import EkranButton from './src/ekranbuton';
-import FalDetails from './src/Pages/FalDetails';
+import FalDetails from './src/Pages/FalSonuc';
 import {Text, Platform} from 'react-native';
 import Falcilar from './src/Pages/FalciLar/Falcilar';
 import userProfile from './src/Pages/Profile';
@@ -44,6 +44,7 @@ import reducers from './src/Redux';
 
 import Purchases, {LOG_LEVEL} from 'react-native-purchases';
 import {current} from '@reduxjs/toolkit';
+import { NotificationListener, setSubscribeToTopic } from './src/utils/firebaseHelper';
 
 function LogoTitle() {
   return (
@@ -57,6 +58,18 @@ function LogoTitle() {
 }
 
 const App = () => {
+  const manageNotification = (remoteMessage) => {
+    console.log('remoteMessage', remoteMessage)
+  }
+
+  useEffect(() => {
+    // setSubscribeToTopic("dev")
+    setSubscribeToTopic(auth().currentUser.email)
+    NotificationListener((remoteMessage) => {
+      manageNotification(remoteMessage)
+    })
+  }, [])
+
   //yeniRedux
   const store = createStore(reducers);
 

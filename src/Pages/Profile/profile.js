@@ -20,43 +20,33 @@ const WelcomeCard = ({ usernName }) => {
     navigation.navigate('EditProfile');
   };
 
-  // useEffect(() => {
-  //   const fetchFalList = async () => {
+  /*  const test = [{ "attributes": { "birthDate": "2009-02-21", "createdAt": "2025-02-21T15:48:21.497Z", "fal": "örnek fal: Fincandaki detayları incelediğimde, hayatında aşkın her zaman özel bir yeri olduğunu fark ediyorum. Geçmişte, kalbini yaralayan bazı deneyimler yaşamış olabilirsin, ancak bu tecrübeler seni daha güçlü bir hale getirdi. Şu anda, fincanda gördüğüm kalp simgesi, çevrende sana ilgi duyan bir kişinin varlığını işaret ediyor. Bu kişi, sana huzur ve mutluluk getirebilir. Geleceğe baktığımda ise, bir kuş figürü görüyorum; bu, aşk yaşamında yeni ve heyecan verici bir dönemin yaklaştığının işareti olabilir. Geçmişten dersler çıkararak, şu anki fırsatları değerlendirmen ve gelecekteki mutluluğunu inşa etmeye başlaman gerektiğini hatırlatıyor. İçindeki sevgi enerjisi, etrafındaki kişilere de ilham veriyor ve bu, seni daha çok sevdiklerini hissettiriyor.", "falci": "GURU EROS", "gender": "Erkek", "isDone": true, "name": "Berk", "relationship": null, "title": "örnek title", "updatedAt": "2025-02-21T15:50:00.088Z", "userid": "3PEgVknrIGf2eS0vHw5JxlaJlgp2" }, "id": 27 }] */
+//FalCekme
+  useEffect(() => {
+    const fetchFalList = async () => {
 
-  //     const userId = auth().currentUser?.uid;
-  //     try {
-  //       const response = await axios.get(
-  //         'https://dmapp.roocket.ai/api/industries?filters[isPublished][$eq]=true&sort=id:desc',
-  //         // `https://dmapp.roocket.ai/${userId}`,
-  //       ); // Fal listesini çeken endpoint
-  //       setFalList(response.data); // Gelen veriyi state'e kaydet
-  //     } catch (error) {
-  //       console.log('Fal listesi çekme hatası:', error);
-  //     }
-  //   };
+      const userId = auth().currentUser?.uid;
 
-  //   fetchFalList();
-  // }, []);
+      try {
+        //datanin ne kadari cekilcek ve sayfayi asagiya cektikce yuklenicek
+        const page = 1
+        const pageSize = 5
+        const response = await axios.get(
+          // `https:dmapp.roocket.ai/api/flv-fals?userid:${userId}&sort=id:desc`,
+          `https:dmapp.roocket.ai/api/flv-fals?userid=${userId}&sort=id:desc&pagination[page]=${page}&pagination[pageSize]=${pageSize}`,
+        ); // Fal listesini çeken endpoint
+        setFalList(response.data.data); // Gelen veriyi state'e kaydet
+        //  console.log("fal cekme basarili")
+        //console.log(JSON.stringify(response.data, null, 2))
+      } catch (error) {
+        console.log('Fal listesi çekme hatası:', error);
+      }
+    };
 
-  // useEffect(() => {
-  //   const fetchFals = async () => {
-  //     try {
-  //       const userId = auth().currentUser?.uid;
+    fetchFalList();
+  }, []);
 
-  //       const response = await axios.get(
-  //         `https://dmapp.roocket.ai/api/fal-list?userid=${userId}`,
-  //         {
-  //           headers: {
-
-  //           }
-  //         }
-
-
-  //       )
-  //     }
-  //   }
-  // })
-
+  console.log('fals', fals)
   return (
     //Safearea yi temizleyince uyguladigimiz view da kaldiramadigimiz o bosluklar gitti
     // <SafeAreaView styl={styles.safeArea}>
@@ -119,41 +109,26 @@ const WelcomeCard = ({ usernName }) => {
 
 
 
-      <View style={{ marginHorizontal: 22, height: 350, paddingTop: 25 }}>
+      <View style={{ marginHorizontal: 22, height: 350, paddingTop: 25, }}>
         <Text style={{ fontWeight: '450', fontSize: 25 }}>Fallarım</Text>
 
         <FlatList
-          data={fals} // Gelen veriler burada kullanılır
-          keyExtractor={(item) => item.id.toString()} // Her falın `id`'sini kullanıyoruz
+          data={fals}
+          keyExtractor={(item) => item.id?.toString() || Math.random().toString()}
           renderItem={({ item }) => (
             <View style={styles.card}>
-              <Text style={styles.title}>{item.title}</Text>
-              <Text>{item.falci}</Text>
-              <Text>{item.fal}</Text>
-              <Text style={styles.date}>Tarih: {new Date(item.createdAt).toLocaleDateString()}</Text>
+              <Text style={styles.title}>{item.attributes.title || "Başlık Yok"}</Text>
+              <Text>{item.attributes.falci || "Falcı Bilgisi Yok"}</Text>
+              <Text>{item.attributes.fal || "Fal Bilgisi Yok"}</Text>
+              <Text style={styles.date}>
+                Tarih: {item.attributes.createdAt ? new Date(item.attributes.createdAt).toLocaleDateString() : "Tarih Yok"}
+              </Text>
             </View>
           )}
         />
-
-        <Text>
-          asdfasdfdsa sakjdnfklasdjf akljsdnfka.sdnf jkansflkaj.ns dflkja.nsd
-          flkajdsnfljkasdnf lka.sdjn flkajsdnflka.jnd sflkaj dsflkf
-        </Text>
-
-        <Text>asdfasdfdsaf</Text>
       </View>
-
-      {/* <View style={{ justifyContent: 'flex-end', alignItems: 'center', marginTop: 25 }}>
-                <Text style={{ alignItems: 'center', fontWeight: '600', fontSize: 15, color: 'grey' }}>Uygulama ile ilgili sormak istediklerini bize mesaj</Text>
-                <Text style={{ alignItems: 'center', fontWeight: '600', fontSize: 15, color: 'grey' }}> gönderebilirsin</Text>
-                <View style={{ bottom: 8 }}>
-                    <Button text={'Mesaj Gõnder'} theme="third" />
-                </View>
-            </View> */}
     </View>
-    // </TouchableOpacity>
 
-    // </SafeAreaView>
   );
 };
 
@@ -247,6 +222,8 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: '#fff',
+    borderColor: 'red',
+    //flex : 1,
     padding: 16,
     marginBottom: 8,
     borderRadius: 8,
@@ -259,8 +236,8 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: 'bold',
-    color : 'black',
-    
+    color: 'black',
+
   },
   date: {
     marginTop: 8,
@@ -269,3 +246,12 @@ const styles = StyleSheet.create({
   },
 
 });
+
+
+{/* <View style={{ justifyContent: 'flex-end', alignItems: 'center', marginTop: 25 }}>
+                <Text style={{ alignItems: 'center', fontWeight: '600', fontSize: 15, color: 'grey' }}>Uygulama ile ilgili sormak istediklerini bize mesaj</Text>
+                <Text style={{ alignItems: 'center', fontWeight: '600', fontSize: 15, color: 'grey' }}> gönderebilirsin</Text>
+                <View style={{ bottom: 8 }}>
+                    <Button text={'Mesaj Gõnder'} theme="third" />
+                </View>
+            </View> */}

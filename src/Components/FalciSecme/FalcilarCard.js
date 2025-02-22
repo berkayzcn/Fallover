@@ -42,7 +42,7 @@ const Falcilar = () => {
   }, [GeneralResponse2]);
 
   const handleNavigation = () => {
-    navigation.navigate('FalDetails');
+    navigation.navigate('Home');
   };
 
   const decrementGoldBalance = async (amount, dispatch) => {
@@ -194,7 +194,7 @@ const Falcilar = () => {
   };
 
   const handlePress = () => {
-    //handleNavigation()
+    handleNavigation()
     decrementGoldBalance(25, dispatch);
     // falRequest();
     createDevice();
