@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -11,8 +11,11 @@ import {
 import Icon from 'react-native-vector-icons/MaterialIcons'; // İkon için
 import Icon2 from 'react-native-vector-icons/FontAwesome'; // "X" ikonu için
 import {useNavigation} from '@react-navigation/native';
+import Purchases from 'react-native-purchases';
+
 
 const SubscriptionScreen = () => {
+
   const benefits = [
     'Günlük 5 adet fal bakma bileti',
     'Günlük astroloji yorumunu ücretsiz olarak oku',
@@ -25,6 +28,49 @@ const SubscriptionScreen = () => {
   ];
 
   const navigation = useNavigation();
+
+  const [packages, setPackages] = useState([]);
+
+  useEffect(()=> {
+    
+    const goldUye = ['gold_Uye'];
+
+    const fetchPackages = async () => {
+      try {
+        const offerings = await Purchases.getProducts(goldUye); // Ürünleri çekiyoruz
+        console.log('Paket Verileri:', offerings);
+        setPackages(offerings); // Gelen veriyi direkt state'e atıyoruz
+      } catch (error) {
+        console.error('Paketler alınırken hata:', error);
+      }
+    };
+
+    fetchPackages();
+
+  }, [])
+
+
+  const handlePurchase = async () => {
+    try {
+      if (packages.length > 0) {
+        const purchaseMade = await Purchases.purchaseProduct(packages[0].identifier);
+        console.log('Satın alma başarılı:', purchaseMade);
+  
+        // Satın alma işlemi başarılıysa kullanıcıya bilgilendirme yapabilirsin
+        alert('Abonelik başarıyla başlatıldı!');
+      } else {
+        alert('Satın alınabilir bir paket bulunamadı.');
+      }
+    } catch (error) {
+      if (!error.userCancelled) {
+        console.error('Satın alma işlemi başarısız:', error);
+        alert('Satın alma sırasında bir hata oluştu.');
+      }
+    }
+  };
+  
+
+  
 
   return (
     <ImageBackground
@@ -89,7 +135,8 @@ const SubscriptionScreen = () => {
 
           <TouchableOpacity
             style={styles.button}
-            onPress={() => alert('Abonelik Başlatıldı!')}>
+            // onPress={() => alert('Abonelik Başlatıldı!')}>
+            onPress={handlePurchase}>
             <Text style={styles.buttonText}>Aboneliği Başlat</Text>
           </TouchableOpacity>
 

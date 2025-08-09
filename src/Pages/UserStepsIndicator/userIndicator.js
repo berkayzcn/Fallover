@@ -566,7 +566,7 @@ const MultiStepForm = () => {
       // saveDataToFirebase(); // Tüm bilgiler toplanınca kaydet
       console.log('formData', formData);
       saveUserData({...formData, ...data});
-      navigation.navigate('Home');
+      navigation.navigate('TabNavigator');
     }
   };
 

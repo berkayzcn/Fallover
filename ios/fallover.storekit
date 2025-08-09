@@ -286,9 +286,12 @@
   ],
   "settings" : {
     "_applicationInternalID" : "1219711807",
+    "_compatibilityTimeRate" : {
+      "3" : 6
+    },
     "_developerTeamID" : "NS6ZBSM327",
     "_failTransactionsEnabled" : false,
-    "_lastSynchronizedDate" : 758217401.48337698,
+    "_lastSynchronizedDate" : 761934251.82808197,
     "_locale" : "en_US",
     "_storefront" : "USA",
     "_storeKitErrors" : [
@@ -340,7 +343,8 @@
         "enabled" : false,
         "name" : "Offer Code Redeem Sheet"
       }
-    ]
+    ],
+    "_timeRate" : 15
   },
   "subscriptionGroups" : [
     {

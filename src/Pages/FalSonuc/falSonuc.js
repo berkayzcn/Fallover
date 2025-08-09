@@ -16,7 +16,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Button from '../../Components/Button';
 import {useSelector} from 'react-redux';
 
-const FaldDetails = () => {
+const FaldSonuc = () => {
   const navigation = useNavigation(); // Navigation nesnesini tanımlayın
   const [selectedRating, setSelectedRating] = useState(null);
   const [comment, setComment] = useState('');
@@ -202,7 +202,7 @@ const FaldDetails = () => {
   );
 };
 
-export default FaldDetails;
+export default FaldSonuc;
 
 const styles = StyleSheet.create({
   container: {

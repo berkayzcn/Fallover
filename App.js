@@ -1,29 +1,29 @@
-import React, {useEffect, useState} from 'react';
-import {NavigationContainer} from '@react-navigation/native';
-import {createNativeStackNavigator} from '@react-navigation/native-stack';
+import React, { useEffect, useState } from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import SignIn from './src/Pages/LogIn/SignIn';
 import Details from './src/Pages/UserDetails/userDetails';
-import FalList from './src/Pages/HomePage';
-import {Image, ImageBackground, StyleSheet, View} from 'react-native';
-import Gallery from './src/gallery';
+import HomePage from './src/Pages/HomePage';
+import { Image, ImageBackground, StyleSheet, View } from 'react-native';
+import Gallery from './src/zCöp/gallery';
 import Secilen from './src/selectedDetails';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {setEmail} from './src/reduxMix/SliceReducer';
+import { setEmail } from './src/reduxMix/SliceReducer';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Icon2 from 'react-native-vector-icons/AntDesign';
 import Icon3 from 'react-native-vector-icons/FontAwesome5';
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import {SafeAreaView} from 'react-native-safe-area-context';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import EkranButton from './src/ekranbuton';
 import FalDetails from './src/Pages/FalSonuc';
-import {Text, Platform} from 'react-native';
+import { Text, Platform } from 'react-native';
 import Falcilar from './src/Pages/FalciLar/Falcilar';
 import userProfile from './src/Pages/Profile';
 import PapatyaFali from './src/Pages/PapatyaFali';
-import {ScreenStackHeaderBackButtonImage} from 'react-native-screens';
+import { ScreenStackHeaderBackButtonImage } from 'react-native-screens';
 import BurcYorumCard from './src/Pages/BurcYorumCard';
 import BurcApi from './src/Components/BurcraAPI';
-import {blue} from 'react-native-reanimated/lib/typescript/Colors';
+import { blue } from 'react-native-reanimated/lib/typescript/Colors';
 import ChatScreen from './src/Pages/ChatScreen';
 import UserStepsIndicator from './src/Pages/UserStepsIndicator';
 import AltinDeneme from './src/Pages/AltinScreen/Altin';
@@ -31,46 +31,39 @@ import GoldUyelik from './src/Pages/GoldUyelik/goldUyelik';
 import EditProfile from './src/Pages/ProfileEdit';
 import DigerBurclar from './src/Pages/DigerBurclar';
 import SecilenBurc from './src/Pages/SecilenBurc';
-import {useSelector} from 'react-redux';
-import {SetGoldAmount} from './src/Redux/action';
-import {useDispatch} from 'react-redux';
+import { useSelector } from 'react-redux';
+import { SetFalTitle, SetGoldAmount, SetMemberShip } from './src/Redux/action';
+import { useDispatch } from 'react-redux';
 import auth from '@react-native-firebase/auth';
 import database from '@react-native-firebase/database';
+import axios from 'axios';
 
 //Yeni Redux yapisi
-import {Provider} from 'react-redux';
-import {createStore} from 'redux';
+import { Provider } from 'react-redux';
+import { createStore } from 'redux';
 import reducers from './src/Redux';
 
-import Purchases, {LOG_LEVEL} from 'react-native-purchases';
-import {current} from '@reduxjs/toolkit';
+import Purchases, { LOG_LEVEL } from 'react-native-purchases';
+import { current } from '@reduxjs/toolkit';
 import { NotificationListener, setSubscribeToTopic } from './src/utils/firebaseHelper';
+import { TabNavigator } from './src/Components/TabNavigator';
 
 function LogoTitle() {
   return (
     <View style={styles.imageContainer}>
+
       <Image
         style={styles.headerBackground}
         source={require('./src/Assets/purpleBackground.jpg')}
       />
+
     </View>
   );
 }
 
 const App = () => {
-  const manageNotification = (remoteMessage) => {
-    console.log('remoteMessage', remoteMessage)
-  }
+  const [fals, setFalList] = useState([]);
 
-  useEffect(() => {
-    // setSubscribeToTopic("dev")
-    setSubscribeToTopic(auth().currentUser.email)
-    NotificationListener((remoteMessage) => {
-      manageNotification(remoteMessage)
-    })
-  }, [])
-
-  //yeniRedux
   const store = createStore(reducers);
 
   const Tab = createBottomTabNavigator();
@@ -79,9 +72,41 @@ const App = () => {
 
   const [isLoggedIn, setIsLoggedIn] = useState(null);
 
+  const manageNotification = (remoteMessage) => {
+    console.log('remoteMessage', remoteMessage)
+    if (remoteMessage.data.notifyType == "fal") {
+    }
+  }
+
   //Configure Revenuecat
   //Proje acilir acilmaz cagirmis olmak icin burada confiugre ediyoruz.Bu sekilde projenin her yerinde kullanabiliriz
+
+  const checkAndResetFalHakki = async (userId) => {
+    try {
+      const snapshot = await database().ref(`/users/${userId}`).once("value");
+      const userData = snapshot.val();
+
+      if (userData?.goldMembership) {
+        const lastResetDate = userData.lastFalResetDate;
+        const today = new Date().toISOString().split("T")[0]; // YYYY-MM-DD formatında al
+
+        if (lastResetDate !== today) {
+          // Yeni gün başladıysa fal hakkını sıfırla
+          await database().ref(`/users/${userId}`).update({
+            dailyFalHakki: 5,
+            lastFalResetDate: today,
+          });
+        }
+      }
+    } catch (error) {
+      console.error("Günlük fal hakkı kontrol hatası:", error);
+    }
+  };
+
   const setPurchaseConfigs = async () => {
+
+    const dispatch = useDispatch();
+
     const revenueCatApiKey = 'appl_oFJPbHrGFfqrUdMyJCZfpsVtnmq';
     Purchases.setLogLevel(LOG_LEVEL.VERBOSE); //her adımda ne yaptığına dair bilgileri konsola yazdırır
     Purchases.configure({
@@ -97,9 +122,38 @@ const App = () => {
       });
     }
 
-    const customerInfo = await Purchases.getCustomerInfo();
-    console.log('customerInfo', customerInfo);
+    const userId = auth().currentUser?.uid;
+
+    try {
+      const customerInfo = await Purchases.getCustomerInfo();
+      // Gold üyelik kontrolü
+      const isGoldMember = customerInfo.activeSubscriptions.includes("gold_Uye");
+      const goldEndDate = customerInfo.allExpirationDates["gold_Uye"] || null;
+      // Eğer süre dolmuşsa gold üyeliği iptal et
+      const now = new Date();
+      if (goldEndDate && new Date(goldEndDate) < now) {
+        isGoldMember = false;
+      }
+      // Firebase Realtime Database'e kaydet
+      await database().ref(`/users/${userId}`).update({
+        goldMembership: isGoldMember,
+        goldExpirationDate: goldEndDate,
+      });
+
+      dispatch(SetMemberShip(isGoldMember))
+
+      if (isGoldMember) {
+        await checkAndResetFalHakki(userId);
+      }
+
+    } catch (error) {
+      console.error("RevenueCat abonelik kontrol hatası:", error);
+    }
+
+    console.log('goldpaketbilgisi', isGoldMember);
+    console.log('customerIiiiinfo', customerInfo);
   };
+
 
   useEffect(() => {
     const checkLoginStatus = async () => {
@@ -107,11 +161,17 @@ const App = () => {
       setIsLoggedIn(loggedIn === 'true');
     };
 
+    NotificationListener((remoteMessage) => {
+      manageNotification(remoteMessage)
+    })
+
     checkLoginStatus();
     setPurchaseConfigs();
+    //fetchFalList();
+    setSubscribeToTopic(auth().currentUser.uid)
 
-    //fetchAndSetGold();
   }, []);
+
 
   if (isLoggedIn === null) {
     // Veriyi kontrol ederken bir yükleme durumu gösterebilirsiniz
@@ -120,7 +180,7 @@ const App = () => {
 
   const AuthStack = () => {
     return (
-      <Stack.Navigator screenOptions={{headerShown: false}}>
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
         <Stack.Screen name="SignIn" component={SignIn} />
       </Stack.Navigator>
     );
@@ -135,192 +195,7 @@ const App = () => {
     }
   };
   //
-  function Home() {
-    const {GeneralResponse3} = useSelector(state => state);
 
-    const dispatch = useDispatch();
-
-    const fetchUserGoldBalance = async () => {
-      try {
-        // Kullanıcının UID'sini al
-        const currentUser = auth().currentUser;
-        if (!currentUser) {
-          console.log('Kullanıcı giriş yapmamış.');
-          return;
-        }
-        const userId = currentUser.uid;
-
-        // Firebase Realtime Database'den "goldBalance" değerini çek
-        const goldBalanceSnapshot = await database()
-          .ref(`/users/${userId}/goldBalance`) // Sadece "goldBalance" düğümüne erişiyoruz
-          .once('value');
-
-        // Çekilen veriyi işleme
-        if (goldBalanceSnapshot.exists()) {
-          const goldBalance = goldBalanceSnapshot.val();
-
-          console.log('Kullanıcının Altın Bakiyesi:', goldBalance);
-          //return goldBalance; // Altın bakiyesini döndür
-          dispatch(SetGoldAmount(goldBalance));
-        } else {
-          console.log('Altın bakiyesi bulunamadı.');
-          // return null;
-        }
-      } catch (error) {
-        console.error('Altın bakiyesi alınırken hata oluştu:', error);
-        // return null;
-      }
-    };
-
-    useEffect(() => {
-      // fetchUserGoldBalance(dispatch)
-      fetchUserGoldBalance();
-
-      // }, [dispatch]);
-    }, []);
-
-    return (
-      <Tab.Navigator
-        screenOptions={({route}) => ({
-          tabBarStyle: {
-            borderColor: 'grey',
-            borderTopWidth: 2,
-            shadowOpacity: 27,
-            shadowRadius: 7,
-            shadowColor: '#ebedf0',
-
-            backgroundColor: 'rgba(254,246,240,255)',
-          },
-
-          tabBarShowLabel: false, //sayfa isimlerini gizledik sadece ikonlar gorunecek
-
-          tabBarIcon: ({focused, size, color}) => {
-            let iconSource;
-            let iconSize = focused ? 55 : 50;
-            // let iconColor = focused ? 'purple' : 'black';
-            let iconColor = focused ? 'purple' : 'black';
-
-            if (route.name === 'Details') {
-              iconSource = require('./src/Assets/fincan3.png');
-              return (
-                <Image
-                  source={iconSource}
-                  style={{width: iconSize, height: iconSize}}
-                />
-              );
-            } else if (route.name === 'Fallar') {
-              // Başka bir sayfa için
-              iconName = focused ? 'home' : 'home-outline';
-              return <Icon name={iconName} color={color} size={size} />;
-            } else if (route.name === 'UserProfile') {
-              // Başka bir sayfa için
-              iconName = focused ? 'account' : 'account-outline';
-              return <Icon name={iconName} color={color} size={size} />;
-            }
-
-            // Icon olarak resim döndürün
-            // return <Image source={iconSource} style={{ width: 46, height: 37.6 }} />;
-            // return <Image source={iconSource} style={{ width: iconSize, height: iconSize }} />;
-          },
-
-          tabBarActiveTintColor: '#2f2851', // Aktif olan sekme rengi
-          tabBarInactiveTintColor: 'grey', // Pasif olan sekme rengi
-        })}>
-        <Tab.Screen
-          name="Fallar"
-          component={FalList}
-          options={{
-            headerTintColor: 'white',
-            headerStyle: {
-              //backgroundColor: "#2d4cb3",
-              backgroundColor: 'rgba(254,246,240,255)',
-            },
-
-            headerRight: () => (
-              <View style={styles.tabright}>
-                <>
-                  <View style={styles.tabTextContainer}>
-                    {/* <Text style={{ color: 'black' }}>255</Text> */}
-                    <Text style={{color: 'black'}}>
-                      {GeneralResponse3.goldAmount}
-                    </Text>
-                    <Icon3
-                      name="coins"
-                      size={17}
-                      style={{paddingLeft: 3}}
-                      color="gold"
-                    />
-                  </View>
-                </>
-              </View>
-            ),
-          }}
-        />
-
-        <Tab.Screen
-          name="Details"
-          component={Details}
-          style={styles.headerStyle}
-          options={props => ({
-            title: 'Fal Kapat',
-            headerTintColor: 'white',
-            headerStyle: {
-              backgroundColor: 'white',
-              backgroundColor: 'rgba(254,246,240,255)',
-            }, //navigationbar kismi icin
-
-            headerRight: () => (
-              <View style={styles.tabright}>
-                <>
-                  <View style={styles.tabTextContainer}>
-                    <Text style={{color: 'black'}}>
-                      {GeneralResponse3.goldAmount}
-                    </Text>
-                    <Icon3
-                      name="coins"
-                      size={17}
-                      style={{paddingLeft: 3}}
-                      color="gold"
-                    />
-                  </View>
-                </>
-              </View>
-            ),
-          })}
-        />
-
-        <Tab.Screen
-          name="UserProfile"
-          component={userProfile}
-          options={props => ({
-            title: 'Profil',
-            headerTintColor: '#6856c2',
-            headerTintColor: 'white',
-            // headerStyle: { backgroundColor: 'white' }, //navigationbar kismi icin
-            headerStyle: {backgroundColor: 'rgba(254,246,240,255)'}, //navigationbar kismi icin
-
-            headerRight: () => (
-              <View style={styles.tabright}>
-                <>
-                  <View style={styles.tabTextContainer}>
-                    <Text style={{color: 'black'}}>
-                      {GeneralResponse3.goldAmount}
-                    </Text>
-                    <Icon3
-                      name="coins"
-                      size={17}
-                      style={{paddingLeft: 3}}
-                      color="gold"
-                    />
-                  </View>
-                </>
-              </View>
-            ),
-          })}
-        />
-      </Tab.Navigator>
-    );
-  }
 
   return (
     <Provider store={store}>
@@ -332,13 +207,13 @@ const App = () => {
           <Stack.Screen
             name="AuthStack"
             component={AuthStack}
-            options={{headerShown: false}}
+            options={{ headerShown: false }}
           />
 
           <Stack.Screen
-            name="Home"
-            component={Home}
-            options={{headerShow: false}}
+            name="TabNavigator"
+            component={TabNavigator}
+            options={{ headerShow: false }}
           />
 
           <Stack.Screen
@@ -356,41 +231,27 @@ const App = () => {
           <Stack.Screen
             name="Falcilar"
             component={Falcilar}
-            //options={{ headerShown: false }}
+          //options={{ headerShown: false }}
 
-            // options={{ headerShown: false }}
-            // scoptions={
-            //   {
-            //     tabBarStyle: {
-            //       backgroundColor: 'blue'
-            //     }
-            //   }
-            // }
+          // options={{ headerShown: false }}
+          // scoptions={
+          //   {
+          //     tabBarStyle: {
+          //       backgroundColor: 'blue'
+          //     }
+          //   }
+          // }
           />
 
           <Stack.Screen
             name="PapatyaFali"
             component={PapatyaFali}
-            // options={{
-            //   headerShown: true,
-            //   headerTransparent: true,
-            //   headerTitleStyle: {
-            //     fontSize: 20,
-            //     color: '#d2e8ff',
 
-            //     //fontFamily : 'MarkerFelt-Thin',
-
-            //   }
-
-            //   // headerTintColor : 'white',
-            // }
-            // }
           />
 
           <Stack.Screen
             name="BurcYorum"
             component={BurcYorumCard}
-            // options={{ headerShown: 'true' }}
           />
 
           <Stack.Screen name="BurcApi" component={BurcApi} />
@@ -398,14 +259,12 @@ const App = () => {
           <Stack.Screen
             name="ChatScreen"
             component={ChatScreen}
-            // options={{ headerShown: 'false' }}
           />
 
           <Stack.Screen
             name="userIndicator"
             component={UserStepsIndicator}
 
-            //options={{ headerShown: 'false' }}
           />
 
           <Stack.Screen name="Secilen" component={Secilen} />
@@ -444,9 +303,9 @@ const styles = StyleSheet.create({
     //backgroundColor : 'red'
   },
 
-  headerStyle: {
-    //fontFamily: 'MarkerFelt-Thin',
-  },
+  // headerStyle: {
+  //   //fontFamily: 'MarkerFelt-Thin',
+  // },
 
   tabright: {
     flexDirection: 'row',
@@ -471,30 +330,24 @@ const styles = StyleSheet.create({
   // }
 });
 
-{
-  /* <Stack.Screen name="Gallery" component={Gallery}/> */
-}
+  // const fetchFalList = async () => {
+  //   try {
+  //     const userId = auth().currentUser?.uid;
 
-{
-  /* <Stack.Screen name="Details" component={Details} options={{headerBackground : () => (
-          <ImageBackground
-          source={require('./src/Assets/falloverLogo5.jpeg')}
-          style={styles.headerBackground}
-          />
-          ),
-          headerTitle : '',
-        }}/> */
-}
-{
-  /* <Stack.Screen name="Details" component={Details}
-            options={{
-              headerBackground: () => (
-                <ImageBackground
-                source={require('./src/Assets/falloverLogo7.jpeg')}
-                style={StyleSheet.absoluteFill}
-                />
-                ),
-                headerTitle: '', // Başlık boş bırakıldı
-              }}
-            /> */
-}
+  //     const response = await axios.get(
+  //       `https:dmapp.roocket.ai/api/flv-fals?userid:${userId}&sort=id`,
+  //       //`https:dmapp.roocket.ai/api/flv-fals?userid=${userId}&sort=id:desc&pagination[page]=${page}&pagination[pageSize]=${pageSize}`,
+  //     ); // Fal listesini çeken endpoint
+
+  //     setFalList(response.data.data); // Gelen veriyi state'e kaydet
+
+  //     if (fals != null) {
+  //       console.log("Fal Cekme Islemi Basarili", fals)
+  //       //dispatch(SetFalTitle(fals.title))
+  //     };
+
+  //     //console.log(JSON.stringify(response.data, null, 2))
+  //   } catch (error) {
+  //     console.log('Fal listesi çekme hatası:', error);
+  //   }
+  // };

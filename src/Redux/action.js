@@ -1,5 +1,7 @@
 //action -> icinde "type" ve "payload"  tasiyan js objesidir
 
+import { Platform } from "react-native";
+
 //isim, cinsiyet, dogumtarihi, iliski durumu
 
 export const SetName = name => {
@@ -99,6 +101,63 @@ export const SetGoldAmount = goldAmount => {
     payload: goldAmount,
   };
 };
+
+export const SetFalTitle = falTitle => {
+  return {
+    type: 'SET_FALTITLE',
+    payload: falTitle,
+  };
+};
+
+export const SetFalciAdi = falciAdi => {
+  return {
+    type : 'SET_FALCIADI',
+    payload: falciAdi,
+  };
+};
+
+export const SetFal = fal => {
+  return{
+    type : 'SET_FAL',
+    payload : fal,
+  };
+};
+
+export const SetDate = date => {
+  return{
+    type : 'SET_DATE',
+    payload : date,
+  };
+};
+
+
+export const SetMemberShip = goldMembership => {
+  return{
+    type : 'SET_MEMBERSHIP',
+    payload : goldMembership,
+  };
+};
+
+export const SetGoldExpirationsDate = goldExpirationsDate => {
+  return{
+    type : 'SET_GOLD_EXPIRATIONSDATE',
+    payload : goldExpirationsDate,
+  };
+};
+
+
+export const SetDailyHak = dailyFalHakki => {
+  return{
+    type : 'SET_DAILYHAK',
+    payload : dailyFalHakki,
+  };
+};
+
+
+
+
+
+
 
 // images : [null, null, null],
 // setImages: (state, action) => {

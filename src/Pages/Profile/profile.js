@@ -11,7 +11,11 @@ import auth from '@react-native-firebase/auth';
 const WelcomeCard = ({ usernName }) => {
 
   const navigation = useNavigation();
+
   const { GeneralResponse } = useSelector(state => state);
+
+  const { GeneralResponse4 } = useSelector(state => state);
+
   const [fals, setFalList] = useState([]);
   const [error, setError] = useState(null)
 
@@ -21,7 +25,7 @@ const WelcomeCard = ({ usernName }) => {
   };
 
   /*  const test = [{ "attributes": { "birthDate": "2009-02-21", "createdAt": "2025-02-21T15:48:21.497Z", "fal": "örnek fal: Fincandaki detayları incelediğimde, hayatında aşkın her zaman özel bir yeri olduğunu fark ediyorum. Geçmişte, kalbini yaralayan bazı deneyimler yaşamış olabilirsin, ancak bu tecrübeler seni daha güçlü bir hale getirdi. Şu anda, fincanda gördüğüm kalp simgesi, çevrende sana ilgi duyan bir kişinin varlığını işaret ediyor. Bu kişi, sana huzur ve mutluluk getirebilir. Geleceğe baktığımda ise, bir kuş figürü görüyorum; bu, aşk yaşamında yeni ve heyecan verici bir dönemin yaklaştığının işareti olabilir. Geçmişten dersler çıkararak, şu anki fırsatları değerlendirmen ve gelecekteki mutluluğunu inşa etmeye başlaman gerektiğini hatırlatıyor. İçindeki sevgi enerjisi, etrafındaki kişilere de ilham veriyor ve bu, seni daha çok sevdiklerini hissettiriyor.", "falci": "GURU EROS", "gender": "Erkek", "isDone": true, "name": "Berk", "relationship": null, "title": "örnek title", "updatedAt": "2025-02-21T15:50:00.088Z", "userid": "3PEgVknrIGf2eS0vHw5JxlaJlgp2" }, "id": 27 }] */
-//FalCekme
+  //FalCekme
   useEffect(() => {
     const fetchFalList = async () => {
 
@@ -36,6 +40,7 @@ const WelcomeCard = ({ usernName }) => {
           `https:dmapp.roocket.ai/api/flv-fals?userid=${userId}&sort=id:desc&pagination[page]=${page}&pagination[pageSize]=${pageSize}`,
         ); // Fal listesini çeken endpoint
         setFalList(response.data.data); // Gelen veriyi state'e kaydet
+        console.log("GELEN VERI:", response)
         //  console.log("fal cekme basarili")
         //console.log(JSON.stringify(response.data, null, 2))
       } catch (error) {
@@ -54,8 +59,6 @@ const WelcomeCard = ({ usernName }) => {
 
     <View style={{ backgroundColor: 'rgba(254,246,240,255)', flex: 1 }}>
 
-
-
       <Text
         style={{
           fontSize: 30,
@@ -65,6 +68,8 @@ const WelcomeCard = ({ usernName }) => {
         }}>
         Profilim
       </Text>
+
+
 
       <View style={styles.container}>
         <View style={styles.userContainer}>
@@ -94,6 +99,9 @@ const WelcomeCard = ({ usernName }) => {
                 {GeneralResponse.birthDate}
               </Text>
               <Text style={styles.userRS}>{GeneralResponse.relationShip}</Text>
+              <Text >{GeneralResponse4.goldMembership ? "Aktif" : "Pasif"}</Text>
+              <Text >{GeneralResponse4.dailyFalHakki}</Text>
+
             </View>
 
             <TouchableOpacity
@@ -109,21 +117,24 @@ const WelcomeCard = ({ usernName }) => {
 
 
 
-      <View style={{ marginHorizontal: 22, height: 350, paddingTop: 25, }}>
-        <Text style={{ fontWeight: '450', fontSize: 25 }}>Fallarım</Text>
+      <View style={{ marginHorizontal: 22, height: 500, paddingTop: 25, }}>
+        <Text style={{ fontWeight: '450', fontSize: 25, left: 5 }}>Fallarım</Text>
 
         <FlatList
           data={fals}
           keyExtractor={(item) => item.id?.toString() || Math.random().toString()}
           renderItem={({ item }) => (
-            <View style={styles.card}>
-              <Text style={styles.title}>{item.attributes.title || "Başlık Yok"}</Text>
-              <Text>{item.attributes.falci || "Falcı Bilgisi Yok"}</Text>
-              <Text>{item.attributes.fal || "Fal Bilgisi Yok"}</Text>
-              <Text style={styles.date}>
-                Tarih: {item.attributes.createdAt ? new Date(item.attributes.createdAt).toLocaleDateString() : "Tarih Yok"}
-              </Text>
-            </View>
+            <TouchableOpacity>
+              <View style={styles.card}>
+                <Text style={styles.title}>{item.attributes.title || "Başlık Yok"}</Text>
+                <Text style={styles.falciText}>{item.attributes.falci || "Falcı Bilgisi Yok"}</Text>
+                {/* <Text>{item.attributes.fal.slice(0, 100) + "..." || "Fal Bilgisi Yok"}</Text> */}
+                <Text numberOfLines={2} style={styles.falText} >{item.attributes.fal || "Fal Bilgisi Yok"}</Text>
+                <Text style={styles.date}>
+                  Tarih: {item.attributes.createdAt ? new Date(item.attributes.createdAt).toLocaleDateString() : "Tarih Yok"}
+                </Text>
+              </View>
+            </TouchableOpacity>
           )}
         />
       </View>
@@ -145,12 +156,6 @@ const styles = StyleSheet.create({
 
     padding: 13,
     justifyContent: 'center',
-    //alignItems: 'flex-start',
-    //backgroundColor: "#6856c2",
-    // backgroundColor: "blue",
-    backgroundColor: '#5232a8', //guzel
-    backgroundColor: '#2d4cb3',
-    backgroundColor: '#d2e8ff',
     backgroundColor: '#ffefd4',
   },
 
@@ -222,8 +227,6 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: '#fff',
-    borderColor: 'red',
-    //flex : 1,
     padding: 16,
     marginBottom: 8,
     borderRadius: 8,
@@ -232,18 +235,39 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 2,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    marginTop: 6,
+    backgroundColor: '#d2e8ff',
+    borderTopWidth: 1,
+    borderLeftWidth: 1,
+    borderBottomWidth: 5,
+    borderRightWidth: 5,
+    borderRadius: 14
   },
+
   title: {
     fontSize: 18,
     fontWeight: 'bold',
     color: 'black',
-
   },
+  
   date: {
-    marginTop: 8,
+    marginTop: 12,
     fontStyle: 'italic',
     color: '#555',
+    left: 200
   },
+
+  falciText: {
+    fontSize: 13,
+    fontWeight: '500',
+    marginVertical: 5
+  },
+
+  falText: {
+    fontSize: 16
+  }
 
 });
 

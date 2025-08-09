@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, { useEffect } from 'react';
 import {
   StyleSheet,
   Text,
@@ -9,7 +9,7 @@ import {
   TextInput,
 } from 'react-native';
 import FalCard from '../../Components/FalListCard/falListCard';
-import {useNavigation} from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import WelcomeCard from '../../Components/WelcomeCard';
 import BurcYorumCard from '../../Pages/BurcYorumCard';
 import Boxes from '../../Components/Boxes';
@@ -20,7 +20,7 @@ import auth from '@react-native-firebase/auth';
 import database from '@react-native-firebase/database';
 
 //reduxyeni
-import {useSelector, useDispatch} from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import {
   SetName,
   SetGender,
@@ -29,7 +29,7 @@ import {
   SetZodiacSign,
 } from '../../Redux/action';
 
-const FalList = () => {
+const HomePage = () => {
   const dispatch = useDispatch();
 
   const fetchCurrentUserDataFromDatabase = async () => {
@@ -74,8 +74,8 @@ const FalList = () => {
     fetchCurrentUserDataFromDatabase();
   }, []); // Boş bir bağımlılık dizisi kullanarak sadece bileşenin ilk renderında çalışmasını sağlıyoruz
 
-  const {GeneralResponse} = useSelector(state => state);
-  const {GeneralResponse3} = useSelector(state => state);
+  const { GeneralResponse } = useSelector(state => state);
+  const { GeneralResponse3 } = useSelector(state => state);
 
   const navigation = useNavigation();
 
@@ -111,15 +111,15 @@ const FalList = () => {
     <View style={styles.container}>
       {/* <View style={{ marginTop: 9, marginBottom: 5, marginHorizontal: 4 }}> */}
 
-      <View style={{marginBottom: 5, marginTop: 8}}>
+      <View style={{ marginBottom: 5, marginTop: 8 }}>
         <WelcomeCard />
       </View>
 
-      <View style={{marginHorizontal: 15, marginTop: 23}}>
+      <View style={{ marginHorizontal: 15, marginTop: 23 }}>
         <Text style={styles.cardText}>Fal ve Daha fazlası</Text>
       </View>
 
-      <View style={{marginBottom: 15}}>
+      <View style={{ marginBottom: 15 }}>
         {/* Yatay kaydırılabilir kartlar */}
         <ScrollView
           horizontal
@@ -152,7 +152,7 @@ const FalList = () => {
         </ScrollView>
       </View>
 
-      <View style={{marginHorizontal: 15, marginTop: 13, marginBottom: 7}}>
+      <View style={{ marginHorizontal: 15, marginTop: 13, marginBottom: 7 }}>
         <Text style={styles.cardText2}>Altın Al & Kazan</Text>
       </View>
       <View style={styles.boxesContainer}>
@@ -165,13 +165,13 @@ const FalList = () => {
         <Boxes
           left={16}
           text3={'Altın Kazan!'}
-          customBG={{backgroundColor: 'rgba(224,226,229,255)'}}
+          customBG={{ backgroundColor: 'rgba(224,226,229,255)' }}
           image={localImage2}
         />
         <Boxes
           left={14}
           text3={'Reklam Kaldır'}
-          customBG={{backgroundColor: 'rgba(253,200,192,255)'}}
+          customBG={{ backgroundColor: 'rgba(253,200,192,255)' }}
           image={removeAdd}
           onPress={goldUyelikNav}
         />
@@ -180,7 +180,7 @@ const FalList = () => {
   );
 };
 
-export default FalList;
+export default HomePage;
 
 const styles = StyleSheet.create({
   container: {

@@ -20,6 +20,7 @@ import {useDispatch} from 'react-redux';
 import {SetGoldAmount} from '../../Redux/action';
 
 const GoldOffersScreen = () => {
+
   const [packages, setPackages] = useState([]);
   const dispatch = useDispatch();
 
@@ -29,7 +30,9 @@ const GoldOffersScreen = () => {
       'kf_elit_79_99',
       'kf_elit_39_99',
       'kf_elit_kampanya',
+      //'gold_Uye'
     ];
+    
     const fetchPackages = async () => {
       try {
         const offerings = await Purchases.getProducts(list); // Ürünleri çekiyoruz
@@ -141,6 +144,7 @@ const GoldOffersScreen = () => {
 
   return (
     <View style={styles.container}>
+
       <TouchableOpacity
         style={styles.closeButton}
         onPress={() => navigation.goBack()}>
@@ -212,7 +216,6 @@ const styles = StyleSheet.create({
     borderLeftWidth: 1,
     borderBottomWidth: 4, // alt kenar daha kalın
     borderRightWidth: 4,
-
     shadowOpacity: 1,
     shadowOffset: 1,
     shadowOffset: {
@@ -222,6 +225,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.3, //
     shadowColor: '',
   },
+
   cardImage: {
     width: 100, // Resmin genişliği
     height: 100, // Resmin yüksekliği
@@ -242,7 +246,6 @@ const styles = StyleSheet.create({
   buyButton: {
     backgroundColor: 'gold',
     backgroundColor: 'rgba(243,159,26,255)',
-
     paddingVertical: 8,
     paddingHorizontal: 35,
     borderRadius: 7,
@@ -251,10 +254,12 @@ const styles = StyleSheet.create({
     borderBottomWidth: 3, // alt kenar daha kalın
     borderRightWidth: 3,
   },
+
   buyButtonText: {
     color: 'white',
     fontWeight: 'bold',
   },
+
 });
 
 export default GoldOffersScreen;

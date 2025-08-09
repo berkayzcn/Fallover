@@ -49,7 +49,7 @@ const SignIn = () => {
           // Eğer giriş yapılmışsa, başka bir sayfaya yönlendir.Yoksa bu page de kalir
           dispatch(SetBirthDate(userEmail));
           //navigation.navigate('Details');
-          navigation.navigate('Home');
+          navigation.navigate('TabNavigator');
         }
       } catch (e) {
         console.log('Login durumu kontrol edilemedi.', e);
@@ -123,7 +123,7 @@ const SignIn = () => {
         // Eğer kullanıcı veritabanında varsa
         AsyncStorage.setItem('isLoggedIn', 'true');
         AsyncStorage.setItem('userEmail', userEmail);
-        navigation.navigate('Home');
+        navigation.navigate('TabNavigator');
         console.log('Kullanıcı bulundu.');
       } else {
         // Eğer kullanıcı veritabanında yoksa

@@ -1,6 +1,6 @@
 import React from 'react';
 import {StyleSheet, TouchableOpacity, View, Text} from 'react-native';
-import Button from './Components/Button';
+import Button from '../Components/Button';
 import {SafeAreaView} from 'react-native-safe-area-context';
 
 import {
